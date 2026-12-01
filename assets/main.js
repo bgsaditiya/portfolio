@@ -12,27 +12,15 @@
     window.addEventListener('load', resetTopJitter, { once: true });
   }
 
-  // 1. Scroll progress fallback when CSS Scroll-Driven Animations are unsupported
-  const progressBar = document.getElementById('scroll-progress');
-  if (progressBar && !prefersReducedMotion && !CSS.supports('animation-timeline', 'scroll()')) {
-    const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-      progressBar.style.transform = `scaleX(${ratio})`;
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
-  }
-
-  // 2. Header scroll border state
+  // 1. Header hairline once the page scrolls
   const header = document.querySelector('.site-header');
   if (header) {
-    const syncHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 16);
+    const syncHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
     window.addEventListener('scroll', syncHeader, { passive: true });
     syncHeader();
   }
 
-  // 3. Mobile navigation drawer
+  // 2. Mobile navigation drawer
   const menuBtn = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-nav');
   if (menuBtn && mobileDrawer) {
@@ -58,7 +46,7 @@
     });
   }
 
-  // 4. Progressive-enhancement scroll reveal
+  // 3. Progressive-enhancement scroll reveal
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('js-motion');
@@ -74,9 +62,10 @@
       { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
 
-    revealEls.forEach((el, idx) => {
-      const delay = el.getAttribute('data-delay') || `${(idx % 3) * 80}ms`;
-      el.style.setProperty('--reveal-delay', delay);
+    revealEls.forEach((el) => {
+      // Siblings in one row get a small stagger
+      const index = Array.prototype.indexOf.call(el.parentElement.children, el);
+      el.style.setProperty('--reveal-delay', `${Math.min(index, 2) * 60}ms`);
       if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
         el.classList.add('is-visible');
       } else {
@@ -85,7 +74,7 @@
     });
   }
 
-  // 5. Interactive Hero Mascot (eye tracking + click boop)
+  // 4. Hero mascot (eye tracking + click reactions)
   const mascotBtn = document.getElementById('mascot-btn');
   const pupils = document.querySelectorAll('.mascot-pupil');
   if (mascotBtn && pupils.length && !prefersReducedMotion) {
@@ -129,14 +118,14 @@
     const mouth = document.getElementById('mascot-mouth');
     const laptopLed = document.getElementById('mascot-laptop-led');
     const defaultMouth = 'M162 154 C172 166, 188 166, 198 154';
-    const confettiColors = ['#b8ff3b', '#22d3ee', '#facc15', '#ffffff', '#a855f7'];
+    const confettiColors = ['#e11d74', '#3fb8cc', '#f2b98d', '#4cc38a', '#efe9de'];
     const reactions = [
-      { text: 'shipping... 🚀', eyes: 'wink', mouth: 'M162 156 C174 168, 188 162, 198 150', led: '#b8ff3b' },
-      { text: 'mIRC mode 👾', eyes: 'star', mouth: 'M172 154 A8 8 0 1 0 188 154 A8 8 0 1 0 172 154', led: '#facc15' },
-      { text: '100% coffee ☕', eyes: 'happy', mouth: 'M160 152 Q180 170 200 152 Z', led: '#ff2e93' },
-      { text: '0 bugs (probably)', eyes: 'normal', mouth: 'M166 156 Q180 150 194 156', led: '#22d3ee' },
-      { text: "console.log('yo!')", eyes: 'happy', mouth: 'M164 154 C174 166, 186 166, 196 154', led: '#22d3ee' },
-      { text: 'hey there! 👋', eyes: 'normal', mouth: defaultMouth, led: '#b8ff3b' },
+      { text: 'shipping…', eyes: 'wink', mouth: 'M162 156 C174 168, 188 162, 198 150', led: '#4cc38a' },
+      { text: 'mIRC mode', eyes: 'star', mouth: 'M172 154 A8 8 0 1 0 188 154 A8 8 0 1 0 172 154', led: '#e11d74' },
+      { text: '100% coffee', eyes: 'happy', mouth: 'M160 152 Q180 170 200 152 Z', led: '#c9a26b' },
+      { text: '0 bugs (probably)', eyes: 'normal', mouth: 'M166 156 Q180 150 194 156', led: '#3fb8cc' },
+      { text: "console.log('yo')", eyes: 'happy', mouth: 'M164 154 C174 166, 186 166, 196 154', led: '#3fb8cc' },
+      { text: 'hey there', eyes: 'normal', mouth: defaultMouth, led: '#4cc38a' },
     ];
 
     const spawnMascotConfetti = () => {
@@ -145,7 +134,7 @@
         const spark = document.createElement('span');
         spark.className = 'confetti-spark';
         const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.35;
-        const dist = 56 + Math.random() * 58;
+        const dist = 56 + Math.random() * 56;
         spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
         spark.style.setProperty('--dy', `${Math.sin(angle) * dist - 28}px`);
         spark.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 420)}deg`);
@@ -167,15 +156,15 @@
       lastIdx = nextIdx;
 
       const reaction = reactions[nextIdx];
-      if (bubble) bubble.textContent = isParty ? '🎉 OVERCLOCKED MODE!' : reaction.text;
+      if (bubble) bubble.textContent = isParty ? 'overclocked' : reaction.text;
       mascotBtn.dataset.eyes = isParty ? 'star' : reaction.eyes;
       if (mouth) mouth.setAttribute('d', isParty ? 'M160 150 Q180 174 200 150 Z' : reaction.mouth);
-      if (laptopLed) laptopLed.setAttribute('fill', isParty ? '#facc15' : reaction.led);
+      if (laptopLed) laptopLed.setAttribute('fill', isParty ? '#e11d74' : reaction.led);
 
       mascotBtn.classList.add('is-booped', 'show-bubble');
       mascotBtn.classList.toggle('is-party', isParty);
       spawnMascotConfetti();
-      setTimeout(() => mascotBtn.classList.remove('is-booped'), 220);
+      setTimeout(() => mascotBtn.classList.remove('is-booped'), 160);
 
       clearTimeout(bubbleTimer);
       bubbleTimer = setTimeout(() => {
@@ -186,35 +175,20 @@
     });
   }
 
-  // 5b. Interactive Work Card Spotlight
-  if (!prefersReducedMotion) {
-    document.querySelectorAll('.poster-card').forEach((card) => {
-      card.addEventListener(
-        'pointermove',
-        (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
-        },
-        { passive: true }
-      );
-    });
-  }
-
-  // 5c. Before/After Craft Slider
+  // 5. Before / after craft slider
   const craftCompare = document.getElementById('craft-compare');
   const craftSlider = document.getElementById('craft-slider');
   if (craftCompare && craftSlider) {
     const syncCompare = () => {
       const val = Number(craftSlider.value);
       craftCompare.style.setProperty('--compare', `${val}%`);
-      craftSlider.setAttribute('aria-valuetext', `${val} percent final UI`);
+      craftSlider.setAttribute('aria-valuetext', `${val} percent final page`);
     };
     craftSlider.addEventListener('input', syncCompare);
     syncCompare();
   }
 
-  // 5d. Live Trenggalek Clock (WIB / Asia/Jakarta)
+  // 6. Live Trenggalek clock (WIB / Asia/Jakarta)
   const clockEl = document.getElementById('local-clock');
   if (clockEl) {
     const wibFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -238,46 +212,25 @@
     });
   }
 
-  // 5e. Kinetic Variable-Font Pointer Sweep on Display Headlines
-  if (!prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.hero-title, .section-display').forEach((heading) => {
-      const isHero = heading.classList.contains('hero-title');
-      heading.addEventListener(
-        'pointermove',
-        (e) => {
-          const rect = heading.getBoundingClientRect();
-          const ratio = rect.width > 0 ? Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) : 0.5;
-          const wdth = Math.round(86 + ratio * 12);
-          const wght = isHero ? Math.round(760 + ratio * 40) : Math.round(400 + ratio * 240);
-          heading.style.setProperty('--vf-wdth', String(wdth));
-          heading.style.setProperty('--vf-wght', String(wght));
-        },
-        { passive: true }
-      );
-      heading.addEventListener('pointerleave', () => {
-        heading.style.removeProperty('--vf-wdth');
-        heading.style.removeProperty('--vf-wght');
-      });
-    });
-  }
-
-  // 5f. Retro mIRC Easter Egg Dialog (ID #00256 badge or /mirc)
-  const mircTrigger = document.getElementById('mirc-trigger');
-  const mircDialog = document.getElementById('mirc-dialog');
-  const mircClose = document.getElementById('mirc-close');
+  // 7. mIRC window in the hero (type commands, or /mirc anywhere to jump to it)
+  const mircWindow = document.getElementById('mirc');
   const mircLog = document.getElementById('mirc-log');
   const mircForm = document.getElementById('mirc-cmd-form');
   const mircInput = document.getElementById('mirc-cmd-input');
 
-  if (mircDialog && typeof mircDialog.showModal === 'function') {
+  if (mircWindow && mircLog && mircForm && mircInput) {
+    const wibTime = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+
     const appendLog = (text, cls = 'mirc-sys') => {
-      if (!mircLog) return;
-      const now = new Date();
-      const ts = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const p = document.createElement('p');
       const tsSpan = document.createElement('span');
       tsSpan.className = 'mirc-ts';
-      tsSpan.textContent = `[${ts}] `;
+      tsSpan.textContent = `[${wibTime.format(new Date())}] `;
       const bodySpan = document.createElement('span');
       bodySpan.className = cls;
       bodySpan.textContent = text;
@@ -286,44 +239,38 @@
       mircLog.scrollTop = mircLog.scrollHeight;
     };
 
-    const openMirc = () => {
-      if (!mircDialog.open) mircDialog.showModal();
-    };
-
-    if (mircTrigger) mircTrigger.addEventListener('click', openMirc);
-    if (mircClose) mircClose.addEventListener('click', () => mircDialog.close());
-
-    mircDialog.addEventListener('click', (e) => {
-      if (e.target === mircDialog) mircDialog.close();
+    mircLog.addEventListener('click', () => {
+      if (!window.getSelection().toString()) mircInput.focus({ preventScroll: true });
     });
 
-    if (mircForm && mircInput) {
-      mircForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const raw = mircInput.value.trim();
-        if (!raw) return;
-        mircInput.value = '';
-        const cmd = raw.toLowerCase();
+    mircForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = mircInput.value.trim();
+      if (!raw) return;
+      mircInput.value = '';
+      const cmd = raw.toLowerCase();
 
-        if (cmd === '/help') {
-          appendLog('* Commands: /stack, /slap, /pink, /clear, /quit');
-        } else if (cmd === '/stack') {
-          appendLog('<@bagas> SIMRS/EMR · TypeScript · React Native · Next.js · GraphQL · Modern CSS', 'mirc-nick');
-        } else if (cmd === '/slap') {
-          appendLog('* bagas slaps corporate gray gradients with #e11d74 hot pink', 'mirc-action');
-        } else if (cmd === '/pink') {
-          appendLog('* Theme verified: #e11d74 + #b8ff3b + Bricolage Grotesque 96pt.', 'mirc-join');
-        } else if (cmd === '/clear') {
-          if (mircLog) mircLog.textContent = '';
-          appendLog('* Channel buffer cleared.');
-        } else if (cmd === '/quit' || cmd === '/exit') {
-          mircDialog.close();
-        } else {
-          appendLog(`<guest> ${raw}`, 'mirc-join');
-        }
-      });
-    }
+      if (cmd === '/help') {
+        appendLog('* Commands: /stack, /slap, /theme, /clear, /quit');
+      } else if (cmd === '/stack') {
+        appendLog('<@bagas> SIMRS/EMR · TypeScript · React Native · Next.js · GraphQL · Modern CSS', 'mirc-nick');
+      } else if (cmd === '/slap') {
+        appendLog('* bagas slaps a glowing gradient around a bit with a large trout', 'mirc-action');
+      } else if (cmd === '/theme' || cmd === '/pink') {
+        appendLog('* Theme: warm paper, night ink, one #e11d74 accent. Bricolage Grotesque + JetBrains Mono', 'mirc-join');
+      } else if (cmd === '/clear') {
+        mircLog.textContent = '';
+        appendLog('* Channel buffer cleared');
+      } else if (cmd === '/quit' || cmd === '/exit') {
+        appendLog('* No quitting the hero. Scroll down for the work instead');
+      } else if (cmd === '/mirc') {
+        appendLog('* Already here');
+      } else {
+        appendLog(`<guest> ${raw}`, 'mirc-join');
+      }
+    });
 
+    // Typing /mirc anywhere jumps to the window and focuses the input
     let keyBuffer = '';
     document.addEventListener('keydown', (e) => {
       const target = e.target;
@@ -340,24 +287,26 @@
         keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-5);
         if (keyBuffer === '/mirc') {
           keyBuffer = '';
-          openMirc();
+          mircWindow.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+          mircInput.focus({ preventScroll: true });
+          appendLog('* Welcome back to #craft', 'mirc-join');
         }
       }
     });
   }
 
-  // 6. Copy Email Micro-Interaction
+  // 8. Copy email
   const copyBtn = document.getElementById('copy-email-btn');
   const copyFeedback = document.getElementById('copy-feedback');
+  const contactEmail = (copyBtn && copyBtn.dataset.email) || 'bagasaditiya11@gmail.com';
   if (copyBtn && copyFeedback) {
     let copyTimer;
     copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.email || 'bagasaditiya11@gmail.com';
       try {
-        await navigator.clipboard.writeText(email);
-        copyFeedback.textContent = 'Copied to clipboard!';
+        await navigator.clipboard.writeText(contactEmail);
+        copyFeedback.textContent = 'Copied';
       } catch {
-        copyFeedback.textContent = 'Select & copy email above.';
+        copyFeedback.textContent = 'Select and copy the email';
       }
       clearTimeout(copyTimer);
       copyTimer = setTimeout(() => {
@@ -366,25 +315,24 @@
     });
   }
 
-  // 7. Accessible Contact Form Validation & Submission
+  // 9. Contact form: validate, then hand the note to the visitor's mail app
   const form = document.getElementById('contact-form');
   const emailInput = document.getElementById('contact-email');
   const msgInput = document.getElementById('contact-message');
-  const submitBtn = document.getElementById('submit-btn');
   const formStatus = document.getElementById('form-status');
 
-  if (form && emailInput && msgInput && submitBtn && formStatus) {
+  if (form && emailInput && msgInput && formStatus) {
     const validateField = (field) => {
       const errorEl = document.getElementById(field.getAttribute('aria-describedby'));
       if (!errorEl) return field.checkValidity();
 
       let msg = '';
       if (field.validity.valueMissing) {
-        msg = field === emailInput ? 'Please enter your email address.' : 'Please write a short message.';
+        msg = field === emailInput ? 'Enter your email address' : 'Write a short note';
       } else if (field.validity.typeMismatch) {
-        msg = 'Please enter a valid email address (e.g. name@domain.com).';
+        msg = 'Enter a valid email, like name@domain.com';
       } else if (field.validity.tooShort) {
-        msg = `Please write at least ${field.minLength} characters.`;
+        msg = `Write at least ${field.minLength} characters`;
       }
 
       if (msg) {
@@ -424,21 +372,12 @@
         return;
       }
 
-      const originalLabel = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.setAttribute('aria-busy', 'true');
-      submitBtn.textContent = 'Sending...';
-      formStatus.hidden = true;
+      const subject = encodeURIComponent(`Note from ${emailInput.value.trim()}`);
+      const body = encodeURIComponent(`${msgInput.value.trim()}\n\nReply to: ${emailInput.value.trim()}`);
+      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
 
-      setTimeout(() => {
-        form.reset();
-        [emailInput, msgInput].forEach((f) => f.removeAttribute('aria-invalid'));
-        submitBtn.disabled = false;
-        submitBtn.removeAttribute('aria-busy');
-        submitBtn.textContent = originalLabel;
-        formStatus.hidden = false;
-        formStatus.textContent = '✓ Note received! Thanks for stopping by.';
-      }, 700);
+      formStatus.hidden = false;
+      formStatus.textContent = 'Your mail app should open with the note. If it does not, copy the email above';
     });
   }
 })();
