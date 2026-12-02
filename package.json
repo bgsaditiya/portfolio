@@ -1,5 +1,5 @@
 {
-  "name": "retro-portfolio",
+  "name": "portfolio",
   "version": "1.0.0",
   "description": "Website portfolio bertema **Retro Pixel 8-Bit / Monospace** yang dibuat berdasarkan desain dari Google Stitch (`Responsive GitHub Portfolio Website`).",
   "main": "index.js",
@@ -8,16 +8,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bgsaditiya/retro-portfolio.git"
+    "url": "git+https://github.com/bgsaditiya/portfolio.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/bgsaditiya/retro-portfolio/issues"
+    "url": "https://github.com/bgsaditiya/portfolio/issues"
   },
-  "homepage": "https://github.com/bgsaditiya/retro-portfolio#readme",
+  "homepage": "https://github.com/bgsaditiya/portfolio#readme",
   "devDependencies": {
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",

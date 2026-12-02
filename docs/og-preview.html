@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!--
+  Source for assets/og-preview.png (1200x630 social share image).
+  Regenerate: serve the repo root on 127.0.0.1:4173, then
+  firefox --headless -no-remote --profile "$(mktemp -d)" --window-size=1200,630 \
+    --screenshot "$PWD/assets/og-preview.png" http://127.0.0.1:4173/docs/og-preview.html
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OG preview source</title>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      font-weight: 400 800;
+      font-stretch: 75% 100%;
+      src: url("../assets/fonts/bricolage-grotesque-latin-variable.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "JetBrains Mono";
+      font-weight: 400;
+      src: url("../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "JetBrains Mono";
+      font-weight: 500;
+      src: url("../assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+    }
+
+    body {
+      display: grid;
+      grid-template-columns: 600px 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 64px 72px;
+      background: #f7f4ee;
+      color: #1f1b16;
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .copy {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .eyebrow,
+    .url {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      line-height: 28px;
+      color: #5e554a;
+    }
+
+    h1 {
+      margin: 24px 0 0;
+      font-size: 60px;
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .accent {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 12px;
+      border-radius: 50%;
+      background: #e11d74;
+      vertical-align: 2px;
+    }
+
+    .visual {
+      position: relative;
+      padding-top: 96px;
+    }
+
+    .mascot {
+      position: absolute;
+      top: 0;
+      right: 40px;
+      z-index: 1;
+      width: 172px;
+    }
+
+    .term {
+      position: relative;
+      z-index: 2;
+      border-radius: 16px;
+      background: #161513;
+      color: #efe9de;
+      font-family: "JetBrains Mono", monospace;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(31, 27, 22, 0.12),
+        0 24px 48px -16px rgba(31, 27, 22, 0.28);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      padding-inline: 20px;
+      background: #1c1a18;
+      border-bottom: 1px solid rgba(239, 233, 222, 0.08);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .log {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .log p {
+      margin: 0;
+    }
+
+    .ts { color: #8a847a; }
+    .join { color: #7fbf8f; }
+    .nick { color: #f0609e; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="copy">
+    <span class="eyebrow">Bagas Aditia · Full-stack engineer</span>
+    <h1>I build hospital systems and their bridges to BPJS and SatuSehat</h1>
+    <span class="url"><span class="accent"></span>bgsaditiya.github.io/portfolio</span>
+  </div>
+
+  <div class="visual">
+    <svg class="mascot" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M90 120 C90 45, 270 45, 270 120" stroke="#3fb8cc" stroke-width="18" stroke-linecap="round"/>
+      <path d="M90 120 C90 45, 270 45, 270 120" stroke="#1f1b16" stroke-width="4" stroke-linecap="round"/>
+      <rect x="66" y="102" width="32" height="58" rx="16" fill="#3fb8cc" stroke="#1f1b16" stroke-width="5"/>
+      <rect x="262" y="102" width="32" height="58" rx="16" fill="#3fb8cc" stroke="#1f1b16" stroke-width="5"/>
+      <path d="M78 220 C78 168, 120 152, 180 152 C240 152, 282 168, 282 220 Z" fill="#1f1b16"/>
+      <rect x="104" y="64" width="152" height="122" rx="58" fill="#f2b98d" stroke="#1f1b16" stroke-width="5"/>
+      <path d="M104 110 C104 68, 140 50, 184 50 C228 50, 256 72, 256 108 C236 96, 210 92, 180 96 C148 100, 124 94, 104 110 Z" fill="#1f1b16"/>
+      <ellipse cx="146" cy="126" rx="17" ry="19" fill="#ffffff" stroke="#1f1b16" stroke-width="4"/>
+      <ellipse cx="214" cy="126" rx="17" ry="19" fill="#ffffff" stroke="#1f1b16" stroke-width="4"/>
+      <circle cx="148" cy="128" r="8" fill="#1f1b16"/>
+      <circle cx="151" cy="125" r="2.5" fill="#ffffff"/>
+      <circle cx="216" cy="128" r="8" fill="#1f1b16"/>
+      <circle cx="219" cy="125" r="2.5" fill="#ffffff"/>
+      <path d="M162 154 C172 166, 188 166, 198 154" stroke="#1f1b16" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="114" cy="188" r="16" fill="#f2b98d" stroke="#1f1b16" stroke-width="5"/>
+      <circle cx="246" cy="188" r="16" fill="#f2b98d" stroke="#1f1b16" stroke-width="5"/>
+    </svg>
+
+    <div class="term">
+      <div class="bar">mIRC · #craft</div>
+      <div class="log">
+        <p><span class="ts">[00:02]</span> <span class="join">* Now talking in #craft</span></p>
+        <p><span class="ts">[00:03]</span> <span class="nick">&lt;@bagas&gt;</span> started scripting bots in early mIRC days</p>
+        <p><span class="ts">[00:04]</span> <span class="nick">&lt;@bagas&gt;</span> now: SIMRS and EMR modules, BPJS and SatuSehat bridges</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
