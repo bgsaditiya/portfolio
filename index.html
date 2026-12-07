@@ -37,6 +37,7 @@
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-chevrons-left-right" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
   </svg>
 
@@ -177,105 +178,194 @@
       <div class="container">
         <header class="section-header" data-reveal>
           <h2 class="section-title">Selected work</h2>
-          <p class="section-lead">Production systems from the hospital side, and the web experiments I build on the side</p>
+          <p class="section-lead">Hospital systems I work on every day, a freelance HR platform, and the craft behind this page</p>
         </header>
 
         <div class="cards-grid">
-          <article class="card card--wide" data-reveal>
+          <article class="card card--span-7" data-reveal>
             <div class="card-body">
-              <p class="card-kicker">01 · Interface craft</p>
+              <p class="card-kicker">01 · Hospital information system</p>
+              <h3 class="card-title">SIMRS and electronic medical records</h3>
+              <p class="card-meta">The hospital's main information system. I work on the clinical modules</p>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>EMR forms and emergency department (IGD) workflows</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>Printed clinical documents and discharge medical resumes</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>Lab results, inpatient care and BPJS SEP issuing</span>
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Tech stack">
+                <li>Laravel</li>
+                <li>AngularJS</li>
+                <li>Angular Material</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <p class="card-figure"><span class="card-figure-num">1,748</span> commits since Feb 2025</p>
+              <span class="private-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repository</span>
+            </div>
+          </article>
+
+          <article class="card card--span-5" data-reveal>
+            <div class="card-body">
+              <p class="card-kicker">02 · Reporting and bridging</p>
+              <h3 class="card-title">soedo-report</h3>
+              <p class="card-meta">Reads SIMRS data without touching it, and turns it into reports, printouts and BPJS and SATUSEHAT bridging</p>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>PDF and preview printouts for the hospital's ERM forms</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>Read-only connection to the existing SIMRS database</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>Tested with Pest, typed with Larastan level 7</span>
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Tech stack">
+                <li>Laravel 13</li>
+                <li>Livewire 4</li>
+                <li>PostgreSQL</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <span class="private-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repository · in progress</span>
+            </div>
+          </article>
+
+          <article class="card card--span-5" data-reveal>
+            <div class="card-body">
+              <p class="card-kicker">03 · Hospital infrastructure</p>
+              <h3 class="card-title">Queue display kiosk manager</h3>
+              <p class="card-meta">One dashboard for every queue screen in the hospital: polyclinics, pharmacy and counters</p>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>Each screen sends a heartbeat every 15 seconds and picks up its assigned page</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>Remote reload, reboot and update from the dashboard</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>One-command installer turns an Ubuntu PC into a Chromium kiosk with an offline standby screen</span>
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Tech stack">
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>SQLite</li>
+                <li>Bash</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <span class="private-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repository</span>
+            </div>
+          </article>
+
+          <article class="card card--span-7" data-reveal>
+            <div class="card-body">
+              <p class="card-kicker">04 · Freelance</p>
+              <h3 class="card-title">SBI Workforce</h3>
+              <p class="card-meta">HR and operations platform for outsourced security, cleaning and logistics staff across several companies</p>
+              <ul class="check-list">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>GPS and selfie attendance with geofencing and a location trust score</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>QR patrol checkpoints and route maps for field officers</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>Payroll with BPJS and PPh 21 deductions, printable e-slips, and a mobile app</span>
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Tech stack">
+                <li>Next.js 15</li>
+                <li>TypeScript</li>
+                <li>PostgreSQL</li>
+                <li>Drizzle</li>
+                <li>Capacitor</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <span class="private-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repository</span>
+            </div>
+          </article>
+
+          <article class="card card--span-12 card--split" data-reveal>
+            <div class="card-body">
+              <p class="card-kicker">05 · Interface craft</p>
               <h3 class="card-title">This portfolio, from wireframe to final</h3>
               <p class="card-meta">Drag the handle to compare the first wireframe with the shipped page</p>
-
-              <div class="compare" id="craft-compare" style="--compare: 52%;">
-                <div class="compare-layer compare-before" aria-hidden="true">
-                  <span class="compare-tag compare-tag--end">Wireframe</span>
-                  <div class="wire">
-                    <span class="wire-line wire-line--sm"></span>
-                    <span class="wire-line wire-line--lg"></span>
-                    <span class="wire-line wire-line--lg wire-line--short"></span>
-                    <span class="wire-btn"></span>
-                  </div>
-                  <span class="wire-box"></span>
-                </div>
-
-                <div class="compare-layer compare-after" aria-hidden="true">
-                  <span class="compare-tag">Final</span>
-                  <div class="mini">
-                    <span class="mini-eyebrow">Bagas Aditia · Full-stack engineer</span>
-                    <span class="mini-title">I build hospital systems and their bridges</span>
-                    <span class="mini-btn">See selected work</span>
-                  </div>
-                  <span class="mini-term">
-                    <span><i>[00:03]</i> &lt;@bagas&gt; pong</span>
-                    <span><i>[00:04]</i> * now talking in #craft</span>
-                  </span>
-                </div>
-
-                <div class="compare-divider" aria-hidden="true">
-                  <span class="compare-handle">
-                    <svg class="icon" aria-hidden="true"><use href="#i-chevrons-left-right"/></svg>
-                  </span>
-                </div>
-
-                <input
-                  id="craft-slider"
-                  class="compare-range"
-                  type="range"
-                  min="0"
-                  max="100"
-                  value="52"
-                  aria-label="Compare wireframe and final page"
-                  aria-valuetext="52 percent final page"
-                >
-              </div>
-
               <ul class="tags" aria-label="Tech stack">
                 <li>HTML</li>
                 <li>CSS</li>
                 <li>Vanilla JS</li>
                 <li>SVG</li>
               </ul>
+              <div class="card-actions">
+                <a class="btn btn--secondary" href="https://github.com/bgsaditiya/portfolio" target="_blank" rel="noopener noreferrer">
+                  Source on GitHub
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+              </div>
             </div>
-            <div class="card-actions">
-              <a class="btn btn--secondary" href="https://github.com/bgsaditiya/portfolio" target="_blank" rel="noopener noreferrer">
-                Source on GitHub
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-              </a>
-            </div>
-          </article>
 
-          <article class="card" data-reveal>
-            <div class="card-body">
-              <p class="card-kicker">02 · Production health-tech</p>
-              <h3 class="card-title">SIMRS, EMR and national health API bridges</h3>
-              <p class="card-meta">TypeScript · React and React Native · GraphQL</p>
-              <ul class="check-list">
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>Clinical workflow modules for Hospital Information Systems (SIMRS) and Electronic Medical Records</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>Integrations that connect hospital backends with the BPJS and SatuSehat APIs</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>Reusable component libraries and predictable state management for daily hospital operations</span>
-                </li>
-              </ul>
-              <ul class="tags" aria-label="Tech stack">
-                <li>TypeScript</li>
-                <li>React Native</li>
-                <li>Next.js</li>
-                <li>GraphQL</li>
-              </ul>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn--secondary" href="https://github.com/bgsaditiya" target="_blank" rel="noopener noreferrer">
-                GitHub profile
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-              </a>
+            <div class="compare" id="craft-compare" style="--compare: 52%;">
+              <div class="compare-layer compare-before" aria-hidden="true">
+                <span class="compare-tag compare-tag--end">Wireframe</span>
+                <div class="wire">
+                  <span class="wire-line wire-line--sm"></span>
+                  <span class="wire-line wire-line--lg"></span>
+                  <span class="wire-line wire-line--lg wire-line--short"></span>
+                  <span class="wire-btn"></span>
+                </div>
+                <span class="wire-box"></span>
+              </div>
+
+              <div class="compare-layer compare-after" aria-hidden="true">
+                <span class="compare-tag">Final</span>
+                <div class="mini">
+                  <span class="mini-eyebrow">Bagas Aditia · Full-stack engineer</span>
+                  <span class="mini-title">I build hospital systems and their bridges</span>
+                  <span class="mini-btn">See selected work</span>
+                </div>
+                <span class="mini-term">
+                  <span><i>[00:03]</i> &lt;@bagas&gt; pong</span>
+                  <span><i>[00:04]</i> * now talking in #craft</span>
+                </span>
+              </div>
+
+              <div class="compare-divider" aria-hidden="true">
+                <span class="compare-handle">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevrons-left-right"/></svg>
+                </span>
+              </div>
+
+              <input
+                id="craft-slider"
+                class="compare-range"
+                type="range"
+                min="0"
+                max="100"
+                value="52"
+                aria-label="Compare wireframe and final page"
+                aria-valuetext="52 percent final page"
+              >
             </div>
           </article>
         </div>

@@ -814,7 +814,22 @@ p {
 
 @media (min-width: 900px) {
   .cards-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .card--span-5 { grid-column: span 5; }
+  .card--span-7 { grid-column: span 7; }
+  .card--span-12 { grid-column: span 12; }
+
+  .card.card--split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+    align-items: center;
+  }
+
+  .card.card--split .compare {
+    margin-top: 0;
   }
 }
 
@@ -862,6 +877,47 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.card--split .card-actions {
+  margin-top: 32px;
+}
+
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.card-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.card-figure-num {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.private-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-3);
 }
 
 .tags {
