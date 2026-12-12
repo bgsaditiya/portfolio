@@ -1,92 +1,71 @@
-# Retro Pixel Developer Portfolio
+# Bagas Aditia — Portfolio
 
-Website portfolio bertema **Retro Pixel 8-Bit / Monospace** yang dibuat berdasarkan desain dari Google Stitch (`Responsive GitHub Portfolio Website`).
+Website portofolio statis milik **Bagas Aditia**, Full-Stack Software Engineer yang berbasis di Trenggalek — membangun sistem rumah sakit (SIMRS & EMR) serta integrasinya dengan API BPJS dan SatuSehat.
 
-- **Screen 1 (Desktop)**: `Retro Pixel Portfolio - Animated Background` (ID: `98aff84ad88b4cb49eef15dd905dd05c`)
-- **Screen 2 (Mobile)**: `Retro Pixel Portfolio - Mobile Responsive` (ID: `c8ded8e136894b6a95f6145338482795`)
+Live: [bgsaditiya.github.io/portfolio](https://bgsaditiya.github.io/portfolio/)
 
-| Tampilan Desktop (Screen 1) | Tampilan Mobile (Screen 2) |
-|---|---|
-| ![Desktop View](assets/screen_1_desktop.jpg) | ![Mobile View](assets/screen_2_mobile.png) |
+![Social Share Preview](assets/og-preview.png)
 
 ---
 
-## 🎨 Token Desain & Spesifikasi Persis (Stitch Design)
+## Sistem Desain ([docs/DESIGN.md](docs/DESIGN.md))
 
-### 1. Hex Color Palette
-| Token | Hex Code | Deskripsi |
+Mengusung palet **warm paper**, **night-ink terminal**, dan **satu warna aksen pink** dengan pendekatan zero-build (HTML5, CSS3, Vanilla JS).
+
+### 1. Palet Warna
+
+| Peran | Light (`paper`) | Dark (`night`) |
 |---|---|---|
-| `retro.black` | `#0a0d12` | Background utama / dark canvas |
-| `retro.dark` | `#121720` | Container & card background |
-| `retro.card` | `#161d28` | Inner card background |
-| `retro.accent` | `#E2E8F0` | Primary slate/silver accent |
-| `retro.accentSubtle` | `#94A3B8` | Subtle slate text & border |
-| `retro.sage` | `#5EEAD4` | Mint / sage green badge & highlight |
-| `retro.lime` | `#4ADE80` | Retro lime green |
-| `retro.cyan` | `#38BDF8` | Cyan terminal highlight & links |
-| `retro.pink` | `#F472B6` | Pixel heart & accent |
-| `retro.purple` | `#A78BFA` | Web3 card & companion bot highlight |
-| `retro.muted` | `#64748B` | Secondary text & shadow accent |
-| `retro.border` | `#273548` | Container divider & card borders |
+| Page | `#f7f4ee` | `#161513` |
+| Card | `#fdfbf7` | `#1c1a18` |
+| Raised | `#efe9df` | `#262421` |
+| Primary text | `#1f1b16` | `#efe9de` |
+| Secondary text | `#5e554a` | `#aaa398` |
+| Muted text | `#746b5f` | `#8a847a` |
+| Accent | `#e11d74` (`#c2185f` ink) | `#f0609e` |
+| Positive / Error | `#4cc38a` / `#dc2626` | — |
 
-### 2. Shadows & Borders
-- **Border Radius**: `0px` (`rounded-none` di seluruh elemen untuk mempertahankan estetika 8-bit pixel art).
-- **Pixel Shadows**:
-  - `pixel-accent`: `4px 4px 0px #94A3B8`
-  - `pixel-accent-sm`: `2px 2px 0px #64748B`
-  - `pixel-purple`: `4px 4px 0px #A78BFA`
-  - `pixel-cyan`: `4px 4px 0px #38BDF8`
-  - `pixel-white`: `4px 4px 0px #CBD5E1`
-  - `pixel-hover`: `5px 5px 0px #E2E8F0`
+### 2. Tipografi (Self-Hosted)
 
-### 3. Tipografi
-- **Pixel Heading**: `'Press Start 2P', monospace`
-- **Pixel Subheading**: `'Silkscreen', monospace`
-- **Body & Code**: `'Space Mono', 'JetBrains Mono', monospace`
+Seluruh font di-host lokal di `assets/fonts/` tanpa request CDN pihak ketiga:
+
+- **UI & Display**: `Bricolage Grotesque` (variable font, `opsz 12..96`, `wdth 75..100`, `wght 400..800`)
+- **Timestamp, Meta & Terminal**: `JetBrains Mono` (`400`, `500`)
 
 ---
 
-## 🚀 Fitur Unggulan
+## Fitur Utama
 
-- **Responsive**: Dioptimalkan penuh untuk Desktop, Tablet, dan Mobile (dilengkapi mobile navigation toggle).
-- **Retro CRT Scanline & Dot Grid**: Background matrix radial gradient dan efek scanline CRT vintage.
-- **Pure SVG Pixel Art**: Karakter avatar ninja, companion cat bot, dan icon project sepenuhnya berbasis SVG (tanpa dependensi gambar eksternal yang lambat).
-- **Interactive**:
-  - Accordion riwayat kerja (Experience Quest Log) dengan indikator rotasi `+` ke `x`.
-  - Simulasi transmisi formulir kontak interaktif.
-  - Smooth anchor scrolling ke seluruh section.
-- **GitHub Pages Ready**: Tanpa proses build yang rumit. Langsung deploy via GitHub Pages atau GitHub Actions.
+- **Hero & Maskot Interaktif**: Jendela terminal mIRC live dengan maskot SVG yang mengikuti posisi kursor dan bereaksi saat diklik (perubahan ekspresi, gelembung teks, dan confetti burst).
+- **Selected Work & Before/After Slider (`#craft`)**: Showcase proyek dengan slider perbandingan interaktif (*Wireframe/Raw* ↔ *Final UI*).
+- **Origin Story & Live Clock (`#about`)**: Jam lokal Trenggalek real-time (`WIB` / `Asia/Jakarta`) dan daftar *"Currently tinkering with"*.
+- **Career Log (`#experience`) & Quick FAQ (`#contact`)**: Accordion `<details>` dengan transisi halus dan metadata monospace.
+- **Retro mIRC Easter Egg**: Klik badge atau ketik `/mirc` untuk membuka `<dialog>` interaktif dengan perintah (`/help`, `/stack`, `/slap`, `/pink`, `/clear`, `/quit`).
+- **Aksesibel & Patuh `prefers-reduced-motion`**: Skip link, inline Lucide SVG sprite, validasi form aksesibel, tombol salin email, dan social preview (`assets/og-preview.png` 1200×630).
 
 ---
 
-## 📦 Cara Deploy ke GitHub Pages
+## Struktur Proyek
 
-### Opsi 1: GitHub Actions (Otomatis & Direkomendasikan)
-File workflow sudah tersedia di `.github/workflows/deploy.yml`.
-1. Push repository ini ke GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial retro pixel portfolio"
-   git branch -M main
-   git remote add origin https://github.com/<username>/<repo-name>.git
-   git push -u origin main
-   ```
-2. Di repository GitHub Anda, buka menu **Settings** > **Pages**.
-3. Pada bagian **Build and deployment** > **Source**, pilih **GitHub Actions**.
-4. Workflow akan otomatis berjalan dan website aktif dalam beberapa detik.
-
-### Opsi 2: Deploy from a Branch (Manual)
-1. Push file ke branch `main`.
-2. Buka repository GitHub Anda > **Settings** > **Pages**.
-3. Di bagian **Source**, pilih **Deploy from a branch**.
-4. Pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
+```text
+.
+├── index.html          # Halaman utama & inline SVG sprite
+├── assets/
+│   ├── styles.css      # Design tokens & layout responsive
+│   ├── main.js         # Interaktivitas (maskot, slider, jam WIB, mIRC dialog, form)
+│   ├── og-preview.png  # Gambar preview Open Graph (1200×630)
+│   └── fonts/          # Bricolage Grotesque & JetBrains Mono (.woff2)
+├── docs/
+│   └── DESIGN.md       # Spesifikasi sistem desain
+└── .github/workflows/
+    └── deploy.yml      # Auto-deploy ke GitHub Pages
+```
 
 ---
 
-## 🛠️ Menjalankan Secara Lokal
+## Menjalankan Secara Lokal
 
-Cukup buka [index.html](/home/silverking/Project-dev/portfolio-bagas/index.html) langsung di browser Anda, atau gunakan server lokal ringan:
+Karena situs ini statis tanpa tahap build, cukup jalankan server HTTP lokal dari root repositori:
 
 ```bash
 # Python 3
@@ -96,4 +75,14 @@ python3 -m http.server 3000
 npx serve .
 ```
 
-Buka `http://localhost:3000` pada peramban Anda.
+Buka `http://localhost:3000` di browser.
+
+---
+
+## Deploy ke GitHub Pages
+
+Workflow sudah tersedia di [.github/workflows/deploy.yml](.github/workflows/deploy.yml) dan otomatis berjalan setiap ada push ke branch `main` atau `master`:
+
+1. Buka **Settings** > **Pages** pada repositori GitHub.
+2. Pada **Build and deployment** > **Source**, pilih **GitHub Actions**.
+3. Push perubahan ke `main` untuk memicu deploy otomatis.
