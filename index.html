@@ -1548,41 +1548,70 @@ function buildAbout(root, ui) {
   };
   const chrome = patch(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.07 }));
 
-  /* The sigil: a Flower of Life drawn in chrome tubes on a shallow dome,
-     inside a double ring, following the reference the user supplied. */
+  /* The sigil: a thorned star of tapered chrome tubes, following the
+     reference the user supplied. No ring around it. */
   const model = new THREE.Group();
   const inner = new THREE.Group();
   model.add(inner);
 
-  // Flower of Life on a dome: 37 circles on a hex lattice, each bent onto
-  // a sphere cap so the pattern bulges toward the viewer, framed by a
-  // double ring at the dome's base.
-  const S = 1.6;
-  const D = 0.345;                      // lattice step = circle radius
-  const RS = 1.75;                      // sphere radius of the dome
-  const baseZ = Math.sqrt(RS * RS - S * S);
-  const domeZ = (x, y) => Math.sqrt(Math.max(0, RS * RS - x * x - y * y)) - baseZ;
-  const flower = new THREE.Group();
-  const centers = [];
-  for (let q = -3; q <= 3; q++) {
-    for (let r = Math.max(-3, -q - 3); r <= Math.min(3, -q + 3); r++) {
-      centers.push([D * (q + r / 2), D * (r * Math.sqrt(3) / 2)]);
+  // Thorned star after the user's reference: a long blade, two crossed
+  // arms, a woven hexagram, bracket curves, hooked horns and drips. Every
+  // stroke is a round chrome tube that tapers to a point, so it has volume.
+  const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+  const sigil = new THREE.Group();
+  // tube along a curve whose radius follows rf(t), t = 0..1
+  const taper = (curve, rf, seg = 48, rad = 10) => {
+    const g = new THREE.TubeGeometry(curve, seg, 1, rad, false);
+    const pos = g.attributes.position;
+    const c = new THREE.Vector3(), p = new THREE.Vector3();
+    for (let i = 0; i <= seg; i++) {
+      const t = i / seg;
+      curve.getPointAt(t, c);
+      const r = Math.max(0.0015, rf(t));
+      for (let k = 0; k <= rad; k++) {
+        const idx = i * (rad + 1) + k;
+        p.fromBufferAttribute(pos, idx).sub(c).multiplyScalar(r).add(c);
+        pos.setXYZ(idx, p.x, p.y, p.z);
+      }
     }
-  }
-  centers.forEach(([cx, cy]) => {
-    const pts = [];
-    for (let k = 0; k < 72; k++) {
-      const a = (k / 72) * Math.PI * 2;
-      const x = cx + Math.cos(a) * D, y = cy + Math.sin(a) * D;
-      pts.push(new THREE.Vector3(x, y, domeZ(x, y)));
-    }
-    const curve = new THREE.CatmullRomCurve3(pts, true);
-    flower.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 96, 0.016, 6, true), chrome));
+    g.computeVertexNormals();
+    return new THREE.Mesh(g, chrome);
+  };
+  const line = (a, b) => new THREE.LineCurve3(a, b);
+  const bez = (a, m, b) => new THREE.QuadraticBezierCurve3(a, m, b);
+  const blade = (r) => (t) => r * Math.pow(Math.sin(Math.PI * t), 0.6);   // pointed both ends
+  const horn = (r) => (t) => r * Math.pow(1 - t, 0.8);                     // thick root, sharp tip
+  const add = (m) => { sigil.add(m); return m; };
+  const both = (fn) => { fn(1); fn(-1); };
+
+  // vertical: short top spike and long lower blade
+  add(taper(line(V(0, 1.1), V(0, 0.15)), blade(0.08)));
+  add(taper(line(V(0, 0.35), V(0, -2.0)), (t) => 0.12 * Math.pow(1 - t, 0.7) * Math.min(1, t * 8)));
+  // crossed arms
+  both((s) => add(taper(bez(V(-0.95 * s, 0.78, 0.04 * s), V(0.1 * s, 0.05, 0.08 * s), V(1.3 * s, -0.95, 0)), blade(0.1), 64)));
+  // "A" above, "V" below
+  both((s) => add(taper(line(V(0, 0.82, 0.03), V(0.32 * s, 0.02, 0.03)), blade(0.05))));
+  both((s) => add(taper(line(V(0.32 * s, -0.18, -0.03), V(0, -1.15, -0.03)), blade(0.05))));
+  // woven hexagram at the heart
+  [0, Math.PI].forEach((rot, n) => {
+    const pts = [0, 1, 2].map((k) => {
+      const a = rot + Math.PI / 2 + (k * 2 * Math.PI) / 3;
+      return V(Math.cos(a) * 0.46, 0.2 + Math.sin(a) * 0.46, n ? -0.05 : 0.05);
+    });
+    for (let k = 0; k < 3; k++) add(taper(line(pts[k], pts[(k + 1) % 3]), blade(0.04)));
   });
-  inner.add(flower);
-  const ringA = new THREE.Mesh(new THREE.TorusGeometry(S * 0.94, 0.028, 16, 200), chrome);
-  const ringB = new THREE.Mesh(new THREE.TorusGeometry(S, 0.028, 16, 200), chrome);
-  inner.add(ringA, ringB);
+  // bracket curves on each side
+  both((s) => add(taper(bez(V(0.55 * s, 0.6, -0.02), V(0.98 * s, 0.05, -0.06), V(0.5 * s, -0.55, -0.02)), blade(0.055), 48)));
+  // hooked horns at the upper arm tips, and thorns
+  both((s) => add(taper(bez(V(0.78 * s, 0.6), V(0.98 * s, 0.82, 0.02), V(0.9 * s, 1.08, 0.03)), horn(0.07))));
+  both((s) => add(taper(bez(V(0.66 * s, 0.6), V(0.76 * s, 0.72), V(0.68 * s, 0.9, 0.02)), horn(0.05))));
+  both((s) => add(taper(bez(V(0.05 * s, 0.7), V(0.16 * s, 0.82), V(0.27 * s, 0.82, 0.02)), horn(0.04))));
+  both((s) => add(taper(bez(V(1.0 * s, -0.66), V(1.12 * s, -0.5), V(1.1 * s, -0.36, 0.02)), horn(0.05))));
+  both((s) => add(taper(bez(V(0.42 * s, 0.32), V(0.55 * s, 0.4), V(0.6 * s, 0.55, 0.03)), horn(0.035))));
+  // drips hanging from the arms and brackets
+  [[0.62, 0.5, 0.42], [0.5, -0.35, 0.5], [0.88, 0.18, 0.36], [0.74, -0.52, 0.4], [0.3, 0.02, 0.3]].forEach(([x, y, len]) =>
+    both((s) => add(taper(line(V(x * s, y, 0.02), V(x * s, y - len, 0.02)), (t) => 0.04 * Math.pow(1 - t, 0.5) * (0.7 + 0.3 * Math.sin(Math.PI * t))))));
+  inner.add(sigil);
   const eyes = [];
 
   const box = new THREE.Box3().setFromObject(inner);
@@ -1785,7 +1814,7 @@ function buildAbout(root, ui) {
     upp = (2 * 21 * Math.tan(22.5 * D2R)) / H;
     const upp1 = (2 * 14 * Math.tan(22.5 * D2R)) / H;
     const f = W <= 1024 ? 0.85 : W <= 1440 ? 0.9 : 1;
-    model.scale.setScalar((260 * f * upp1) / botH);
+    model.scale.setScalar((300 * f * upp1) / botH);
     layoutText();
   }
   layout();
@@ -1825,8 +1854,8 @@ function buildAbout(root, ui) {
 
   /* ---------- bot behaviour ---------- */
   const rot = { x: 0, y: 0, z: 0 };
-  // A flat ring reads squashed when tilted far, so the sigil leans only a little
-  const target = { x: TOUCH ? 0 : -0.14, y: TOUCH ? 0 : 0.2, z: TOUCH ? 0 : 0.05 };
+  // The sigil leans with the cursor far enough to show its volume
+  const target = { x: TOUCH ? 0 : -0.15, y: TOUCH ? 0 : 0.35, z: TOUCH ? 0 : 0.05 };
   const fx = { x: 0, y: 0, z: 0, shake: 0, spin: 0 };
   const flt = { phase: 0, y: 0, speed: 1, amp: 1 };
   const eyeS = { v: 1 };
@@ -2011,7 +2040,7 @@ function buildAbout(root, ui) {
     const k8 = 1 - Math.pow(1 - 0.08, 60 * dt);
     if (!TOUCH && !sleeping && mouse) {
       const nx = (mouse.x - W / 2) / (W / 2), ny = (mouse.y - H / 2) / (H / 2);
-      target.x = clamp(ny * 0.3, -0.2, 0.2); target.y = clamp(nx * 0.35, -0.24, 0.24); target.z = 0.05 * nx;
+      target.x = clamp(ny * 0.4, -0.3, 0.3); target.y = clamp(nx * 0.6, -0.45, 0.45); target.z = 0.05 * nx;
     }
     if (!TOUCH && U.uReveal.value >= 1 && !sleeping && now - lastInput > 30000) sleep();
     const tgt = sleeping ? sleepTarget : target;
