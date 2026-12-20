@@ -54,8 +54,8 @@ a { color: inherit; text-decoration: none; }
 
 /* Dock */
 .dock {
-  position: fixed; bottom: 18px; left: 0; right: 0; margin: auto; width: max-content;
-  display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 12px;
+  position: fixed; bottom: 16px; left: 0; right: 0; margin: auto; width: max-content;
+  display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 12px;
   background: rgba(28, 28, 30, .66);
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, .06);
@@ -63,9 +63,10 @@ a { color: inherit; text-decoration: none; }
   z-index: 50; opacity: 0; pointer-events: none;
 }
 .dock.is-on { pointer-events: auto; }
-.dock-mark { font-weight: 600; font-size: 14px; letter-spacing: -.02em; padding: 6px 10px 6px 8px; }
-.dock-div { width: 1px; height: 18px; background: rgba(255, 255, 255, .1); margin: 0 4px; }
-.tab { height: 30px; display: flex; align-items: center; padding: 0 9px; border-radius: 5px; transition: background-color .3s var(--ease); }
+.dock-mark { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 8px; border-radius: 8px; font-weight: 600; font-size: 14px; letter-spacing: -.02em; }
+.dock-beat { width: 6px; height: 6px; border-radius: 50%; background: #4cc38a; }
+.dock-div { width: 1px; height: 16px; background: rgba(255, 255, 255, .1); margin: 0 4px; }
+.tab { height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 8px; transition: background-color .3s var(--ease); }
 .tab:hover { background: rgba(255, 255, 255, .06); }
 .tab.is-active { background: rgba(255, 255, 255, .1); }
 .tab-label {
@@ -76,20 +77,20 @@ a { color: inherit; text-decoration: none; }
 .tab.is-active .tab-label { max-width: 120px; opacity: 1; margin-right: 3px; }
 .tab-num { font-weight: 500; font-size: 12px; line-height: 1; transform: translateY(-1px); transition: font-size .7s var(--ease), transform .7s var(--ease); }
 .tab.is-active .tab-num { font-size: 10px; transform: translateY(-6px); }
-.menu-dot { width: 30px; height: 30px; border-radius: 5px; display: grid; place-items: center; transition: background-color .3s var(--ease); }
+.menu-dot { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; transition: background-color .3s var(--ease); }
 .menu-dot:hover { background: rgba(255, 255, 255, .06); }
 .menu-dot i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); transition: transform .5s var(--ease); }
 .menu-dot[aria-expanded="true"] i { transform: scale(2.2); }
 .menu {
-  position: fixed; bottom: 66px; left: 50%; margin-left: -110px; width: 220px; padding: 14px;
-  border-radius: 8px; background: rgba(22, 22, 24, .82);
+  position: fixed; bottom: 68px; left: 50%; margin-left: -110px; width: 220px; padding: 16px;
+  border-radius: 12px; background: rgba(22, 22, 24, .82);
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   border: 1px solid var(--line);
   transform: translateY(6px) scale(.98); transform-origin: bottom center; opacity: 0; pointer-events: none;
   transition: opacity .35s var(--ease), transform .5s var(--ease); z-index: 49;
 }
 .menu.is-open { transform: none; opacity: 1; pointer-events: auto; }
-.menu p { font-size: 12px; line-height: 1.4; color: var(--mute); margin-bottom: 10px; }
+.menu p { font-size: 12px; line-height: 16px; color: var(--mute); margin-bottom: 12px; }
 .menu a { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--serif); font-size: 17px; padding: 8px 0; border-top: 1px solid var(--line); }
 .menu a span { font-family: var(--sans); font-size: 11px; color: var(--mute); }
 
@@ -106,21 +107,19 @@ a { color: inherit; text-decoration: none; }
 .g-caption-in { display: flex; align-items: baseline; gap: 6px; line-height: 20px; white-space: nowrap; }
 .g-caption-title { font-weight: 500; font-size: 13px; }
 .g-caption-cat { font-family: var(--serif); font-size: 14px; color: var(--mute); }
-.g-hint { position: absolute; bottom: 78px; left: 0; right: 0; text-align: center; font-size: 10px; letter-spacing: .24em; color: var(--mute); opacity: 0; pointer-events: none; }
+.g-hint { position: absolute; bottom: 80px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .01em; color: var(--mute); opacity: 0; pointer-events: none; }
 .cur-label {
   position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
   font-weight: 500; font-size: 12px; line-height: 1; padding: 6px 8px; border-radius: 4px;
   color: #0c0c0d; background: rgba(237, 237, 235, .92); opacity: 0; transform: scale(.6);
 }
-.overview { position: absolute; left: 0; right: 0; bottom: 78px; margin: auto; width: calc(100% - 32px); max-width: 600px; opacity: 0; visibility: hidden; }
+.overview { position: absolute; left: 0; right: 0; bottom: 80px; margin: auto; width: calc(100% - 32px); max-width: 600px; opacity: 0; visibility: hidden; }
 .ov-head { display: flex; align-items: baseline; gap: 8px; }
 .ov-title { font-weight: 500; font-size: 15px; }
 .ov-meta { font-family: var(--serif); font-size: 15px; color: var(--mute); }
-.ov-close { margin-left: auto; align-self: center; height: 26px; padding: 0 10px; border-radius: 5px; font-size: 12px; background: var(--pill); transition: background-color .3s var(--ease); }
+.ov-close { margin-left: auto; align-self: center; height: 28px; padding: 0 12px; border-radius: 8px; font-size: 12px; background: var(--pill); transition: background-color .3s var(--ease); }
 .ov-close:hover { background: var(--pill-h); }
-.ov-desc { margin-top: 10px; max-width: 54ch; font-family: var(--serif); font-size: 17px; line-height: 1.35; color: #cfcfcc; }
-.ov-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.ov-tags span { font-size: 11px; padding: 4px 8px; border-radius: 4px; background: var(--pill); }
+.ov-desc { margin-top: 12px; max-width: 54ch; font-family: var(--serif); font-size: 17px; line-height: 1.35; color: #cfcfcc; }
 
 /* Projects overlays */
 .p-bubble {
@@ -140,12 +139,12 @@ a { color: inherit; text-decoration: none; }
 .lb-head { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; }
 .lb-title { font-weight: 500; font-size: 15px; }
 .lb-cat { font-family: var(--serif); font-size: 15px; color: var(--mute); }
-.lb-close { margin-left: auto; align-self: center; height: 26px; padding: 0 10px; border-radius: 5px; font-size: 12px; background: var(--pill); transition: background-color .3s var(--ease); }
+.lb-close { margin-left: auto; align-self: center; height: 28px; padding: 0 12px; border-radius: 8px; font-size: 12px; background: var(--pill); transition: background-color .3s var(--ease); }
 .lb-close:hover { background: var(--pill-h); }
 .lb-desc { margin-top: 8px; max-width: 60ch; font-family: var(--serif); font-size: 17px; line-height: 1.35; color: #cfcfcc; }
 
 /* About overlay */
-.a-hint { position: absolute; bottom: 78px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; font-size: 11px; letter-spacing: .22em; color: var(--mute); opacity: 0; pointer-events: none; }
+.a-hint { position: absolute; bottom: 80px; left: 0; right: 0; display: flex; justify-content: center; gap: 4px; font-size: 12px; letter-spacing: .01em; color: var(--mute); opacity: 0; pointer-events: none; }
 .a-hint i { font-style: normal; display: inline-block; }
 
 @media (max-width: 1024px) {
@@ -165,12 +164,11 @@ a { color: inherit; text-decoration: none; }
   <p class="g-side g-side--l" aria-hidden="true"><span>Bagas Aditia</span></p>
   <p class="g-side g-side--r" aria-hidden="true"><span>Full-stack Engineer</span></p>
   <div class="g-caption" aria-live="polite"><div class="g-caption-mask"><div class="g-caption-in"></div></div></div>
-  <p class="g-hint" aria-hidden="true">DRAG TO EXPLORE</p>
+  <p class="g-hint" aria-hidden="true">Drag to explore</p>
   <p class="g-counter" aria-hidden="true"><span>001</span></p>
   <div class="overview" role="dialog" aria-label="Project overview">
     <div class="ov-head"><span class="ov-title"></span><span class="ov-meta"></span><button class="ov-close" type="button">Close</button></div>
     <p class="ov-desc"></p>
-    <div class="ov-tags"><span>Live preview</span><span>Procedural</span><span>WebGL</span></div>
   </div>
   <div class="cur-label" aria-hidden="true">Overview</div>
 </section>
@@ -182,7 +180,7 @@ a { color: inherit; text-decoration: none; }
 
 <section class="view" id="view-about" aria-label="About">
   <div class="stage"></div>
-  <p class="a-hint" aria-hidden="true">SCROLL <i>→</i></p>
+  <p class="a-hint" aria-hidden="true">Scroll <i>→</i></p>
 </section>
 
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Project">
@@ -194,7 +192,7 @@ a { color: inherit; text-decoration: none; }
 </div>
 
 <nav class="dock" aria-label="Views">
-  <a class="dock-mark" href="#gallery">BA.DEV</a>
+  <a class="dock-mark" href="#gallery"><span class="dock-beat" aria-hidden="true"></span>BA.DEV</a>
   <span class="dock-div" aria-hidden="true"></span>
   <a class="tab" href="#gallery" data-view="gallery"><span class="tab-label">Gallery</span><span class="tab-num">1</span></a>
   <a class="tab" href="#projects" data-view="projects"><span class="tab-label">Projects</span><span class="tab-num">2</span></a>
@@ -203,7 +201,7 @@ a { color: inherit; text-decoration: none; }
   <button class="menu-dot" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
 </nav>
 <div class="menu" id="menu">
-  <p>Building hospital systems in Trenggalek. Open to select freelance work.</p>
+  <p>Building hospital systems in Trenggalek</p>
   <a href="#about">About <span>03</span></a>
   <a href="#projects">Index <span>02</span></a>
   <a href="#gallery">Sphere <span>01</span></a>
@@ -234,44 +232,44 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ITEMS = [
   { title: 'SIMRS and EMR', category: 'Hospital system', year: '2025', kind: 'form', accent: '#f0609e',
     desc: 'Clinical modules of the hospital’s main information system: EMR forms, emergency workflows and discharge resumes.' },
-  { title: 'soedo-report', category: 'Reporting', year: '2026', kind: 'report', accent: '#3fb8cc',
+  { title: 'soedo-report', category: 'Reporting', year: '2026', kind: 'report', accent: '#f0609e',
     desc: 'Reads SIMRS data without touching it, and turns it into reports, printouts and BPJS and SatuSehat bridging.' },
-  { title: 'Queue Kiosk Manager', category: 'Infrastructure', year: '2026', kind: 'queue', accent: '#4cc38a',
+  { title: 'Queue Kiosk Manager', category: 'Infrastructure', year: '2026', kind: 'queue', accent: '#f0609e',
     desc: 'One dashboard for every queue screen in the hospital. Each screen sends a heartbeat every 15 seconds.' },
-  { title: 'SBI Workforce', category: 'Freelance', year: '2026', kind: 'map', accent: '#f2b98d',
+  { title: 'SBI Workforce', category: 'Freelance', year: '2026', kind: 'map', accent: '#f0609e',
     desc: 'HR and operations platform for outsourced security, cleaning and logistics staff across several companies.' },
   { title: 'This Portfolio', category: 'Interface craft', year: '2026', kind: 'terminal', accent: '#f0609e',
     lines: ['> /help', '* commands: /help /slap /mirc /clear', '> /mirc', '* theme: warm dark, one pink accent', '* 3D: monitor, map, desk, halftone'],
     desc: 'A zero-build portfolio with a 3D monitor, an integration map and an mIRC terminal that answers back.' },
   { title: 'VClaim SEP', category: 'Integration', year: '2025', kind: 'packets', accent: '#f0609e',
     desc: 'Every insured visit gets its SEP issued through BPJS VClaim, straight from the registration desk.' },
-  { title: 'BPJS Antrean', category: 'Integration', year: '2025', kind: 'queue', accent: '#3fb8cc',
+  { title: 'BPJS Antrean', category: 'Integration', year: '2025', kind: 'queue', accent: '#f0609e',
     desc: 'Queue entries are sent to BPJS Antrean the moment a patient checks in.' },
-  { title: 'SatuSehat Encounter', category: 'Integration', year: '2025', kind: 'json', accent: '#4cc38a',
+  { title: 'SatuSehat Encounter', category: 'Integration', year: '2025', kind: 'json', accent: '#f0609e',
     desc: 'Encounters, diagnoses and observations reported to the Ministry of Health in FHIR R4.' },
-  { title: 'IGD Workflow', category: 'Clinical', year: '2025', kind: 'form', accent: '#e5484d',
+  { title: 'IGD Workflow', category: 'Clinical', year: '2025', kind: 'form', accent: '#f0609e',
     desc: 'Emergency department triage, handover and EMR forms that hold up on a busy night shift.' },
   { title: 'Discharge Resume', category: 'Clinical', year: '2025', kind: 'report', accent: '#f0609e',
     desc: 'Printed clinical documents and discharge medical resumes, laid out for the hospital’s own forms.' },
-  { title: 'Lab Results', category: 'Clinical', year: '2025', kind: 'chart', accent: '#3fb8cc',
+  { title: 'Lab Results', category: 'Clinical', year: '2025', kind: 'chart', accent: '#f0609e',
     desc: 'Lab results flowing into inpatient care, readable at a glance at the bedside.' },
-  { title: 'GPS Attendance', category: 'Freelance', year: '2026', kind: 'map', accent: '#4cc38a',
+  { title: 'GPS Attendance', category: 'Freelance', year: '2026', kind: 'map', accent: '#f0609e',
     desc: 'Selfie attendance with geofencing and a location trust score for field staff.' },
   { title: 'QR Patrol', category: 'Freelance', year: '2026', kind: 'map', accent: '#f0609e',
     desc: 'QR checkpoints and route maps that show where every security officer has been.' },
-  { title: 'Payroll E-slip', category: 'Freelance', year: '2026', kind: 'report', accent: '#f2b98d',
+  { title: 'Payroll E-slip', category: 'Freelance', year: '2026', kind: 'report', accent: '#f0609e',
     desc: 'Payroll with BPJS and PPh 21 deductions and printable e-slips for every worker.' },
-  { title: 'Integration Map', category: 'Interface craft', year: '2026', kind: 'packets', accent: '#3fb8cc',
+  { title: 'Integration Map', category: 'Interface craft', year: '2026', kind: 'packets', accent: '#f0609e',
     desc: 'Simulated traffic between SIMRS, EMR, BPJS and SatuSehat, drawn in WebGL.' },
-  { title: 'Kiosk Installer', category: 'Infrastructure', year: '2026', kind: 'terminal', accent: '#4cc38a',
+  { title: 'Kiosk Installer', category: 'Infrastructure', year: '2026', kind: 'terminal', accent: '#f0609e',
     lines: ['$ curl -fsSL kiosk.sh | bash', '* installing chromium kiosk', '* registering screen POLI-03', '* heartbeat every 15s', '* offline standby ready'],
     desc: 'One command turns an Ubuntu PC into a Chromium kiosk with an offline standby screen.' },
-  { title: 'mIRC Bots', category: 'Origin', year: 'Early days', kind: 'terminal', accent: '#f2b98d',
+  { title: 'mIRC Bots', category: 'Origin', year: 'Early days', kind: 'terminal', accent: '#f0609e',
     lines: ['on *:TEXT:!ping:#:{', '  msg $chan pong', '}', '<@bagas> !ping', '<bot> pong'],
     desc: 'Where it started: scripting bots in early mIRC days.' },
-  { title: 'Product Photo Editing', category: 'Career', year: '2024', kind: 'photo', accent: '#f2b98d',
+  { title: 'Product Photo Editing', category: 'Career', year: '2024', kind: 'photo', accent: '#f0609e',
     desc: 'Fashion and e-commerce product photos edited every day for online retailers, on tight deadlines.' },
-  { title: 'Read-only Bridge', category: 'Reporting', year: '2026', kind: 'json', accent: '#3fb8cc',
+  { title: 'Read-only Bridge', category: 'Reporting', year: '2026', kind: 'json', accent: '#f0609e',
     desc: 'A read-only connection to the existing SIMRS database, tested with Pest and typed with Larastan level 7.' },
   { title: 'Variable Type', category: 'Tinkering', year: '2026', kind: 'type', accent: '#f0609e',
     desc: 'CSS scroll-driven motion and variable font micro-interactions.' },
@@ -1141,7 +1139,7 @@ function buildProjects(root, ui) {
   const camera = new THREE.PerspectiveCamera(35, 1, 1, 10000);
   const rt = new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType });
   const post = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
-    uniforms: { tScene: { value: rt.texture }, uBand: { value: 0.08 }, uStrength: { value: 1 } },
+    uniforms: { tScene: { value: rt.texture }, uBand: { value: 0.08 }, uStrength: { value: 0.6 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: LENS_FRAG, depthTest: false, depthWrite: false,
   }));
@@ -1447,9 +1445,9 @@ const BOT_FRAG_MAIN = /* glsl */`
     vec3 liquidCol = gl_FragColor.rgb * 0.55 + uLiquid * 0.55;
     gl_FragColor.rgb = mix(gl_FragColor.rgb, liquidCol, liq * 0.85);
     float men = pow(1.0 - clamp(d / (uBand * 0.18), 0.0, 1.0), 3.0) * 1.4 * (0.75 + 0.25 * sin(uTime * 6.0 + vBotPos.x * 8.0));
-    gl_FragColor.rgb += uBlue * men * (1.0 - smoothstep(0.9, 1.0, uReveal));
+    gl_FragColor.rgb += uBlue * men * 0.35 * (1.0 - smoothstep(0.9, 1.0, uReveal));
     float hd = length(vBotPos - uHit);
-    float g = pow(clamp(1.0 - max(hd - 0.262, 0.0) / 1.09, 0.0, 1.0), 3.0) * 0.4 * uHover;
+    float g = pow(clamp(1.0 - max(hd - 0.262, 0.0) / 1.09, 0.0, 1.0), 3.0) * 0.12 * uHover;
     gl_FragColor.rgb += uBlue * g;
   }
 `;
@@ -1479,7 +1477,7 @@ const DISC_FRAG = /* glsl */`
       for (int i = 0; i < 8; i++) {
         float f = float(i) / 7.0 - 0.5;
         vec3 w = vec3(exp(-pow((f + 0.35) / 0.22, 2.0)), exp(-pow(f / 0.22, 2.0)), exp(-pow((f - 0.35) / 0.22, 2.0)));
-        acc += texture2D(tBg, suv + nd2 * f * disp * 8.0).rgb * w;
+        acc += texture2D(tBg, suv + nd2 * f * disp * 3.0).rgb * w;
         ws += w;
       }
       col = acc / ws;
@@ -1489,7 +1487,7 @@ const DISC_FRAG = /* glsl */`
     float aura = exp(-pow((nd - 0.49) / 0.3, 2.0)) * 0.22;
     float rim = exp(-pow((nd - 0.483) / 0.006, 2.0)) * 0.6;
     float edge = exp(-pow((nd - 0.478) / 0.06, 2.0)) * 1.053;
-    vec3 light = vec3(nova) + uBlue * (ring + aura + edge) + vec3(rim);
+    vec3 light = vec3(nova) * 0.35 + uBlue * (ring * 0.08 + edge * 0.06) + vec3(rim) * 0.5;
     col += light * lightAmt;
     float soft = 1.0 - smoothstep(0.97, 1.0, nd);
     gl_FragColor = vec4(col, alpha * soft);
@@ -1532,7 +1530,7 @@ function buildAbout(root, ui) {
   const U = {
     uReveal: { value: 0 }, uBottom: { value: -1 }, uTop: { value: 1 }, uBand: { value: 0.97 }, uTime: { value: 0 },
     uHover: { value: 0 }, uHit: { value: new THREE.Vector3(0, 0, 99) },
-    uLiquid: { value: new THREE.Color(0x8fa0ff) }, uBlue: { value: new THREE.Color(0x1621ff) },
+    uLiquid: { value: new THREE.Color(0xc9ccd2) }, uBlue: { value: new THREE.Color(0xededeb) },
     uInvModel: { value: new THREE.Matrix4() },
   };
   const patch = (mat) => {
@@ -1605,7 +1603,7 @@ function buildAbout(root, ui) {
   /* ---------- lens disc ---------- */
   const discU = {
     tBg: { value: bgRT.texture }, uRes: { value: new THREE.Vector2(1, 1) }, uD: { value: 0 }, uOn: { value: 0 },
-    uBlue: { value: new THREE.Color(0x252ba7) },
+    uBlue: { value: new THREE.Color(0xededeb) },
   };
   const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.ShaderMaterial({
     uniforms: discU, transparent: true, depthWrite: false, depthTest: true,
@@ -1623,19 +1621,19 @@ function buildAbout(root, ui) {
   scene.add(textGroup);
   let W = 1, H = 1, upp = 1, phone = false;
   const HEADLINE = ['Shaping hospital systems into', 'quiet, precise and dependable', 'Bridges that hold up in production.'];
-  const SUP = { word: 'Bridges', text: '24/7' };
+  const SUP = { word: 'Bridges', text: 'BPJS' };
   const CURRENT = ['Currently at ', 'Regional Public Hospital', ', Trenggalek'];
 
   const BLOCKS = [
     { type: 'para', head: 'Engineering', text: 'SIMRS and EMR modules for a regional public hospital, built to hold up in production.' },
     { type: 'list', head: 'Integrations', items: ['BPJS VClaim', 'BPJS Antrean', 'SatuSehat FHIR R4', 'Read-only SIMRS bridges'] },
-    { type: 'chapter', head: 'Part One  ·  Origin', num: 'I', text: 'Started scripting bots in early mIRC days. Still tinkering with something every week.' },
-    { type: 'quote', text: '“Check every pixel, then check the data.”', by: '— Lesson from photo editing, 2024' },
+    { type: 'chapter', head: 'Part One  ·  Origin', num: 'I', text: 'Started scripting bots in early mIRC days. A stint editing product photos taught me to check every pixel.' },
+    { type: 'quote', text: '“Now I build hospital systems that hold up in production.”', by: '— Origin story' },
     { type: 'stats', head: 'By the numbers', items: ['1,748  Commits on SIMRS', '15s  Kiosk heartbeat', '07  Larastan level', '03  Roles so far'] },
     { type: 'para', head: 'Freelance', text: 'SBI Workforce: attendance, patrol and payroll for outsourced staff across several companies.' },
-    { type: 'chapter', head: 'Part Two  ·  Craft', num: 'II', text: 'Calm at the front desk, exact at the bedside. That is the bar for every screen.' },
+    { type: 'chapter', head: 'Part Two  ·  Craft', num: 'II', text: 'Remote reload, reboot and update for every queue screen in the hospital, from one dashboard.' },
     { type: 'list', head: 'Career', items: ['Regional Public Hospital', 'PT Jasamedika Saranatama', 'PT Pippeline Technologies'] },
-    { type: 'quote', text: '“Ship small, measure, then keep the best part.”', by: '— Working note, 2026' },
+    { type: 'quote', text: '“Healthcare systems first, with a detour through product photo editing.”', by: '— Career log' },
     { type: 'links', head: 'Contact', items: [
       { text: 'github.com/bgsaditiya →', href: 'https://github.com/bgsaditiya' },
       { text: 'See the full index →', href: '#projects' },
@@ -2061,7 +2059,6 @@ function buildAbout(root, ui) {
       if (!hintShown) {
         hintShown = true;
         gsap.fromTo(hintEl, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.9, ease: 'expo.out', delay: 1.6 });
-        if (!RM) gsap.to(hintEl.querySelector('i'), { x: 5, duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       }
     },
     stop() { running = false; cancelAnimationFrame(raf); },
@@ -2180,6 +2177,12 @@ window.addEventListener('keydown', (e) => {
   if (fn) fn();
 });
 window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+// Signature: the kiosk heartbeat, one blip every 15 seconds
+if (!RM) {
+  const beat = document.querySelector('.dock-beat');
+  setInterval(() => gsap.fromTo(beat, { opacity: 0.25 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }), 15000);
+}
 
 const fontLoads = [
   `600 64px ${SANS}`, `500 16px ${SANS}`, `400 18px ${SANS}`,
