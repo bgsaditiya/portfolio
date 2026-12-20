@@ -3,8 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
+      - kr-st-portfolio
       - main
-      - master
   workflow_dispatch:
 
 permissions:
