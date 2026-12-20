@@ -2,7 +2,7 @@
 
 Website portofolio statis milik **Bagas Aditia**, Full-Stack Software Engineer yang berbasis di Trenggalek. Ia membangun sistem rumah sakit (SIMRS & EMR) serta integrasinya dengan API BPJS dan SatuSehat.
 
-Live: [bgsaditiya.github.io/portfolio](https://bgsaditiya.github.io/portfolio/)
+Live: [portfolio.bgsaditiya.my.id](https://portfolio.bgsaditiya.my.id/)
 
 ---
 

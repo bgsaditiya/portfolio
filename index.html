@@ -95,7 +95,7 @@ a { color: inherit; text-decoration: none; }
 .menu a span { font-family: var(--sans); font-size: 11px; color: var(--mute); }
 
 /* Gallery overlays */
-.g-mark { position: absolute; left: 50%; top: 50%; width: 90px; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+.g-mark { position: absolute; left: 50%; top: 50%; width: 132px; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
 .g-side { position: absolute; top: 50%; transform: translateY(-50%); overflow: hidden; font-size: 13px; line-height: 1.3; pointer-events: none; }
 .g-side span { display: block; }
 .g-side--l { left: 9%; }
@@ -192,7 +192,7 @@ a { color: inherit; text-decoration: none; }
 </div>
 
 <nav class="dock" aria-label="Views">
-  <a class="dock-mark" href="#gallery"><span class="dock-beat" aria-hidden="true"></span>BA.DEV</a>
+  <a class="dock-mark" href="#gallery"><span class="dock-beat" aria-hidden="true"></span>bgsaditiya</a>
   <span class="dock-div" aria-hidden="true"></span>
   <a class="tab" href="#gallery" data-view="gallery"><span class="tab-label">Gallery</span><span class="tab-num">1</span></a>
   <a class="tab" href="#projects" data-view="projects"><span class="tab-label">Projects</span><span class="tab-num">2</span></a>
@@ -694,10 +694,10 @@ function buildGallery(root, ui) {
     const c = document.createElement('canvas');
     const ctx = c.getContext('2d');
     const font = `600 64px ${SANS}`;
-    const w = Math.ceil(measure(ctx, font, 'BA.DEV', -1.28)) + 8;
+    const w = Math.ceil(measure(ctx, font, 'bgsaditiya', -1.28)) + 8;
     c.width = w; c.height = 84;
     setFont(ctx, font, -1.28);
-    ctx.fillStyle = INK; ctx.textBaseline = 'middle'; ctx.fillText('BA.DEV', 4, 44);
+    ctx.fillStyle = INK; ctx.textBaseline = 'middle'; ctx.fillText('bgsaditiya', 4, 44);
     markEl.src = c.toDataURL();
   }
 
@@ -1583,7 +1583,7 @@ function buildAbout(root, ui) {
     const z = (k % 2 ? 1 : -1) * 0.025 * S;
     [-1, 1].forEach((side) => {
       const end = dir.clone().multiplyScalar(-e * S).add(perp.clone().multiplyScalar(side * w * S));
-      end.z = z;
+      end.z = z + side * 0.07 * S;
       const a = tip.clone(); a.z = z;
       star.add(rod(a, end, 0.026));
     });
@@ -1834,7 +1834,8 @@ function buildAbout(root, ui) {
 
   /* ---------- bot behaviour ---------- */
   const rot = { x: 0, y: 0, z: 0 };
-  const target = { x: TOUCH ? 0 : -0.62, y: TOUCH ? 0 : 0.59, z: TOUCH ? 0 : 0.2 };
+  // A flat ring reads squashed when tilted far, so the sigil leans only a little
+  const target = { x: TOUCH ? 0 : -0.14, y: TOUCH ? 0 : 0.2, z: TOUCH ? 0 : 0.05 };
   const fx = { x: 0, y: 0, z: 0, shake: 0, spin: 0 };
   const flt = { phase: 0, y: 0, speed: 1, amp: 1 };
   const eyeS = { v: 1 };
@@ -1843,7 +1844,7 @@ function buildAbout(root, ui) {
   let sleeping = false;
   let lastInput = performance.now();
   let reactionFlip = false;
-  const sleepTarget = { x: 0.42, y: 0, z: 0.12 };
+  const sleepTarget = { x: 0.16, y: 0, z: 0.05 };
   const ptr = { x: 0, y: 0, inside: false };
 
   function shake() {
@@ -1926,7 +1927,7 @@ function buildAbout(root, ui) {
     reactionFlip = !reactionFlip;
     const tl = gsap.timeline({ onComplete: () => { frozen = false; shake(); } });
     if (reactionFlip) {
-      tl.to(fx, { x: -0.45, y: 0.18, duration: 0.16, ease: 'power3.out' })
+      tl.to(fx, { x: -0.2, y: 0.1, duration: 0.16, ease: 'power3.out' })
         .to(eyeS, { v: 0.35, duration: 0.16 }, 0)
         .to(fx, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, .45)' })
         .to(eyeS, { v: 1, duration: 0.3 }, '<');
@@ -2019,7 +2020,7 @@ function buildAbout(root, ui) {
     const k8 = 1 - Math.pow(1 - 0.08, 60 * dt);
     if (!TOUCH && !sleeping && mouse) {
       const nx = (mouse.x - W / 2) / (W / 2), ny = (mouse.y - H / 2) / (H / 2);
-      target.x = clamp(ny, -0.62, 0.62); target.y = clamp(nx, -0.59, 0.59); target.z = 0.2 * nx;
+      target.x = clamp(ny * 0.3, -0.2, 0.2); target.y = clamp(nx * 0.35, -0.24, 0.24); target.z = 0.05 * nx;
     }
     if (!TOUCH && U.uReveal.value >= 1 && !sleeping && now - lastInput > 30000) sleep();
     const tgt = sleeping ? sleepTarget : target;
