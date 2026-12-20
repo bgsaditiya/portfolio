@@ -39,6 +39,7 @@ Seluruh font di-host lokal di `assets/fonts/` tanpa request CDN pihak ketiga:
 - **Hero & Maskot Interaktif**: Jendela terminal mIRC live dengan maskot SVG yang mengikuti posisi kursor dan bereaksi saat diklik (perubahan ekspresi, gelembung teks, dan confetti burst).
 - **Selected Work & Before/After Slider (`#craft`)**: Showcase proyek dengan slider perbandingan interaktif (*Wireframe/Raw* ↔ *Final UI*).
 - **Origin Story & Live Clock (`#about`)**: Jam lokal Trenggalek real-time (`WIB` / `Asia/Jakarta`) dan daftar *"Currently tinkering with"*.
+- **Peta Integrasi 3D (`#about`)**: Graf three.js low-poly (SIMRS, EMR, Mobile, BPJS, SatuSehat) dengan paket request/response tersimulasi dan request log bergaya terminal. Label node berupa tombol yang bisa difokus; lazy-load saat mendekati viewport, berhenti saat di luar layar, statis untuk `prefers-reduced-motion`, dan jatuh ke daftar koneksi biasa tanpa JS/WebGL.
 - **Career Log (`#experience`) & Quick FAQ (`#contact`)**: Accordion `<details>` dengan transisi halus dan metadata monospace.
 - **Retro mIRC Easter Egg**: Klik badge atau ketik `/mirc` untuk membuka `<dialog>` interaktif dengan perintah (`/help`, `/stack`, `/slap`, `/pink`, `/clear`, `/quit`).
 - **Aksesibel & Patuh `prefers-reduced-motion`**: Skip link, inline Lucide SVG sprite, validasi form aksesibel, tombol salin email, dan social preview (`assets/og-preview.png` 1200×630).
@@ -53,6 +54,9 @@ Seluruh font di-host lokal di `assets/fonts/` tanpa request CDN pihak ketiga:
 ├── assets/
 │   ├── styles.css      # Design tokens & layout responsive
 │   ├── main.js         # Interaktivitas (maskot, slider, jam WIB, mIRC dialog, form)
+│   ├── integration-map.js  # Peta integrasi 3D (ES module, lazy-load three.js)
+│   ├── vendor/
+│   │   └── three.imap.min.js  # Subset three.js r187 (tree-shaken, MIT)
 │   ├── og-preview.png  # Gambar preview Open Graph (1200×630)
 │   └── fonts/          # Bricolage Grotesque & JetBrains Mono (.woff2)
 ├── docs/
@@ -86,3 +90,15 @@ Workflow sudah tersedia di [.github/workflows/deploy.yml](.github/workflows/depl
 1. Buka **Settings** > **Pages** pada repositori GitHub.
 2. Pada **Build and deployment** > **Source**, pilih **GitHub Actions**.
 3. Push perubahan ke `main` untuk memicu deploy otomatis.
+
+---
+
+## Memperbarui Bundle three.js
+
+`assets/vendor/three.imap.min.js` berisi hanya kelas three.js yang dipakai `integration-map.js`, dibundel sekali dengan esbuild (bukan build step situs). Jika menambah kelas baru, tambahkan ke daftar export lalu bundel ulang:
+
+```bash
+npm pack three@0.187.0 && tar xzf three-0.187.0.tgz
+# entry.js: export { WebGLRenderer, Scene, ... } from './package/build/three.module.js';
+npx esbuild entry.js --bundle --format=esm --minify --legal-comments=inline --outfile=three.imap.min.js
+```

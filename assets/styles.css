@@ -1675,3 +1675,278 @@ kbd {
     border: 1px solid CanvasText;
   }
 }
+
+/* =========================================================
+   3b. Integration map (three.js, assets/integration-map.js)
+   Without JS/WebGL only the connection list shows.
+   ========================================================= */
+.imap {
+  margin: 64px 0 0;
+  border-radius: var(--r-lg);
+  background: var(--night-card);
+  border: 1px solid var(--night-line);
+  overflow: hidden;
+}
+
+.imap-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--night-line);
+}
+
+.imap-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--night-text);
+}
+
+.imap-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--night-text-3);
+}
+
+.imap-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 960px) {
+  .imap--live .imap-body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+
+.imap-stage {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+@media (min-width: 768px) {
+  .imap-stage {
+    height: 440px;
+  }
+}
+
+.imap:not(.imap--live) .imap-stage,
+.imap:not(.imap--ready) .imap-side-head,
+.imap:not(.imap--ready) .imap-log {
+  display: none;
+}
+
+.imap-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.imap-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--night-text-3);
+}
+
+.imap--ready .imap-loading {
+  display: none;
+}
+
+.imap-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.imap-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: rgba(28, 26, 24, 0.72);
+  color: var(--night-text);
+  font: inherit;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  will-change: transform;
+}
+
+.imap-label-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.imap-label-role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--night-text-3);
+}
+
+@media (max-width: 639px) {
+  .imap-label {
+    padding: 4px 8px;
+  }
+
+  .imap-label-role {
+    display: none;
+  }
+}
+
+.imap-label:hover,
+.imap-label.is-active {
+  border-color: var(--accent-on-night);
+}
+
+.imap-label.is-active .imap-label-name {
+  color: var(--accent-on-night);
+}
+
+.imap-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: min(320px, calc(100% - 16px));
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--night-raised);
+  border: 1px solid var(--night-line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.imap-tip[hidden] {
+  display: none;
+}
+
+.imap-tip-head {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--night-text);
+}
+
+.imap-tip ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--night-text-2);
+  white-space: pre;
+}
+
+.imap-side {
+  padding: 20px 24px;
+  border-top: 1px solid var(--night-line);
+}
+
+@media (min-width: 960px) {
+  .imap--live .imap-side {
+    border-top: 0;
+    border-left: 1px solid var(--night-line);
+  }
+}
+
+.imap-side-head {
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--night-text-3);
+}
+
+.imap-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: calc(5 * 34px);
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--night-text-2);
+  overflow-wrap: anywhere;
+}
+
+.imap-log li:first-child {
+  color: var(--night-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .imap-log li:first-child {
+    animation: imap-log-in var(--dur-enter) var(--ease);
+  }
+}
+
+@keyframes imap-log-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.imap-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--night-text-2);
+}
+
+.imap-list strong {
+  font-weight: 500;
+  color: var(--night-text);
+}
+
+.imap-list .mono {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Map is live: the list stays for screen readers only */
+.imap--ready .imap-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (forced-colors: active) {
+  .imap,
+  .imap-label,
+  .imap-tip {
+    border: 1px solid CanvasText;
+  }
+}
