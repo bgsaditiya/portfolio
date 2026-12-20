@@ -59,7 +59,11 @@
   --night-text-3: #8a847a;
   --night-line: rgba(239, 233, 222, 0.08);
 
-  /* One accent */
+  /* One accent. Contrast rule (WCAG AA):
+     --accent          fills, rules, dots, button backgrounds (white text on it: 4.54:1).
+                       Never for text on paper: only 4.13:1.
+     --accent-ink      any pink text or link on paper (5.33:1).
+     --accent-on-night any pink text on night surfaces (5.97:1). */
   --accent: #e11d74;
   --accent-ink: #c2185f;
   --accent-on-night: #f0609e;
@@ -74,11 +78,11 @@
   --container-max: 1200px;
   --header-h: 64px;
 
-  /* Radius */
-  --r-sm: 6px;
-  --r-md: 8px;
-  --r-lg: 16px;
-  --r-xl: 20px;
+  /* Radius (Swiss: tight corners) */
+  --r-sm: 3px;
+  --r-md: 4px;
+  --r-lg: 6px;
+  --r-xl: 8px;
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -2239,5 +2243,314 @@ kbd {
   .desk-label {
     padding: 4px 8px;
     font-size: 12px;
+  }
+}
+
+/* =========================================================
+   Swiss minimal + storytelling layer
+   Chapters: 00 Intro → 01 Problem → 02 Journey → 03 Solution → 04 Next step
+   ========================================================= */
+
+/* Roomier rhythm on large screens */
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 128px;
+  }
+}
+
+/* Header: current chapter + reading progress */
+.chapter-now {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .chapter-now {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 auto 0 24px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.chapter-now-num {
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-now.is-swapping > * {
+    animation: chapter-swap 320ms var(--ease);
+  }
+
+  .chapter-now.is-swapping .chapter-now-name {
+    animation-delay: 40ms;
+    animation-fill-mode: backwards;
+  }
+
+  @keyframes chapter-swap {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+.read-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+}
+
+.read-progress-bar {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.primary-nav a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.mobile-drawer a[aria-current] {
+  color: var(--accent-ink);
+}
+
+/* Chapter label: "01 —— PROBLEM" */
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.chapter-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.chapter-num::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+.section--night .chapter {
+  color: var(--night-text-3);
+}
+
+.section--night .chapter-num {
+  color: var(--accent-on-night);
+}
+
+/* Section header on a 12-column grid: chapter in the first 3 columns,
+   title and lead in the remaining 9, under a hairline rule */
+@media (min-width: 960px) {
+  .section-header {
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-strong);
+    margin-bottom: 64px;
+  }
+
+  .section-header > .chapter {
+    grid-column: 1 / span 3;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin: 0;
+    padding-top: 18px;
+  }
+
+  .section-header > .section-title,
+  .section-header > .section-lead {
+    grid-column: 4 / span 8;
+  }
+
+  .section--night .section-header {
+    border-top-color: rgba(239, 233, 222, 0.24);
+  }
+
+  /* Halftone mark floats over the right edge so the header keeps the
+     shared 12-column alignment */
+  .craft-head {
+    position: relative;
+    display: block;
+    margin-bottom: 64px;
+  }
+
+  .craft-head .section-header {
+    margin-bottom: 0;
+  }
+
+  .craft-head .section-header > .section-title,
+  .craft-head .section-header > .section-lead {
+    grid-column: 4 / span 6;
+  }
+
+  .craft-head .halftone-mark {
+    position: absolute;
+    right: 0;
+    bottom: -16px;
+    margin: 0;
+  }
+}
+
+.log-card--timeline .current-dot {
+  display: none;
+}
+
+.section--night .section-lead {
+  color: var(--night-text-2);
+}
+
+/* 01 Problem: three columns divided by hairlines */
+.problem-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line-strong);
+}
+
+.problem-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 768px) {
+  .problem-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .problem-item {
+    padding: 24px 24px 8px;
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .problem-item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.problem-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+
+.problem-title {
+  margin: 12px 0 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.problem-item p {
+  margin-top: 8px;
+  max-width: 34ch;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink-2);
+}
+
+/* 03 Solution: the map follows the chapter header directly */
+.solution .imap {
+  margin-top: 0;
+}
+
+/* Flat, hairline cards */
+.card {
+  box-shadow: none;
+  border-color: var(--line-strong);
+}
+
+/* 02 Journey: career log as a vertical timeline aligned to the title column */
+.log-card--timeline {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (min-width: 960px) {
+  .log-card--timeline {
+    margin-left: calc((100% + 24px) / 4);
+  }
+}
+
+.log-card--timeline .acc-item {
+  position: relative;
+  padding-left: 32px;
+}
+
+.log-card--timeline .acc-item::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.log-card--timeline .acc-item:first-child::before {
+  top: 28px;
+}
+
+.log-card--timeline .acc-item:last-child::before {
+  bottom: auto;
+  height: 28px;
+}
+
+.log-card--timeline .acc-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 23px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-3);
+  background: var(--paper);
+}
+
+.log-card--timeline .acc-item[open]::after {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+@media (forced-colors: active) {
+  .read-progress-bar {
+    background: Highlight;
   }
 }

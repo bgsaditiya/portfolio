@@ -36,6 +36,7 @@ Seluruh font di-host lokal di `assets/fonts/` tanpa request CDN pihak ketiga:
 
 ## Fitur Utama
 
+- **Alur Storytelling Swiss**: Halaman disusun sebagai bab bernomor (`00 Intro` → `01 Problem` → `02 Journey` → `03 Solution` → `04 Next step`) dengan header section di grid 12 kolom dan garis tipis. Header menampilkan bab yang sedang dibaca dan progress baca; link nav aktif ditandai `aria-current`.
 - **Monitor Gaming 3D di Hero**: Dengan WebGL (semua ukuran layar; ukuran teks layar menyesuaikan lebar panel), jendela mIRC tampil di monitor gaming slim 16:9 (panel melengkung, bezel tipis, stand V, aksen dan underglow pink) yang miring mengikuti kursor. Log DOM tetap jadi sumber data (`aria-live`) dan input tetap field asli di bawah monitor.
 - **Hero & Maskot Interaktif**: Jendela terminal mIRC live dengan maskot SVG yang mengikuti posisi kursor dan bereaksi saat diklik (perubahan ekspresi, gelembung teks, dan confetti burst).
 - **Selected Work & Before/After Slider (`#craft`)**: Showcase proyek dengan slider perbandingan interaktif (*Wireframe/Raw* ↔ *Final UI*).

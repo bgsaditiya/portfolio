@@ -50,12 +50,14 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#hero" aria-label="Bagas Aditia home">bgsaditiya</a>
+      <p class="chapter-now" aria-hidden="true"><span class="chapter-now-num">00</span><span class="chapter-now-name">Intro</span></p>
 
       <nav class="primary-nav" aria-label="Primary">
         <ul>
-          <li><a href="#craft">Work</a></li>
+          <li><a href="#problem">Problem</a></li>
           <li><a href="#about">Story</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#craft">Work</a></li>
         </ul>
       </nav>
 
@@ -76,17 +78,20 @@
 
     <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile" hidden>
       <ul class="container">
-        <li><a href="#craft">Work</a></li>
+        <li><a href="#problem">Problem</a></li>
         <li><a href="#about">Story</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#craft">Work</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <div class="read-progress" aria-hidden="true"><span class="read-progress-bar"></span></div>
   </header>
 
   <main id="main-content" tabindex="-1">
     <!-- 1. Hero: headline left, live mIRC window right with the mascot peeking over it -->
-    <section class="hero" id="hero">
+    <section class="hero" id="hero" data-chapter="00" data-chapter-name="Intro">
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Bagas Aditia · Full-stack engineer</p>
@@ -178,11 +183,187 @@
       </div>
     </section>
 
-    <!-- 2. Selected work -->
-    <section class="section" id="craft">
+    <!-- 2. Chapter 01 · Problem -->
+    <section class="section problem" id="problem" data-chapter="01" data-chapter-name="Problem">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="chapter"><span class="chapter-num">01</span><span class="chapter-name">Problem</span></p>
+          <h2 class="section-title">A hospital runs on systems that have to talk to each other</h2>
+          <p class="section-lead">Patient records, insurance claims and national health reporting each live in a different system. When they drift apart, the front desk and the bedside feel it first.</p>
+        </header>
+
+        <ol class="problem-grid">
+          <li class="problem-item" data-reveal>
+            <span class="problem-key">A</span>
+            <h3 class="problem-title">SIMRS and EMR</h3>
+            <p>Registration, clinical notes, lab results and discharge resumes live inside the hospital.</p>
+          </li>
+          <li class="problem-item" data-reveal>
+            <span class="problem-key">B</span>
+            <h3 class="problem-title">BPJS</h3>
+            <p>Every insured visit needs an SEP and a queue entry through VClaim and Antrean.</p>
+          </li>
+          <li class="problem-item" data-reveal>
+            <span class="problem-key">C</span>
+            <h3 class="problem-title">SatuSehat</h3>
+            <p>Encounters, diagnoses and observations are reported to the Ministry of Health in FHIR&nbsp;R4.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Chapter 02 · Journey: origin story (night band) -->
+    <section class="section section--night" id="about" data-chapter="02" data-chapter-name="Journey · Story">
+      <div class="container story-grid">
+        <div data-reveal>
+          <p class="chapter"><span class="chapter-num">02</span><span class="chapter-name">Journey</span></p>
+          <h2 class="section-title">Origin story</h2>
+          <p class="story-lead">
+            Started scripting bots in early mIRC days. Now I build hospital systems that hold up in production.
+          </p>
+          <p class="story-body">
+            Today I work on SIMRS and EMR at a regional public hospital in Trenggalek. Before that, at PT Jasamedika Saranatama, I built SIMRS and EMR modules for client hospitals, including their BPJS and SatuSehat integrations. A stint editing product photos at PT Pippeline Technologies Indonesia taught me to check every pixel.
+          </p>
+        </div>
+
+        <div class="story-side" data-reveal>
+          <dl class="facts">
+            <div class="fact">
+              <dt>Location</dt>
+              <dd>Trenggalek, ID</dd>
+            </div>
+            <div class="fact">
+              <dt>Local time</dt>
+              <dd><span class="live-dot" aria-hidden="true"></span><time id="local-clock" class="mono">--:--:-- WIB</time></dd>
+            </div>
+            <div class="fact">
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/bgsaditiya" target="_blank" rel="noopener noreferrer">bgsaditiya <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></dd>
+            </div>
+            <div class="fact">
+              <dt>LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/bgsaditiya" target="_blank" rel="noopener noreferrer">bgsaditiya <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></dd>
+            </div>
+          </dl>
+
+          <aside class="tinkering" aria-label="Currently tinkering with">
+            <div class="tinkering-head">
+              <span>Currently tinkering with</span>
+              <span class="tinkering-hint">Type <kbd>/</kbd><kbd>mirc</kbd> anywhere</span>
+            </div>
+            <ul>
+              <li>CSS scroll-driven motion and variable font micro-interactions</li>
+              <li>BPJS and SatuSehat clinical API patterns</li>
+              <li>Zero-dependency interactive web toys</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. Chapter 02 · Journey: career log as a timeline -->
+    <section class="section" id="experience" data-chapter="02" data-chapter-name="Journey · Career">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="chapter"><span class="chapter-num">02</span><span class="chapter-name">Journey · Career</span></p>
+          <h2 class="section-title">Career log</h2>
+          <p class="section-lead">Healthcare systems first, with a detour through product photo editing</p>
+        </header>
+
+        <div class="log-card log-card--timeline" data-reveal>
+          <div class="accordion">
+            <details class="acc-item" open>
+              <summary>
+                <span class="acc-main">
+                  <span class="acc-meta"><span class="current-dot" aria-hidden="true"></span>Sep 2026 – now · Trenggalek, ID</span>
+                  <span class="acc-title">IT Programmer</span>
+                  <span class="acc-org">Regional Public Hospital</span>
+                </span>
+                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              </summary>
+              <div class="acc-body">
+                <p>I lead web and mobile development with React Native and TypeScript: reusable component libraries, state management and clinical workflows, built together with the hospital's cross-functional teams.</p>
+              </div>
+            </details>
+
+            <details class="acc-item">
+              <summary>
+                <span class="acc-main">
+                  <span class="acc-meta">Jan 2025 – Sep 2026 · Bandung, ID</span>
+                  <span class="acc-title">Software Engineer</span>
+                  <span class="acc-org">PT Jasamedika Saranatama</span>
+                </span>
+                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              </summary>
+              <div class="acc-body">
+                <p>Built and optimized SIMRS and EMR modules for client hospitals, including their BPJS and SatuSehat integrations.</p>
+              </div>
+            </details>
+
+            <details class="acc-item">
+              <summary>
+                <span class="acc-main">
+                  <span class="acc-meta">Jul 2024 – Nov 2024 · Sleman, ID</span>
+                  <span class="acc-title">Image Editor</span>
+                  <span class="acc-org">PT Pippeline Technologies Indonesia</span>
+                </span>
+                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              </summary>
+              <div class="acc-body">
+                <p>Edited fashion and e-commerce product photos every day for online retailers around the world, on tight turnaround deadlines.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Chapter 03 · Solution: integration map (night band) -->
+    <section class="section section--night solution" id="solution" data-chapter="03" data-chapter-name="Solution · Bridges">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="chapter"><span class="chapter-num">03</span><span class="chapter-name">Solution</span></p>
+          <h2 class="section-title">Bridges between them</h2>
+          <p class="section-lead">I build the integrations that keep SIMRS, EMR, BPJS and SatuSehat in step. Hover or tap a node to see the calls that move between them.</p>
+        </header>
+
+        <figure class="imap" data-imap data-reveal aria-labelledby="imap-title">
+          <figcaption class="imap-head">
+            <h3 class="imap-title" id="imap-title">How my systems talk</h3>
+            <p class="imap-meta"><span class="live-dot" aria-hidden="true"></span>Simulated traffic · hover or tap a node</p>
+          </figcaption>
+
+          <div class="imap-body">
+            <div class="imap-stage">
+              <div class="imap-labels"></div>
+              <div class="imap-tip" id="imap-tip" role="tooltip" hidden></div>
+              <p class="imap-loading mono" aria-hidden="true">loading map…</p>
+            </div>
+
+            <div class="imap-side">
+              <p class="imap-side-head mono" aria-hidden="true">request log</p>
+              <ol class="imap-log mono" aria-hidden="true"></ol>
+
+              <ol class="imap-list" aria-label="System connections">
+                <li><strong>SIMRS → EMR</strong> <span class="mono">GET /patient/{rm}, POST /soap-note</span></li>
+                <li><strong>Mobile → SIMRS</strong> <span class="mono">GET /antrean/today, POST /checkin</span></li>
+                <li><strong>SIMRS → BPJS</strong> <span class="mono">GET /Peserta/nokartu, POST /SEP/2.0/insert, POST /antrean/add</span></li>
+                <li><strong>EMR → SatuSehat</strong> <span class="mono">POST /Encounter, POST /Observation, POST /Condition</span></li>
+                <li><strong>SIMRS → SatuSehat</strong> <span class="mono">GET /Patient?identifier=nik</span></li>
+              </ol>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. Chapter 03 · Solution: selected work -->
+    <section class="section" id="craft" data-chapter="03" data-chapter-name="Solution · Work">
       <div class="container">
         <div class="craft-head">
           <header class="section-header" data-reveal>
+            <p class="chapter"><span class="chapter-num">03</span><span class="chapter-name">Solution · Work</span></p>
             <h2 class="section-title">Selected work</h2>
             <p class="section-lead">Hospital systems I work on every day, a freelance HR platform, and the craft behind this page</p>
           </header>
@@ -380,144 +561,11 @@
       </div>
     </section>
 
-    <!-- 3. Origin story (night band) -->
-    <section class="section section--night" id="about">
-      <div class="container story-grid">
-        <div data-reveal>
-          <h2 class="section-title">Origin story</h2>
-          <p class="story-lead">
-            Started scripting bots in early mIRC days. Now I build hospital systems that hold up in production.
-          </p>
-          <p class="story-body">
-            Today I work on SIMRS and EMR at a regional public hospital in Trenggalek. Before that, at PT Jasamedika Saranatama, I built SIMRS and EMR modules for client hospitals, including their BPJS and SatuSehat integrations. A stint editing product photos at PT Pippeline Technologies Indonesia taught me to check every pixel.
-          </p>
-        </div>
-
-        <div class="story-side" data-reveal>
-          <dl class="facts">
-            <div class="fact">
-              <dt>Location</dt>
-              <dd>Trenggalek, ID</dd>
-            </div>
-            <div class="fact">
-              <dt>Local time</dt>
-              <dd><span class="live-dot" aria-hidden="true"></span><time id="local-clock" class="mono">--:--:-- WIB</time></dd>
-            </div>
-            <div class="fact">
-              <dt>GitHub</dt>
-              <dd><a href="https://github.com/bgsaditiya" target="_blank" rel="noopener noreferrer">bgsaditiya <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></dd>
-            </div>
-            <div class="fact">
-              <dt>LinkedIn</dt>
-              <dd><a href="https://www.linkedin.com/in/bgsaditiya" target="_blank" rel="noopener noreferrer">bgsaditiya <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></dd>
-            </div>
-          </dl>
-
-          <aside class="tinkering" aria-label="Currently tinkering with">
-            <div class="tinkering-head">
-              <span>Currently tinkering with</span>
-              <span class="tinkering-hint">Type <kbd>/</kbd><kbd>mirc</kbd> anywhere</span>
-            </div>
-            <ul>
-              <li>CSS scroll-driven motion and variable font micro-interactions</li>
-              <li>BPJS and SatuSehat clinical API patterns</li>
-              <li>Zero-dependency interactive web toys</li>
-            </ul>
-          </aside>
-        </div>
-      </div>
-
-      <div class="container">
-        <figure class="imap" data-imap data-reveal aria-labelledby="imap-title">
-          <figcaption class="imap-head">
-            <h3 class="imap-title" id="imap-title">How my systems talk</h3>
-            <p class="imap-meta"><span class="live-dot" aria-hidden="true"></span>Simulated traffic · hover or tap a node</p>
-          </figcaption>
-
-          <div class="imap-body">
-            <div class="imap-stage">
-              <div class="imap-labels"></div>
-              <div class="imap-tip" id="imap-tip" role="tooltip" hidden></div>
-              <p class="imap-loading mono" aria-hidden="true">loading map…</p>
-            </div>
-
-            <div class="imap-side">
-              <p class="imap-side-head mono" aria-hidden="true">request log</p>
-              <ol class="imap-log mono" aria-hidden="true"></ol>
-
-              <ol class="imap-list" aria-label="System connections">
-                <li><strong>SIMRS → EMR</strong> <span class="mono">GET /patient/{rm}, POST /soap-note</span></li>
-                <li><strong>Mobile → SIMRS</strong> <span class="mono">GET /antrean/today, POST /checkin</span></li>
-                <li><strong>SIMRS → BPJS</strong> <span class="mono">GET /Peserta/nokartu, POST /SEP/2.0/insert, POST /antrean/add</span></li>
-                <li><strong>EMR → SatuSehat</strong> <span class="mono">POST /Encounter, POST /Observation, POST /Condition</span></li>
-                <li><strong>SIMRS → SatuSehat</strong> <span class="mono">GET /Patient?identifier=nik</span></li>
-              </ol>
-            </div>
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 4. Career log -->
-    <section class="section" id="experience">
-      <div class="container">
-        <header class="section-header" data-reveal>
-          <h2 class="section-title">Career log</h2>
-          <p class="section-lead">Healthcare systems first, with a detour through product photo editing</p>
-        </header>
-
-        <div class="log-card" data-reveal>
-          <div class="accordion">
-            <details class="acc-item" open>
-              <summary>
-                <span class="acc-main">
-                  <span class="acc-meta"><span class="current-dot" aria-hidden="true"></span>Sep 2026 – now · Trenggalek, ID</span>
-                  <span class="acc-title">IT Programmer</span>
-                  <span class="acc-org">Regional Public Hospital</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </summary>
-              <div class="acc-body">
-                <p>I lead web and mobile development with React Native and TypeScript: reusable component libraries, state management and clinical workflows, built together with the hospital's cross-functional teams.</p>
-              </div>
-            </details>
-
-            <details class="acc-item">
-              <summary>
-                <span class="acc-main">
-                  <span class="acc-meta">Jan 2025 – Sep 2026 · Bandung, ID</span>
-                  <span class="acc-title">Software Engineer</span>
-                  <span class="acc-org">PT Jasamedika Saranatama</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </summary>
-              <div class="acc-body">
-                <p>Built and optimized SIMRS and EMR modules for client hospitals, including their BPJS and SatuSehat integrations.</p>
-              </div>
-            </details>
-
-            <details class="acc-item">
-              <summary>
-                <span class="acc-main">
-                  <span class="acc-meta">Jul 2024 – Nov 2024 · Sleman, ID</span>
-                  <span class="acc-title">Image Editor</span>
-                  <span class="acc-org">PT Pippeline Technologies Indonesia</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </summary>
-              <div class="acc-body">
-                <p>Edited fashion and e-commerce product photos every day for online retailers around the world, on tight turnaround deadlines.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Contact + FAQ -->
-    <section class="section section--tight-top" id="contact">
+    <!-- 7. Chapter 04 · Next step: contact + FAQ -->
+    <section class="section" id="contact" data-chapter="04" data-chapter-name="Next step">
       <div class="container contact-grid">
         <div data-reveal>
+          <p class="chapter"><span class="chapter-num">04</span><span class="chapter-name">Next step</span></p>
           <h2 class="section-title">Send a note</h2>
           <p class="contact-copy">
             Questions about hospital systems, motion UI or a side project? Copy my email, find me on GitHub or LinkedIn, or leave a note below.
@@ -641,8 +689,8 @@
       </div>
     </section>
 
-    <!-- 6. Closing -->
-    <section class="closing" id="closing">
+    <!-- 8. Closing -->
+    <section class="closing" id="closing" data-chapter="04" data-chapter-name="Next step · Desk">
       <div class="container">
         <div class="closing-card" data-reveal>
           <div class="closing-text">

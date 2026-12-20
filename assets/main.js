@@ -20,6 +20,60 @@
     syncHeader();
   }
 
+  // 1b. Story progress: current chapter in the header, a reading bar, and
+  // aria-current on the nav link of the section being read
+  const sections = Array.from(document.querySelectorAll('main section[data-chapter]'));
+  const chapterNum = document.querySelector('.chapter-now-num');
+  const chapterName = document.querySelector('.chapter-now-name');
+  const progressBar = document.querySelector('.read-progress-bar');
+  const navLinks = Array.from(document.querySelectorAll('.primary-nav a, .mobile-drawer a'));
+  if (sections.length) {
+    let lastId = '';
+    let queued = false;
+    const syncStory = () => {
+      queued = false;
+      const line = window.innerHeight * 0.35;
+      let current = sections[0];
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= line) current = sec;
+      }
+      // At the very bottom the last section may never cross the line
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1];
+      }
+      if (current.id !== lastId) {
+        lastId = current.id;
+        if (chapterNum) chapterNum.textContent = current.dataset.chapter;
+        if (chapterName) chapterName.textContent = current.dataset.chapterName;
+        // Replay a short swap animation (CSS skips it under reduced motion)
+        const now = chapterNum && chapterNum.parentElement;
+        if (now) {
+          now.classList.remove('is-swapping');
+          void now.offsetWidth;
+          now.classList.add('is-swapping');
+        }
+        for (const a of navLinks) {
+          if (a.getAttribute('href') === `#${current.id}`) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        }
+      }
+      if (progressBar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+        progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(syncStory);
+      }
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    syncStory();
+  }
+
   // 2. Mobile navigation drawer
   const menuBtn = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-nav');
@@ -65,7 +119,7 @@
     revealEls.forEach((el) => {
       // Siblings in one row get a small stagger
       const index = Array.prototype.indexOf.call(el.parentElement.children, el);
-      el.style.setProperty('--reveal-delay', `${Math.min(index, 2) * 60}ms`);
+      el.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 70}ms`);
       if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
         el.classList.add('is-visible');
       } else {
