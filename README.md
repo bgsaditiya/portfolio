@@ -36,11 +36,14 @@ Seluruh font di-host lokal di `assets/fonts/` tanpa request CDN pihak ketiga:
 
 ## Fitur Utama
 
+- **Monitor Gaming 3D di Hero**: Di layar ≥768px dengan WebGL, jendela mIRC tampil di monitor gaming slim 16:9 (panel melengkung, bezel tipis, stand V, aksen dan underglow pink) yang miring mengikuti kursor. Log DOM tetap jadi sumber data (`aria-live`) dan input tetap field asli di bawah monitor.
 - **Hero & Maskot Interaktif**: Jendela terminal mIRC live dengan maskot SVG yang mengikuti posisi kursor dan bereaksi saat diklik (perubahan ekspresi, gelembung teks, dan confetti burst).
 - **Selected Work & Before/After Slider (`#craft`)**: Showcase proyek dengan slider perbandingan interaktif (*Wireframe/Raw* ↔ *Final UI*).
+- **Logo Halftone (`#craft`)**: Huruf "b" 3D dengan shader halftone dua warna (titik tinta + pink) seperti cetakan riso.
 - **Origin Story & Live Clock (`#about`)**: Jam lokal Trenggalek real-time (`WIB` / `Asia/Jakarta`) dan daftar *"Currently tinkering with"*.
 - **Peta Integrasi 3D (`#about`)**: Graf three.js low-poly (SIMRS, EMR, Mobile, BPJS, SatuSehat) dengan paket request/response tersimulasi dan request log bergaya terminal. Label node berupa tombol yang bisa difokus; lazy-load saat mendekati viewport, berhenti saat di luar layar, statis untuk `prefers-reduced-motion`, dan jatuh ke daftar koneksi biasa tanpa JS/WebGL.
 - **Career Log (`#experience`) & Quick FAQ (`#contact`)**: Accordion `<details>` dengan transisi halus dan metadata monospace.
+- **Diorama Meja (`#closing`)**: Meja isometrik low-poly; monitor, tanaman, jam (waktu WIB live), dan mug menjadi link ke Selected work, Origin story, Career log, dan Contact.
 - **Retro mIRC Easter Egg**: Klik badge atau ketik `/mirc` untuk membuka `<dialog>` interaktif dengan perintah (`/help`, `/stack`, `/slap`, `/pink`, `/clear`, `/quit`).
 - **Aksesibel & Patuh `prefers-reduced-motion`**: Skip link, inline Lucide SVG sprite, validasi form aksesibel, tombol salin email, dan social preview (`assets/og-preview.png` 1200×630).
 
@@ -54,9 +57,13 @@ Seluruh font di-host lokal di `assets/fonts/` tanpa request CDN pihak ketiga:
 ├── assets/
 │   ├── styles.css      # Design tokens & layout responsive
 │   ├── main.js         # Interaktivitas (maskot, slider, jam WIB, mIRC dialog, form)
-│   ├── integration-map.js  # Peta integrasi 3D (ES module, lazy-load three.js)
+│   ├── three-boot.js       # Helper bersama: cek WebGL, lazy-load, loop saat terlihat
+│   ├── hero-monitor.js     # Monitor gaming 3D di hero
+│   ├── halftone-logo.js    # Logo "b" halftone di #craft
+│   ├── integration-map.js  # Peta integrasi 3D di #about
+│   ├── desk-diorama.js     # Diorama meja di #closing
 │   ├── vendor/
-│   │   └── three.imap.min.js  # Subset three.js r187 (tree-shaken, MIT)
+│   │   └── three.site.min.js  # Subset three.js r187 (tree-shaken, MIT), dipakai bersama
 │   ├── og-preview.png  # Gambar preview Open Graph (1200×630)
 │   └── fonts/          # Bricolage Grotesque & JetBrains Mono (.woff2)
 ├── docs/
@@ -95,10 +102,11 @@ Workflow sudah tersedia di [.github/workflows/deploy.yml](.github/workflows/depl
 
 ## Memperbarui Bundle three.js
 
-`assets/vendor/three.imap.min.js` berisi hanya kelas three.js yang dipakai `integration-map.js`, dibundel sekali dengan esbuild (bukan build step situs). Jika menambah kelas baru, tambahkan ke daftar export lalu bundel ulang:
+`assets/vendor/three.site.min.js` berisi hanya kelas three.js yang dipakai modul 3D di `assets/`, dibundel sekali dengan esbuild (bukan build step situs). Jika menambah kelas baru, bundel ulang; daftar export bisa diambil langsung dari kode:
 
 ```bash
 npm pack three@0.187.0 && tar xzf three-0.187.0.tgz
-# entry.js: export { WebGLRenderer, Scene, ... } from './package/build/three.module.js';
-npx esbuild entry.js --bundle --format=esm --minify --legal-comments=inline --outfile=three.imap.min.js
+EXPORTS=$(grep -ohE "THREE\.[A-Z][A-Za-z0-9]+" path/to/repo/assets/*.js | sed 's/THREE\.//' | sort -u | paste -sd, -)
+echo "export { $EXPORTS } from './package/build/three.module.js';" > entry.js
+npx esbuild entry.js --bundle --format=esm --minify --legal-comments=inline --outfile=three.site.min.js
 ```

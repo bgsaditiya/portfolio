@@ -25,7 +25,10 @@
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/main.js" defer></script>
+  <script src="assets/hero-monitor.js" type="module"></script>
+  <script src="assets/halftone-logo.js" type="module"></script>
   <script src="assets/integration-map.js" type="module"></script>
+  <script src="assets/desk-diorama.js" type="module"></script>
 </head>
 <body>
   <!-- Lucide icon sprite (stroke 1.5, inherits currentColor) -->
@@ -153,6 +156,7 @@
           </button>
 
           <div class="term" id="mirc">
+            <div class="monitor-stage" aria-hidden="true"></div>
             <div class="term-bar">
               <span class="term-title">mIRC · #craft</span>
               <span class="term-host">irc.bgsaditiya.dev:6667</span>
@@ -177,10 +181,13 @@
     <!-- 2. Selected work -->
     <section class="section" id="craft">
       <div class="container">
-        <header class="section-header" data-reveal>
-          <h2 class="section-title">Selected work</h2>
-          <p class="section-lead">Hospital systems I work on every day, a freelance HR platform, and the craft behind this page</p>
-        </header>
+        <div class="craft-head">
+          <header class="section-header" data-reveal>
+            <h2 class="section-title">Selected work</h2>
+            <p class="section-lead">Hospital systems I work on every day, a freelance HR platform, and the craft behind this page</p>
+          </header>
+          <div class="halftone-mark" data-halftone aria-hidden="true"></div>
+        </div>
 
         <div class="cards-grid">
           <article class="card card--span-7" data-reveal>
@@ -638,14 +645,27 @@
     <section class="closing" id="closing">
       <div class="container">
         <div class="closing-card" data-reveal>
-          <div>
+          <div class="closing-text">
             <h2 class="section-title">Keep tinkering</h2>
             <p class="closing-copy">Thanks for reading this far. If something here helps your own build, send a note.</p>
+            <a class="btn btn--primary" href="#contact">
+              Send a note
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
           </div>
-          <a class="btn btn--primary" href="#contact">
-            Send a note
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          </a>
+
+          <nav class="desk" data-desk aria-label="Desk tour">
+            <div class="desk-stage">
+              <div class="desk-labels"></div>
+            </div>
+            <p class="desk-hint mono">Desk tour · click an object</p>
+            <ul class="desk-list">
+              <li><a href="#craft" data-obj="craft"><span class="desk-label-obj">Monitor</span> Selected work</a></li>
+              <li><a href="#about" data-obj="about"><span class="desk-label-obj">Plant</span> Origin story</a></li>
+              <li><a href="#experience" data-obj="experience"><span class="desk-label-obj">Clock</span> Career log</a></li>
+              <li><a href="#contact" data-obj="contact"><span class="desk-label-obj">Mug</span> Send a note</a></li>
+            </ul>
+          </nav>
         </div>
 
         <footer class="site-footer">

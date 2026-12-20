@@ -6,6 +6,8 @@
 // the DOM and stays visible without JS or WebGL (.imap--live is never set).
 // three.js is only fetched when the figure nears the viewport.
 
+import { loadThree } from './three-boot.js';
+
 const NIGHT_CARD = 0x1c1a18;
 const NIGHT_RAISED = 0x262421;
 const NIGHT_TEXT = 0xefe9de;
@@ -44,7 +46,7 @@ function boot(el) {
   if (!hasWebGL()) return;
   el.classList.add('imap--live');
   const start = () =>
-    import('./vendor/three.imap.min.js')
+    loadThree()
       .then((THREE) => build(THREE, el))
       .catch(() => el.classList.remove('imap--live', 'imap--ready'));
 

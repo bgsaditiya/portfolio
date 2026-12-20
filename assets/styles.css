@@ -1950,3 +1950,236 @@ kbd {
     border: 1px solid CanvasText;
   }
 }
+
+/* =========================================================
+   1b. Hero monitor (assets/hero-monitor.js)
+   ≥768px with WebGL: the mIRC window is drawn on a 3D gaming monitor.
+   Its bar and log stay in the DOM for screen readers; the
+   input stays a real field under the monitor.
+   ========================================================= */
+.monitor-stage {
+  display: none;
+}
+
+.term--3d {
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.term--3d .monitor-stage {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.25;
+  cursor: text;
+}
+
+.monitor-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.term--3d .term-bar,
+.term--3d .term-log {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.term--3d .term-input {
+  width: min(78%, 420px);
+  margin: 4px auto 0;
+  border-top: 0;
+  border-radius: var(--r-md);
+  box-shadow:
+    0 0 0 1px rgba(31, 27, 22, 0.12),
+    0 12px 24px -12px rgba(31, 27, 22, 0.35);
+}
+
+.term--3d .term-input:focus-within {
+  box-shadow:
+    inset 0 0 0 2px var(--accent-on-night),
+    0 12px 24px -12px rgba(31, 27, 22, 0.35);
+}
+
+/* =========================================================
+   2b. Halftone mark beside the Selected work header
+   ========================================================= */
+.halftone-mark {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .craft-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: end;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+
+  .craft-head .section-header {
+    margin-bottom: 0;
+  }
+
+  .halftone-mark {
+    display: block;
+    width: 220px;
+    height: 220px;
+    margin-block: -40px -24px;
+  }
+}
+
+.halftone-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================
+   6b. Desk diorama in the closing card (assets/desk-diorama.js)
+   Without JS/WebGL the links show as a plain list.
+   ========================================================= */
+.closing-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.closing-text .btn {
+  margin-top: 24px;
+}
+
+.desk {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .closing-card {
+    gap: 32px;
+  }
+
+  .desk {
+    flex: 1 1 auto;
+    max-width: 560px;
+  }
+}
+
+.desk-stage {
+  display: none;
+  position: relative;
+  height: 300px;
+}
+
+@media (min-width: 768px) {
+  .desk-stage {
+    height: 340px;
+  }
+}
+
+.desk--live .desk-stage {
+  display: block;
+}
+
+.desk--live .desk-list,
+.desk:not(.desk--ready) .desk-hint {
+  display: none;
+}
+
+.desk-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.desk-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.desk-hint {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--night-text-3);
+  text-align: center;
+}
+
+.desk-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.desk-list a,
+.desk-label {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--night-line);
+  background: rgba(22, 21, 19, 0.82);
+  color: var(--night-text);
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.desk-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+/* On the desk the object is visible, so its name is for screen readers only */
+.desk-label .desk-label-obj {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.desk-label-obj {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--night-text-3);
+}
+
+.desk-list a:hover,
+.desk-label:hover,
+.desk-label.is-active {
+  border-color: var(--accent-on-night);
+  color: var(--accent-on-night);
+}
+
+@media (max-width: 639px) {
+  .desk-label {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+}
