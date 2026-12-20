@@ -10,20 +10,26 @@ Live: [bgsaditiya.github.io/portfolio](https://bgsaditiya.github.io/portfolio/)
 
 ## Sistem Desain ([docs/DESIGN.md](docs/DESIGN.md))
 
-Mengusung palet **warm paper**, **night-ink terminal**, dan **satu warna aksen pink** dengan pendekatan zero-build (HTML5, CSS3, Vanilla JS).
+Mengusung palet **warm dark** dengan **satu warna aksen pink** dan pendekatan zero-build (HTML5, CSS3, Vanilla JS).
 
 ### 1. Palet Warna
 
-| Peran | Light (`paper`) | Dark (`night`) |
+Satu tema gelap (`color-scheme: dark`). Nama token `--paper` / `--ink` dipertahankan, nilainya sekarang dari ramp gelap.
+
+| Peran | Token | Nilai |
 |---|---|---|
-| Page | `#f7f4ee` | `#161513` |
-| Card | `#fdfbf7` | `#1c1a18` |
-| Raised | `#efe9df` | `#262421` |
-| Primary text | `#1f1b16` | `#efe9de` |
-| Secondary text | `#5e554a` | `#aaa398` |
-| Muted text | `#746b5f` | `#8a847a` |
-| Accent | `#e11d74` (`#c2185f` ink) | `#f0609e` |
-| Positive / Error | `#4cc38a` / `#dc2626` | — |
+| Page | `--paper` | `#161513` |
+| Card | `--paper-card` | `#1c1a18` |
+| Raised | `--paper-raised` | `#262421` |
+| Band gelap / terminal | `--night` | `#12110f` |
+| Primary text | `--ink` | `#efe9de` (15.1:1) |
+| Secondary text | `--ink-2` | `#aaa398` (7.3:1) |
+| Muted text | `--ink-3` | `#968f84` (5.7:1) |
+| Hairline | `--line` | `#efe9de` 8% |
+| Accent (isi tombol, garis, titik) | `--accent` | `#e11d74`, teks putih 4.54:1 |
+| Accent hover | `--accent-strong` | `#c2185f` |
+| Teks pink | `--accent-ink` | `#f0609e` (5.97:1) |
+| Positive / Error | — | `#4cc38a` / `#e5484d` |
 
 ### 2. Tipografi (Self-Hosted)
 
@@ -37,7 +43,7 @@ Seluruh font di-host lokal di `assets/fonts/` tanpa request CDN pihak ketiga:
 ## Fitur Utama
 
 - **Alur Storytelling Swiss**: Halaman disusun sebagai bab bernomor (`00 Intro` → `01 Problem` → `02 Journey` → `03 Solution` → `04 Next step`) dengan header section di grid 12 kolom dan garis tipis. Header menampilkan bab yang sedang dibaca dan progress baca; link nav aktif ditandai `aria-current`.
-- **Monitor Gaming 3D di Hero**: Dengan WebGL (semua ukuran layar; ukuran teks layar menyesuaikan lebar panel), jendela mIRC tampil di monitor gaming slim 16:9 (panel melengkung, bezel tipis, stand V, aksen dan underglow pink) yang miring mengikuti kursor. Log DOM tetap jadi sumber data (`aria-live`) dan input tetap field asli di bawah monitor.
+- **Monitor Gaming 3D di Hero**: Dengan WebGL (semua ukuran layar; ukuran teks layar menyesuaikan lebar panel), jendela mIRC tampil di monitor gaming slim 16:9 (panel melengkung, bezel tipis, stand V, aksen pink) yang miring mengikuti kursor. Log DOM tetap jadi sumber data (`aria-live`) dan input tetap field asli di bawah monitor.
 - **Hero & Maskot Interaktif**: Jendela terminal mIRC live dengan maskot SVG yang mengikuti posisi kursor dan bereaksi saat diklik (perubahan ekspresi, gelembung teks, dan confetti burst).
 - **Selected Work & Before/After Slider (`#craft`)**: Showcase proyek dengan slider perbandingan interaktif (*Wireframe/Raw* ↔ *Final UI*).
 - **Logo Halftone (`#craft`)**: Huruf "b" 3D dengan shader halftone dua warna (titik tinta + pink) seperti cetakan riso.

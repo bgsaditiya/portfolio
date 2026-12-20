@@ -1,5 +1,5 @@
 // Hero monitor — wraps the live mIRC window in a slim, curved 16:9 gaming
-// monitor (matte black, thin bezels, V-stand, pink accent and underglow).
+// monitor (matte black, thin bezels, V-stand, pink accents and a neutral contact shadow).
 //
 // The DOM terminal (#mirc) stays the source of truth: its log keeps
 // aria-live, its input keeps working. This module draws the log onto a
@@ -186,7 +186,7 @@ const SCREEN_FRAG = /* glsl */ `
   }
 `;
 
-// Soft pink pool of light under the monitor (raw sRGB, additive-looking alpha)
+// Soft neutral contact shadow under the stand
 const GLOW_FRAG = /* glsl */ `
   uniform float strength;
   varying vec2 vUv;
@@ -194,7 +194,7 @@ const GLOW_FRAG = /* glsl */ `
     vec2 p = (vUv - 0.5) * 2.0;
     float d = dot(p, p);
     float a = exp(-d * 3.5) * (1.0 - smoothstep(0.6, 1.0, d)) * strength;
-    gl_FragColor = vec4(0.882, 0.114, 0.455, a);
+    gl_FragColor = vec4(0.0, 0.0, 0.0, a);
   }
 `;
 
@@ -234,11 +234,11 @@ function build(THREE) {
   const PANEL_H = PANEL_W * 9 / 16;
   const PANEL_Y = 0.15;
 
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x0b0a0c, transparent: true, opacity: 0.9 });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x5a5560, transparent: true, opacity: 0.9 });
   const matte = (color) =>
     new THREE.MeshLambertMaterial({ color, flatShading: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-  const body = matte(0x242226);
-  const bodyLight = matte(0x34313a);
+  const body = matte(0x2a282d);
+  const bodyLight = matte(0x3a3740);
   const accent = new THREE.MeshBasicMaterial({ color: 0xe11d74 });
 
   function part(geo, mat, x, y, z, { edges = true, parent = monitor } = {}) {
@@ -282,9 +282,9 @@ function build(THREE) {
   }
   part(new THREE.BoxGeometry(0.6, 0.12, 0.5), bodyLight, 0, FOOT_Y + 0.02, -0.75);
 
-  // Underglow on the "desk"
+  // Contact shadow on the "desk"
   const glowMat = new THREE.ShaderMaterial({
-    uniforms: { strength: { value: 0.35 } },
+    uniforms: { strength: { value: 0.55 } },
     vertexShader: SCREEN_VERT,
     fragmentShader: GLOW_FRAG,
     transparent: true,
@@ -353,7 +353,6 @@ function build(THREE) {
   input.addEventListener('focus', () => {
     cursorOn = true;
     led.material.color.setHex(0xf0609e);
-    glowMat.uniforms.strength.value = 0.55;
     repaint();
     if (!reducedMotion) {
       clearInterval(blinkTimer);
@@ -367,7 +366,6 @@ function build(THREE) {
     clearInterval(blinkTimer);
     cursorOn = false;
     led.material.color.setHex(0x4cc38a);
-    glowMat.uniforms.strength.value = 0.35;
     repaint();
   });
   document.fonts?.ready.then(repaint);

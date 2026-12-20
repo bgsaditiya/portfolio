@@ -311,7 +311,7 @@
       } else if (cmd === '/slap') {
         appendLog('* bagas slaps a glowing gradient around a bit with a large trout', 'mirc-action');
       } else if (cmd === '/theme' || cmd === '/pink') {
-        appendLog('* Theme: warm paper, night ink, one #e11d74 accent. Bricolage Grotesque + JetBrains Mono', 'mirc-join');
+        appendLog('* Theme: warm dark, one #e11d74 accent. Bricolage Grotesque + JetBrains Mono', 'mirc-join');
       } else if (cmd === '/clear') {
         mircLog.textContent = '';
         appendLog('* Channel buffer cleared');

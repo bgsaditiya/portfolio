@@ -1,6 +1,7 @@
 // Halftone "b" — the favicon letter as an extruded 3D mark, shaded like a
-// two-colour print: ink dots for shadow, pink dots for midtones, bare paper
-// for highlights. Purely decorative (aria-hidden in the markup).
+// two-colour print on dark stock: light ink dots where the light falls, pink
+// dots for midtones, bare page colour in shadow. Purely decorative
+// (aria-hidden in the markup).
 
 import { hasWebGL, bootWhenNear, animateWhileVisible, renderOnDemand, reducedMotion } from './three-boot.js';
 
@@ -20,15 +21,15 @@ const VERT = /* glsl */ `
 `;
 
 // Screen-space halftone. Colours are written as raw sRGB so they match the
-// CSS tokens exactly (paper #f7f4ee, ink #1f1b16, accent #e11d74).
+// CSS tokens exactly (page #161513, light ink #efe9de, accent #f0609e).
 const FRAG = /* glsl */ `
   uniform vec3 lightDir;
   uniform float cell;
   varying vec3 vNormal;
 
-  const vec3 PAPER = vec3(0.969, 0.957, 0.933);
-  const vec3 INK = vec3(0.122, 0.106, 0.086);
-  const vec3 ACCENT = vec3(0.882, 0.114, 0.455);
+  const vec3 PAPER = vec3(0.086, 0.082, 0.075);
+  const vec3 INK = vec3(0.937, 0.914, 0.871);
+  const vec3 ACCENT = vec3(0.941, 0.376, 0.620);
 
   float dots(vec2 p, float angle, float radius) {
     float c = cos(angle), s = sin(angle);
@@ -44,8 +45,9 @@ const FRAG = /* glsl */ `
     float rim = pow(1.0 - abs(n.z), 2.0);
     float shade = clamp(1.0 - light + rim * 0.6, 0.0, 1.0);
 
-    float inkR = sqrt(clamp((shade - 0.42) / 0.58, 0.0, 1.0)) * 0.52;
-    float pinkR = sqrt(clamp(1.0 - abs(shade - 0.4) / 0.25, 0.0, 1.0)) * 0.42;
+    // Light ink grows with the light; pink sits in the midtones
+    float inkR = sqrt(clamp((0.62 - shade) / 0.62, 0.0, 1.0)) * 0.5;
+    float pinkR = sqrt(clamp(1.0 - abs(shade - 0.5) / 0.25, 0.0, 1.0)) * 0.42;
 
     vec2 p = gl_FragCoord.xy;
     vec3 col = PAPER;
