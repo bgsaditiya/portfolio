@@ -1,112 +1,65 @@
 # Bagas Aditia — Portfolio
 
-Website portofolio statis milik **Bagas Aditia**, Full-Stack Software Engineer yang berbasis di Trenggalek — membangun sistem rumah sakit (SIMRS & EMR) serta integrasinya dengan API BPJS dan SatuSehat.
+Website portofolio statis milik **Bagas Aditia**, Full-Stack Software Engineer yang berbasis di Trenggalek. Ia membangun sistem rumah sakit (SIMRS & EMR) serta integrasinya dengan API BPJS dan SatuSehat.
 
 Live: [bgsaditiya.github.io/portfolio](https://bgsaditiya.github.io/portfolio/)
 
-![Social Share Preview](assets/og-preview.png)
-
 ---
 
-## Sistem Desain ([docs/DESIGN.md](docs/DESIGN.md))
+## Konsep
 
-Mengusung palet **warm paper**, **night-ink terminal**, dan **satu warna aksen pink** dengan pendekatan zero-build (HTML5, CSS3, Vanilla JS).
+Satu halaman gelap dengan tiga view WebGL yang dipindah lewat dock mengambang di bawah layar. Routing memakai hash (`#gallery`, `#projects`, `#about`); setiap view dibangun saat pertama dibuka dan menyimpan state-nya.
 
-### 1. Palet Warna
+1. **Gallery (`#gallery`)**: Intro counter, 10 preview berputar dalam lingkaran, menyatu ke tengah, lalu meledak menjadi bola Fibonacci berisi 20 preview. Drag untuk memutar (dengan inersia), klik untuk zoom, klik lagi untuk overview, `Esc` untuk menutup.
+2. **Projects (`#projects`)**: Grid WebGL 16:9 (3/2/1 kolom) dengan tepi atas-bawah layar yang membiaskan seperti lensa kaca, label frosted per tile, hover untuk memutar preview, dan lightbox saat diklik.
+3. **About (`#about`)**: Robot krom yang muncul dengan efek liquid-glass dan mengikuti kursor, di atas headline serif. Teks berjalan horizontal tanpa ujung dan setiap baris menyingkir dari robot seperti magnet. Klik robot untuk ledakan lensa biru; robot tidur setelah 30 detik tanpa input.
 
-| Peran | Light (`paper`) | Dark (`night`) |
+Semua preview adalah animasi canvas prosedural (form EMR, antrean, peta GPS, FHIR JSON, grafik lab, terminal, dan lainnya). Untuk memakai rekaman asli, tambahkan `video: 'path/ke/klip.mp4'` pada item di array `ITEMS` dalam `index.html`.
+
+## Sistem Desain
+
+| Token | Nilai | Peran |
 |---|---|---|
-| Page | `#f7f4ee` | `#161513` |
-| Card | `#fdfbf7` | `#1c1a18` |
-| Raised | `#efe9df` | `#262421` |
-| Primary text | `#1f1b16` | `#efe9de` |
-| Secondary text | `#5e554a` | `#aaa398` |
-| Muted text | `#746b5f` | `#8a847a` |
-| Accent | `#e11d74` (`#c2185f` ink) | `#f0609e` |
-| Positive / Error | `#4cc38a` / `#dc2626` | — |
+| `--bg` | `#0c0c0d` | Halaman dan clear color semua WebGL |
+| `--ink` | `#ededeb` | Teks utama |
+| `--mute` | `#8a8a88` | Teks sekunder |
+| `--pill` / `--pill-h` | `#1c1c1e` / `#262628` | Tombol kecil dan tag |
+| `--line` | `#232325` | Garis pemisah |
 
-### 2. Tipografi (Self-Hosted)
-
-Seluruh font di-host lokal di `assets/fonts/` tanpa request CDN pihak ketiga:
-
-- **UI & Display**: `Bricolage Grotesque` (variable font, `opsz 12..96`, `wdth 75..100`, `wght 400..800`)
-- **Timestamp, Meta & Terminal**: `JetBrains Mono` (`400`, `500`)
-
----
-
-## Fitur Utama
-
-- **Monitor Gaming 3D di Hero**: Dengan WebGL (semua ukuran layar; ukuran teks layar menyesuaikan lebar panel), jendela mIRC tampil di monitor gaming slim 16:9 (panel melengkung, bezel tipis, stand V, aksen dan underglow pink) yang miring mengikuti kursor. Log DOM tetap jadi sumber data (`aria-live`) dan input tetap field asli di bawah monitor.
-- **Hero & Maskot Interaktif**: Jendela terminal mIRC live dengan maskot SVG yang mengikuti posisi kursor dan bereaksi saat diklik (perubahan ekspresi, gelembung teks, dan confetti burst).
-- **Selected Work & Before/After Slider (`#craft`)**: Showcase proyek dengan slider perbandingan interaktif (*Wireframe/Raw* ↔ *Final UI*).
-- **Logo Halftone (`#craft`)**: Huruf "b" 3D dengan shader halftone dua warna (titik tinta + pink) seperti cetakan riso.
-- **Origin Story & Live Clock (`#about`)**: Jam lokal Trenggalek real-time (`WIB` / `Asia/Jakarta`) dan daftar *"Currently tinkering with"*.
-- **Peta Integrasi 3D (`#about`)**: Graf three.js low-poly (SIMRS, EMR, Mobile, BPJS, SatuSehat) dengan paket request/response tersimulasi dan request log bergaya terminal. Label node berupa tombol yang bisa difokus; lazy-load saat mendekati viewport, berhenti saat di luar layar, statis untuk `prefers-reduced-motion`, dan jatuh ke daftar koneksi biasa tanpa JS/WebGL.
-- **Career Log (`#experience`) & Quick FAQ (`#contact`)**: Accordion `<details>` dengan transisi halus dan metadata monospace.
-- **Diorama Meja (`#closing`)**: Setup komputer minimalis modern dilihat dari depan (meja oak berkaki besi tipis, monitor flat, keyboard putih low-profile). Monitor, tanaman, jam meja digital (waktu WIB live), dan mug menjadi link ke Selected work, Origin story, Career log, dan Contact.
-- **Retro mIRC Easter Egg**: Klik badge atau ketik `/mirc` untuk membuka `<dialog>` interaktif dengan perintah (`/help`, `/stack`, `/slap`, `/pink`, `/clear`, `/quit`).
-- **Aksesibel & Patuh `prefers-reduced-motion`**: Skip link, inline Lucide SVG sprite, validasi form aksesibel, tombol salin email, dan social preview (`assets/og-preview.png` 1200×630).
-
----
+- **Font**: Geist (sans, variabel 100–900) dan Newsreader (serif, 300–500, normal & italic), dimuat dari Google Fonts. Semua teks WebGL digambar ke canvas setelah `document.fonts.ready`.
+- **Easing**: `cubic-bezier(.16, 1, .3, 1)` di CSS, `expo.out` untuk reveal teks di GSAP.
+- **Reduced motion**: Transisi CSS mati, intro Gallery dilewati, tanpa auto-spin dan scramble, reveal About langsung, robot tidak melayang.
 
 ## Struktur Proyek
 
 ```text
 .
-├── index.html          # Halaman utama & inline SVG sprite
-├── assets/
-│   ├── styles.css      # Design tokens & layout responsive
-│   ├── main.js         # Interaktivitas (maskot, slider, jam WIB, mIRC dialog, form)
-│   ├── three-boot.js       # Helper bersama: cek WebGL, lazy-load, loop saat terlihat
-│   ├── hero-monitor.js     # Monitor gaming 3D di hero
-│   ├── halftone-logo.js    # Logo "b" halftone di #craft
-│   ├── integration-map.js  # Peta integrasi 3D di #about
-│   ├── desk-diorama.js     # Diorama meja di #closing
-│   ├── vendor/
-│   │   └── three.site.min.js  # Subset three.js r187 (tree-shaken, MIT), dipakai bersama
-│   ├── og-preview.png  # Gambar preview Open Graph (1200×630)
-│   └── fonts/          # Bricolage Grotesque & JetBrains Mono (.woff2)
-├── docs/
-│   └── DESIGN.md       # Spesifikasi sistem desain
-└── .github/workflows/
-    └── deploy.yml      # Auto-deploy ke GitHub Pages
+├── index.html                 # Seluruh situs: markup, CSS, dan modul JS (3 view + router)
+├── assets/                    # Gambar pratinjau dan screenshot
+├── docs/DESIGN.md             # Catatan desain versi sebelumnya
+├── .github/workflows/deploy.yml
+└── .nojekyll
 ```
 
----
+Dependensi runtime (dari CDN, tanpa build step):
+
+- three.js `0.160.0` via import map dari jsDelivr.
+- GSAP `3.12.5` dari cdnjs.
 
 ## Menjalankan Secara Lokal
 
-Karena situs ini statis tanpa tahap build, cukup jalankan server HTTP lokal dari root repositori:
+Situs ini statis tanpa tahap build. Jalankan server HTTP lokal dari root repositori (ES module tidak jalan lewat `file://`):
 
 ```bash
-# Python 3
 python3 -m http.server 3000
-
-# Atau Node.js
-npx serve .
 ```
 
 Buka `http://localhost:3000` di browser.
 
----
-
 ## Deploy ke GitHub Pages
 
-Workflow sudah tersedia di [.github/workflows/deploy.yml](.github/workflows/deploy.yml) dan otomatis berjalan setiap ada push ke branch `main` atau `master`:
+Workflow ada di [.github/workflows/deploy.yml](.github/workflows/deploy.yml) dan berjalan setiap push ke branch `main` atau `master`:
 
 1. Buka **Settings** > **Pages** pada repositori GitHub.
 2. Pada **Build and deployment** > **Source**, pilih **GitHub Actions**.
 3. Push perubahan ke `main` untuk memicu deploy otomatis.
-
----
-
-## Memperbarui Bundle three.js
-
-`assets/vendor/three.site.min.js` berisi hanya kelas three.js yang dipakai modul 3D di `assets/`, dibundel sekali dengan esbuild (bukan build step situs). Jika menambah kelas baru, bundel ulang; daftar export bisa diambil langsung dari kode:
-
-```bash
-npm pack three@0.187.0 && tar xzf three-0.187.0.tgz
-EXPORTS=$(grep -ohE "THREE\.[A-Z][A-Za-z0-9]+" path/to/repo/assets/*.js | sed 's/THREE\.//' | sort -u | paste -sd, -)
-echo "export { $EXPORTS } from './package/build/three.module.js';" > entry.js
-npx esbuild entry.js --bundle --format=esm --minify --legal-comments=inline --outfile=three.site.min.js
-```

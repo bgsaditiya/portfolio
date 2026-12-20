@@ -1,683 +1,2192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bagas Aditia — Full-Stack Software Engineer</title>
-  <meta name="description" content="Bagas Aditia, full-stack engineer in Trenggalek building hospital systems (SIMRS and EMR) and their integrations with BPJS and SatuSehat.">
-  <meta name="theme-color" content="#f7f4ee">
-  <link rel="canonical" href="https://bgsaditiya.github.io/portfolio/">
-  <meta property="og:title" content="Bagas Aditia — Full-Stack Software Engineer">
-  <meta property="og:description" content="Full-stack engineer building hospital systems and their bridges to BPJS and SatuSehat.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://bgsaditiya.github.io/portfolio/">
-  <meta property="og:image" content="https://bgsaditiya.github.io/portfolio/assets/og-preview.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Bagas Aditia — Full-Stack Software Engineer portfolio preview">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bagas Aditia — Full-Stack Software Engineer">
-  <meta name="twitter:description" content="Full-stack engineer building hospital systems and their bridges to BPJS and SatuSehat.">
-  <meta name="twitter:image" content="https://bgsaditiya.github.io/portfolio/assets/og-preview.png">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e11d74'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='17' font-weight='600' fill='%23ffffff' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/main.js" defer></script>
-  <script src="assets/hero-monitor.js" type="module"></script>
-  <script src="assets/halftone-logo.js" type="module"></script>
-  <script src="assets/integration-map.js" type="module"></script>
-  <script src="assets/desk-diorama.js" type="module"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bagas Aditia — Hospital Systems Engineer</title>
+<meta name="description" content="Bagas Aditia builds hospital systems and their bridges to BPJS and SatuSehat. A spinning sphere of work, a project index and an about page.">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0c0d'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ededeb'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Geist"; src: url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjA.woff2) format("woff2"); font-weight: 300 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(https://fonts.gstatic.com/s/newsreader/v26/cY9CfjOCX1hbuyalUrK439vCjohC.woff2) format("woff2"); font-weight: 300 500; font-style: italic; font-display: swap; }
+
+:root {
+  --bg: #0c0c0d;
+  --ink: #ededeb;
+  --mute: #8a8a88;
+  --pill: #1c1c1e;
+  --pill-h: #262628;
+  --line: #232325;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Newsreader", ui-serif, Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.view { position: fixed; inset: 0; opacity: 0; visibility: hidden; }
+.stage { position: absolute; inset: 0; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+/* Dock */
+.dock {
+  position: fixed; bottom: 18px; left: 0; right: 0; margin: auto; width: max-content;
+  display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 12px;
+  background: rgba(28, 28, 30, .66);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .06);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+  z-index: 50; opacity: 0; pointer-events: none;
+}
+.dock.is-on { pointer-events: auto; }
+.dock-mark { font-weight: 600; font-size: 14px; letter-spacing: -.02em; padding: 6px 10px 6px 8px; }
+.dock-div { width: 1px; height: 18px; background: rgba(255, 255, 255, .1); margin: 0 4px; }
+.tab { height: 30px; display: flex; align-items: center; padding: 0 9px; border-radius: 5px; transition: background-color .3s var(--ease); }
+.tab:hover { background: rgba(255, 255, 255, .06); }
+.tab.is-active { background: rgba(255, 255, 255, .1); }
+.tab-label {
+  font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1;
+  max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+  transition: max-width .7s var(--ease), margin .7s var(--ease), opacity .4s var(--ease);
+}
+.tab.is-active .tab-label { max-width: 120px; opacity: 1; margin-right: 3px; }
+.tab-num { font-weight: 500; font-size: 12px; line-height: 1; transform: translateY(-1px); transition: font-size .7s var(--ease), transform .7s var(--ease); }
+.tab.is-active .tab-num { font-size: 10px; transform: translateY(-6px); }
+.menu-dot { width: 30px; height: 30px; border-radius: 5px; display: grid; place-items: center; transition: background-color .3s var(--ease); }
+.menu-dot:hover { background: rgba(255, 255, 255, .06); }
+.menu-dot i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); transition: transform .5s var(--ease); }
+.menu-dot[aria-expanded="true"] i { transform: scale(2.2); }
+.menu {
+  position: fixed; bottom: 66px; left: 50%; margin-left: -110px; width: 220px; padding: 14px;
+  border-radius: 8px; background: rgba(22, 22, 24, .82);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  transform: translateY(6px) scale(.98); transform-origin: bottom center; opacity: 0; pointer-events: none;
+  transition: opacity .35s var(--ease), transform .5s var(--ease); z-index: 49;
+}
+.menu.is-open { transform: none; opacity: 1; pointer-events: auto; }
+.menu p { font-size: 12px; line-height: 1.4; color: var(--mute); margin-bottom: 10px; }
+.menu a { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--serif); font-size: 17px; padding: 8px 0; border-top: 1px solid var(--line); }
+.menu a span { font-family: var(--sans); font-size: 11px; color: var(--mute); }
+
+/* Gallery overlays */
+.g-mark { position: absolute; left: 50%; top: 50%; width: 90px; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+.g-side { position: absolute; top: 50%; transform: translateY(-50%); overflow: hidden; font-size: 13px; line-height: 1.3; pointer-events: none; }
+.g-side span { display: block; }
+.g-side--l { left: 9%; }
+.g-side--r { right: 9%; }
+.g-counter { position: absolute; bottom: 40px; left: 0; right: 0; height: 20px; overflow: hidden; text-align: center; font-family: var(--serif); font-size: 14px; line-height: 20px; pointer-events: none; font-variant-numeric: tabular-nums; }
+.g-counter span { display: inline-block; }
+.g-caption { position: absolute; bottom: 104px; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+.g-caption-mask { overflow: hidden; height: 20px; }
+.g-caption-in { display: flex; align-items: baseline; gap: 6px; line-height: 20px; white-space: nowrap; }
+.g-caption-title { font-weight: 500; font-size: 13px; }
+.g-caption-cat { font-family: var(--serif); font-size: 14px; color: var(--mute); }
+.g-hint { position: absolute; bottom: 78px; left: 0; right: 0; text-align: center; font-size: 10px; letter-spacing: .24em; color: var(--mute); opacity: 0; pointer-events: none; }
+.cur-label {
+  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
+  font-weight: 500; font-size: 12px; line-height: 1; padding: 6px 8px; border-radius: 4px;
+  color: #0c0c0d; background: rgba(237, 237, 235, .92); opacity: 0; transform: scale(.6);
+}
+.overview { position: absolute; left: 0; right: 0; bottom: 78px; margin: auto; width: calc(100% - 32px); max-width: 600px; opacity: 0; visibility: hidden; }
+.ov-head { display: flex; align-items: baseline; gap: 8px; }
+.ov-title { font-weight: 500; font-size: 15px; }
+.ov-meta { font-family: var(--serif); font-size: 15px; color: var(--mute); }
+.ov-close { margin-left: auto; align-self: center; height: 26px; padding: 0 10px; border-radius: 5px; font-size: 12px; background: var(--pill); transition: background-color .3s var(--ease); }
+.ov-close:hover { background: var(--pill-h); }
+.ov-desc { margin-top: 10px; max-width: 54ch; font-family: var(--serif); font-size: 17px; line-height: 1.35; color: #cfcfcc; }
+.ov-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.ov-tags span { font-size: 11px; padding: 4px 8px; border-radius: 4px; background: var(--pill); }
+
+/* Projects overlays */
+.p-bubble {
+  position: fixed; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+  display: grid; place-items: center; z-index: 60; pointer-events: none;
+  font-family: var(--serif); font-style: italic; font-size: 16px; color: #0c0c0d; background: rgba(237, 237, 235, .94);
+  opacity: 0; transform: scale(.6);
+}
+.lightbox {
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 24px;
+  background: rgba(8, 8, 9, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  opacity: 0; visibility: hidden;
+}
+.lb-inner { width: min(1100px, 100%, calc(70vh * 16 / 9)); }
+.lb-media { aspect-ratio: 16 / 9; width: 100%; border-radius: 6px; overflow: hidden; background: #111113; }
+.lb-media canvas, .lb-media video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lb-head { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; }
+.lb-title { font-weight: 500; font-size: 15px; }
+.lb-cat { font-family: var(--serif); font-size: 15px; color: var(--mute); }
+.lb-close { margin-left: auto; align-self: center; height: 26px; padding: 0 10px; border-radius: 5px; font-size: 12px; background: var(--pill); transition: background-color .3s var(--ease); }
+.lb-close:hover { background: var(--pill-h); }
+.lb-desc { margin-top: 8px; max-width: 60ch; font-family: var(--serif); font-size: 17px; line-height: 1.35; color: #cfcfcc; }
+
+/* About overlay */
+.a-hint { position: absolute; bottom: 78px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; font-size: 11px; letter-spacing: .22em; color: var(--mute); opacity: 0; pointer-events: none; }
+.a-hint i { font-style: normal; display: inline-block; }
+
+@media (max-width: 1024px) {
+  .g-side { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
 </head>
 <body>
-  <!-- Lucide icon sprite (stroke 1.5, inherits currentColor) -->
-  <svg class="icon-sprite" aria-hidden="true">
-    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
-    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-chevrons-left-right" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
-  </svg>
+<h1 class="sr-only">Bagas Aditia, full-stack engineer for hospital systems</h1>
 
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<section class="view" id="view-gallery" aria-label="Gallery">
+  <div class="stage"></div>
+  <img class="g-mark" alt="" aria-hidden="true">
+  <p class="g-side g-side--l" aria-hidden="true"><span>Bagas Aditia</span></p>
+  <p class="g-side g-side--r" aria-hidden="true"><span>Full-stack Engineer</span></p>
+  <div class="g-caption" aria-live="polite"><div class="g-caption-mask"><div class="g-caption-in"></div></div></div>
+  <p class="g-hint" aria-hidden="true">DRAG TO EXPLORE</p>
+  <p class="g-counter" aria-hidden="true"><span>001</span></p>
+  <div class="overview" role="dialog" aria-label="Project overview">
+    <div class="ov-head"><span class="ov-title"></span><span class="ov-meta"></span><button class="ov-close" type="button">Close</button></div>
+    <p class="ov-desc"></p>
+    <div class="ov-tags"><span>Live preview</span><span>Procedural</span><span>WebGL</span></div>
+  </div>
+  <div class="cur-label" aria-hidden="true">Overview</div>
+</section>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#hero" aria-label="Bagas Aditia home">bgsaditiya</a>
+<section class="view" id="view-projects" aria-label="Projects">
+  <div class="stage"></div>
+  <div class="p-bubble" aria-hidden="true">View</div>
+</section>
 
-      <nav class="primary-nav" aria-label="Primary">
-        <ul>
-          <li><a href="#craft">Work</a></li>
-          <li><a href="#about">Story</a></li>
-          <li><a href="#experience">Experience</a></li>
-        </ul>
-      </nav>
+<section class="view" id="view-about" aria-label="About">
+  <div class="stage"></div>
+  <p class="a-hint" aria-hidden="true">SCROLL <i>→</i></p>
+</section>
 
-      <div class="header-actions">
-        <a class="btn btn--secondary btn--sm" href="#contact">Contact</a>
-        <button
-          id="menu-toggle"
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          aria-label="Toggle navigation menu"
-        >
-          <svg class="icon icon--lg" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Project">
+  <div class="lb-inner">
+    <div class="lb-media"></div>
+    <div class="lb-head"><span class="lb-title"></span><span class="lb-cat"></span><button class="lb-close" type="button">Close</button></div>
+    <p class="lb-desc"></p>
+  </div>
+</div>
 
-    <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile" hidden>
-      <ul class="container">
-        <li><a href="#craft">Work</a></li>
-        <li><a href="#about">Story</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<nav class="dock" aria-label="Views">
+  <a class="dock-mark" href="#gallery">BA.DEV</a>
+  <span class="dock-div" aria-hidden="true"></span>
+  <a class="tab" href="#gallery" data-view="gallery"><span class="tab-label">Gallery</span><span class="tab-num">1</span></a>
+  <a class="tab" href="#projects" data-view="projects"><span class="tab-label">Projects</span><span class="tab-num">2</span></a>
+  <a class="tab" href="#about" data-view="about"><span class="tab-label">About</span><span class="tab-num">3</span></a>
+  <span class="dock-div" aria-hidden="true"></span>
+  <button class="menu-dot" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+</nav>
+<div class="menu" id="menu">
+  <p>Building hospital systems in Trenggalek. Open to select freelance work.</p>
+  <a href="#about">About <span>03</span></a>
+  <a href="#projects">Index <span>02</span></a>
+  <a href="#gallery">Sphere <span>01</span></a>
+</div>
 
-  <main id="main-content" tabindex="-1">
-    <!-- 1. Hero: headline left, live mIRC window right with the mascot peeking over it -->
-    <section class="hero" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Bagas Aditia · Full-stack engineer</p>
-          <h1 class="hero-title">I build hospital systems and their bridges to BPJS and&nbsp;SatuSehat</h1>
-          <p class="hero-subtitle">
-            SIMRS and EMR modules at a regional public hospital in Trenggalek, plus the integrations that connect clinical workflows to national health APIs
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="#craft">
-              See selected work
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="#contact">Contact</a>
-          </div>
-        </div>
+<script type="module">
+import * as THREE from 'three';
 
-        <div class="hero-visual">
-          <button
-            id="mascot-btn"
-            class="mascot-btn"
-            type="button"
-            data-eyes="normal"
-            aria-label="Developer mascot, activate for a mood reaction"
-          >
-            <span class="confetti-layer" aria-hidden="true"></span>
-            <span class="mascot-bubble" aria-hidden="true">hey there</span>
-            <svg class="mascot-svg" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M90 120 C90 45, 270 45, 270 120" stroke="#3fb8cc" stroke-width="18" stroke-linecap="round"/>
-              <path d="M90 120 C90 45, 270 45, 270 120" stroke="#1f1b16" stroke-width="4" stroke-linecap="round"/>
-              <rect x="66" y="102" width="32" height="58" rx="16" fill="#3fb8cc" stroke="#1f1b16" stroke-width="5"/>
-              <rect x="262" y="102" width="32" height="58" rx="16" fill="#3fb8cc" stroke="#1f1b16" stroke-width="5"/>
-              <path d="M78 220 C78 168, 120 152, 180 152 C240 152, 282 168, 282 220 Z" fill="#1f1b16"/>
-              <rect x="104" y="64" width="152" height="122" rx="58" fill="#f2b98d" stroke="#1f1b16" stroke-width="5"/>
-              <path d="M104 110 C104 68, 140 50, 184 50 C228 50, 256 72, 256 108 C236 96, 210 92, 180 96 C148 100, 124 94, 104 110 Z" fill="#1f1b16"/>
-              <g class="eyes-group eyes-normal">
-                <ellipse cx="146" cy="126" rx="17" ry="19" fill="#ffffff" stroke="#1f1b16" stroke-width="4"/>
-                <ellipse cx="214" cy="126" rx="17" ry="19" fill="#ffffff" stroke="#1f1b16" stroke-width="4"/>
-                <g class="mascot-pupil">
-                  <circle cx="148" cy="126" r="8" fill="#1f1b16"/>
-                  <circle cx="151" cy="123" r="2.5" fill="#ffffff"/>
-                </g>
-                <g class="mascot-pupil">
-                  <circle cx="216" cy="126" r="8" fill="#1f1b16"/>
-                  <circle cx="219" cy="123" r="2.5" fill="#ffffff"/>
-                </g>
-              </g>
-              <g class="eyes-group eyes-happy">
-                <path d="M131 129 Q146 112 161 129" stroke="#1f1b16" stroke-width="5" stroke-linecap="round"/>
-                <path d="M199 129 Q214 112 229 129" stroke="#1f1b16" stroke-width="5" stroke-linecap="round"/>
-              </g>
-              <g class="eyes-group eyes-wink">
-                <path d="M132 118 L158 126 L132 134" stroke="#1f1b16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                <ellipse cx="214" cy="126" rx="17" ry="19" fill="#ffffff" stroke="#1f1b16" stroke-width="4"/>
-                <circle cx="216" cy="126" r="8" fill="#1f1b16"/>
-                <circle cx="219" cy="123" r="2.5" fill="#ffffff"/>
-              </g>
-              <g class="eyes-group eyes-star">
-                <path d="M146 108 L150 121 L163 126 L150 131 L146 144 L142 131 L129 126 L142 121 Z" fill="#e11d74" stroke="#1f1b16" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M214 108 L218 121 L231 126 L218 131 L214 144 L210 131 L197 126 L210 121 Z" fill="#e11d74" stroke="#1f1b16" stroke-width="3" stroke-linejoin="round"/>
-              </g>
-              <path id="mascot-mouth" d="M162 154 C172 166, 188 166, 198 154" stroke="#1f1b16" stroke-width="4.5" stroke-linecap="round"/>
-              <rect x="116" y="180" width="128" height="40" rx="10" fill="#3a3631" stroke="#1f1b16" stroke-width="5"/>
-              <circle id="mascot-laptop-led" cx="180" cy="202" r="7" fill="#4cc38a"/>
-              <circle cx="114" cy="188" r="16" fill="#f2b98d" stroke="#1f1b16" stroke-width="5"/>
-              <circle cx="246" cy="188" r="16" fill="#f2b98d" stroke="#1f1b16" stroke-width="5"/>
-            </svg>
-          </button>
+const gsap = window.gsap;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOUCH = matchMedia('(hover: none), (pointer: coarse)').matches;
+const DPR = () => Math.min(window.devicePixelRatio || 1, 2);
+const SANS = '"Geist", ui-sans-serif, system-ui, sans-serif';
+const SERIF = '"Newsreader", ui-serif, Georgia, serif';
+const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+const INK = '#ededeb';
+const MUTE = '#8a8a88';
+const BG = 0x0c0c0d;
+const D2R = Math.PI / 180;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-          <div class="term" id="mirc">
-            <div class="monitor-stage" aria-hidden="true"></div>
-            <div class="term-bar">
-              <span class="term-title">mIRC · #craft</span>
-              <span class="term-host">irc.bgsaditiya.dev:6667</span>
-            </div>
-            <div id="mirc-log" class="term-log" role="log" aria-live="polite" aria-label="mIRC channel log">
-              <p><span class="mirc-ts">[00:01]</span> <span class="mirc-sys">* Connecting to irc.bgsaditiya.dev (6667)</span></p>
-              <p><span class="mirc-ts">[00:02]</span> <span class="mirc-join">* Now talking in #craft</span></p>
-              <p><span class="mirc-ts">[00:03]</span> <span class="mirc-nick">&lt;@bagas&gt;</span> started scripting bots back in early mIRC days: <code>on *:TEXT:!ping:#:msg $chan pong</code></p>
-              <p><span class="mirc-ts">[00:04]</span> <span class="mirc-nick">&lt;@bagas&gt;</span> fast-forward to 2026: SIMRS and EMR modules, BPJS and SatuSehat bridges</p>
-              <p><span class="mirc-ts">[00:05]</span> <span class="mirc-action">* bagas slaps a purple gradient around a bit with a large variable font</span></p>
-            </div>
-            <form id="mirc-cmd-form" class="term-input">
-              <label class="sr-only" for="mirc-cmd-input">Type an IRC command</label>
-              <span class="term-prompt" aria-hidden="true">&gt;</span>
-              <input id="mirc-cmd-input" type="text" placeholder="Type /help" autocomplete="off" spellcheck="false">
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
+/* ------------------------------------------------------------------ */
+/* Work. Every item is drawn as a live procedural preview (16:9).      */
+/* Add `video: 'path/to/clip.mp4'` to an item to use a real recording. */
+/* ------------------------------------------------------------------ */
+const ITEMS = [
+  { title: 'SIMRS and EMR', category: 'Hospital system', year: '2025', kind: 'form', accent: '#f0609e',
+    desc: 'Clinical modules of the hospital’s main information system: EMR forms, emergency workflows and discharge resumes.' },
+  { title: 'soedo-report', category: 'Reporting', year: '2026', kind: 'report', accent: '#3fb8cc',
+    desc: 'Reads SIMRS data without touching it, and turns it into reports, printouts and BPJS and SatuSehat bridging.' },
+  { title: 'Queue Kiosk Manager', category: 'Infrastructure', year: '2026', kind: 'queue', accent: '#4cc38a',
+    desc: 'One dashboard for every queue screen in the hospital. Each screen sends a heartbeat every 15 seconds.' },
+  { title: 'SBI Workforce', category: 'Freelance', year: '2026', kind: 'map', accent: '#f2b98d',
+    desc: 'HR and operations platform for outsourced security, cleaning and logistics staff across several companies.' },
+  { title: 'This Portfolio', category: 'Interface craft', year: '2026', kind: 'terminal', accent: '#f0609e',
+    lines: ['> /help', '* commands: /help /slap /mirc /clear', '> /mirc', '* theme: warm dark, one pink accent', '* 3D: monitor, map, desk, halftone'],
+    desc: 'A zero-build portfolio with a 3D monitor, an integration map and an mIRC terminal that answers back.' },
+  { title: 'VClaim SEP', category: 'Integration', year: '2025', kind: 'packets', accent: '#f0609e',
+    desc: 'Every insured visit gets its SEP issued through BPJS VClaim, straight from the registration desk.' },
+  { title: 'BPJS Antrean', category: 'Integration', year: '2025', kind: 'queue', accent: '#3fb8cc',
+    desc: 'Queue entries are sent to BPJS Antrean the moment a patient checks in.' },
+  { title: 'SatuSehat Encounter', category: 'Integration', year: '2025', kind: 'json', accent: '#4cc38a',
+    desc: 'Encounters, diagnoses and observations reported to the Ministry of Health in FHIR R4.' },
+  { title: 'IGD Workflow', category: 'Clinical', year: '2025', kind: 'form', accent: '#e5484d',
+    desc: 'Emergency department triage, handover and EMR forms that hold up on a busy night shift.' },
+  { title: 'Discharge Resume', category: 'Clinical', year: '2025', kind: 'report', accent: '#f0609e',
+    desc: 'Printed clinical documents and discharge medical resumes, laid out for the hospital’s own forms.' },
+  { title: 'Lab Results', category: 'Clinical', year: '2025', kind: 'chart', accent: '#3fb8cc',
+    desc: 'Lab results flowing into inpatient care, readable at a glance at the bedside.' },
+  { title: 'GPS Attendance', category: 'Freelance', year: '2026', kind: 'map', accent: '#4cc38a',
+    desc: 'Selfie attendance with geofencing and a location trust score for field staff.' },
+  { title: 'QR Patrol', category: 'Freelance', year: '2026', kind: 'map', accent: '#f0609e',
+    desc: 'QR checkpoints and route maps that show where every security officer has been.' },
+  { title: 'Payroll E-slip', category: 'Freelance', year: '2026', kind: 'report', accent: '#f2b98d',
+    desc: 'Payroll with BPJS and PPh 21 deductions and printable e-slips for every worker.' },
+  { title: 'Integration Map', category: 'Interface craft', year: '2026', kind: 'packets', accent: '#3fb8cc',
+    desc: 'Simulated traffic between SIMRS, EMR, BPJS and SatuSehat, drawn in WebGL.' },
+  { title: 'Kiosk Installer', category: 'Infrastructure', year: '2026', kind: 'terminal', accent: '#4cc38a',
+    lines: ['$ curl -fsSL kiosk.sh | bash', '* installing chromium kiosk', '* registering screen POLI-03', '* heartbeat every 15s', '* offline standby ready'],
+    desc: 'One command turns an Ubuntu PC into a Chromium kiosk with an offline standby screen.' },
+  { title: 'mIRC Bots', category: 'Origin', year: 'Early days', kind: 'terminal', accent: '#f2b98d',
+    lines: ['on *:TEXT:!ping:#:{', '  msg $chan pong', '}', '<@bagas> !ping', '<bot> pong'],
+    desc: 'Where it started: scripting bots in early mIRC days.' },
+  { title: 'Product Photo Editing', category: 'Career', year: '2024', kind: 'photo', accent: '#f2b98d',
+    desc: 'Fashion and e-commerce product photos edited every day for online retailers, on tight deadlines.' },
+  { title: 'Read-only Bridge', category: 'Reporting', year: '2026', kind: 'json', accent: '#3fb8cc',
+    desc: 'A read-only connection to the existing SIMRS database, tested with Pest and typed with Larastan level 7.' },
+  { title: 'Variable Type', category: 'Tinkering', year: '2026', kind: 'type', accent: '#f0609e',
+    desc: 'CSS scroll-driven motion and variable font micro-interactions.' },
+];
+ITEMS.forEach((it, i) => { it.seed = (i * 7.31) % 11; });
 
-    <!-- 2. Selected work -->
-    <section class="section" id="craft">
-      <div class="container">
-        <div class="craft-head">
-          <header class="section-header" data-reveal>
-            <h2 class="section-title">Selected work</h2>
-            <p class="section-lead">Hospital systems I work on every day, a freelance HR platform, and the craft behind this page</p>
-          </header>
-          <div class="halftone-mark" data-halftone aria-hidden="true"></div>
-        </div>
+/* ----------------------------- Previews ----------------------------- */
+function rrect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+}
 
-        <div class="cards-grid">
-          <article class="card card--span-7" data-reveal>
-            <div class="card-body">
-              <p class="card-kicker">01 · Hospital information system</p>
-              <h3 class="card-title">SIMRS and electronic medical records</h3>
-              <p class="card-meta">The hospital's main information system. I work on the clinical modules</p>
-              <ul class="check-list">
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>EMR forms and emergency department (IGD) workflows</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>Printed clinical documents and discharge medical resumes</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>Lab results, inpatient care and BPJS SEP issuing</span>
-                </li>
-              </ul>
-              <ul class="tags" aria-label="Tech stack">
-                <li>Laravel</li>
-                <li>AngularJS</li>
-                <li>Angular Material</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <p class="card-figure"><span class="card-figure-num">1,748</span> commits since Feb 2025</p>
-              <span class="private-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repository</span>
-            </div>
-          </article>
+const PREVIEW = {
+  terminal(ctx, t, it) {
+    ctx.fillStyle = '#0f0f11'; ctx.fillRect(0, 0, 384, 216);
+    ctx.fillStyle = '#18181b'; ctx.fillRect(0, 0, 384, 24);
+    ['#e5484d', '#f2b98d', '#4cc38a'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(14 + i * 13, 12, 3.5, 0, 7); ctx.fill(); });
+    ctx.font = `11px ${MONO}`; ctx.fillStyle = MUTE; ctx.fillText(it.title.toLowerCase(), 64, 16);
+    const lines = it.lines;
+    const total = lines.reduce((a, l) => a + l.length, 0);
+    let n = (t * 22) % (total + 50);
+    ctx.font = `12px ${MONO}`;
+    lines.forEach((line, i) => {
+      if (n <= 0) return;
+      const shown = line.slice(0, Math.floor(n));
+      n -= line.length;
+      ctx.fillStyle = line.startsWith('*') ? '#7fbf8f' : (line.startsWith('<') || line.startsWith('>') || line.startsWith('$')) ? it.accent : INK;
+      ctx.fillText(shown, 18, 52 + i * 22);
+      if (n <= 0 && Math.floor(t * 2) % 2 === 0) {
+        ctx.fillStyle = it.accent; ctx.fillRect(18 + ctx.measureText(shown).width + 2, 42 + i * 22, 7, 13);
+      }
+    });
+  },
+  form(ctx, t, it) {
+    ctx.fillStyle = '#141416'; ctx.fillRect(0, 0, 384, 216);
+    ctx.fillStyle = '#18181b'; ctx.fillRect(0, 0, 78, 216);
+    for (let i = 0; i < 7; i++) {
+      ctx.fillStyle = i === 2 ? '#26262a' : 'transparent'; ctx.fillRect(8, 20 + i * 24, 62, 18);
+      ctx.fillStyle = i === 2 ? it.accent : '#3a3a3f'; ctx.fillRect(14, 27 + i * 24, i === 2 ? 30 : 40 - (i % 3) * 8, 4);
+    }
+    ctx.font = `500 12px ${SANS}`; ctx.fillStyle = INK; ctx.fillText(it.title, 96, 30);
+    ctx.font = `10px ${SANS}`; ctx.fillStyle = MUTE; ctx.fillText('No. RM 00-48-21 · Poli Umum', 96, 46);
+    const active = Math.floor(t / 2.2) % 4;
+    const labels = ['Keluhan utama', 'Tekanan darah', 'Diagnosis ICD-10', 'Tindak lanjut'];
+    const values = ['Nyeri dada sejak pagi', '128/84 mmHg', 'I20.9 Angina', 'Rawat inap'];
+    labels.forEach((lb, i) => {
+      const y = 62 + i * 34;
+      ctx.fillStyle = MUTE; ctx.font = `9px ${SANS}`; ctx.fillText(lb, 96, y);
+      rrect(ctx, 96, y + 5, 268, 18, 3); ctx.fillStyle = i === active ? '#202024' : '#1a1a1d'; ctx.fill();
+      if (i === active) { ctx.strokeStyle = it.accent; ctx.lineWidth = 1; ctx.stroke(); }
+      const v = values[i];
+      const shown = i < active ? v : i === active ? v.slice(0, Math.floor(((t % 2.2) / 1.6) * v.length)) : '';
+      ctx.fillStyle = INK; ctx.font = `10px ${SANS}`; ctx.fillText(shown, 102, y + 18);
+    });
+  },
+  report(ctx, t, it) {
+    ctx.fillStyle = '#141416'; ctx.fillRect(0, 0, 384, 216);
+    const y0 = 24 - ((t * 10) % 60);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 12;
+    ctx.fillStyle = '#ebe7de'; ctx.fillRect(102, y0, 180, 250); ctx.restore();
+    ctx.fillStyle = '#1f1b16'; ctx.font = `600 9px ${SANS}`; ctx.fillText(it.title.toUpperCase(), 116, y0 + 22);
+    ctx.fillStyle = it.accent; ctx.fillRect(116, y0 + 28, 40, 2);
+    for (let i = 0; i < 6; i++) { ctx.fillStyle = '#b9b2a6'; ctx.fillRect(116, y0 + 42 + i * 9, 150 - (i * 23) % 60, 3); }
+    ctx.strokeStyle = '#cbc4b8'; ctx.lineWidth = 1;
+    for (let r = 0; r < 6; r++) {
+      ctx.strokeRect(116, y0 + 104 + r * 16, 152, 16);
+      ctx.fillStyle = '#8c8578'; ctx.fillRect(122, y0 + 110 + r * 16, 50, 3); ctx.fillRect(210, y0 + 110 + r * 16, 40, 3);
+    }
+    const stamp = clamp(((t % 6) - 3) * 2, 0, 1);
+    if (stamp > 0) {
+      ctx.save(); ctx.globalAlpha = stamp; ctx.translate(236, y0 + 70); ctx.rotate(-0.25);
+      ctx.strokeStyle = it.accent; ctx.lineWidth = 2; ctx.strokeRect(-30, -10, 60, 20);
+      ctx.fillStyle = it.accent; ctx.font = `700 9px ${SANS}`; ctx.textAlign = 'center'; ctx.fillText('PRINTED', 0, 3);
+      ctx.restore();
+    }
+  },
+  queue(ctx, t, it) {
+    ctx.fillStyle = '#0f0f11'; ctx.fillRect(0, 0, 384, 216);
+    const n = 12 + Math.floor(t / 1.8);
+    ctx.fillStyle = MUTE; ctx.font = `10px ${SANS}`; ctx.fillText('NOW SERVING', 24, 36);
+    ctx.fillStyle = INK; ctx.font = `600 56px ${SANS}`; ctx.fillText(`A-${String(n).padStart(3, '0')}`, 22, 96);
+    const flash = 1 - ((t % 1.8) / 1.8);
+    ctx.fillStyle = it.accent; ctx.globalAlpha = 0.25 + flash * 0.75; ctx.fillRect(24, 108, 160, 3); ctx.globalAlpha = 1;
+    ctx.fillStyle = MUTE; ctx.font = `10px ${SANS}`; ctx.fillText('Poli Umum · Loket 2', 24, 130);
+    const desks = ['Poli Anak', 'Farmasi', 'Loket 1', 'Poli Gigi', 'Lab', 'Kasir'];
+    desks.forEach((d, i) => {
+      const x = 214 + (i % 2) * 86; const y = 24 + Math.floor(i / 2) * 60;
+      rrect(ctx, x, y, 78, 52, 4); ctx.fillStyle = '#18181b'; ctx.fill();
+      ctx.fillStyle = MUTE; ctx.font = `9px ${SANS}`; ctx.fillText(d, x + 8, y + 16);
+      ctx.fillStyle = INK; ctx.font = `600 18px ${SANS}`;
+      ctx.fillText(`${'BCDEFG'[i]}-${String((n * (i + 2)) % 97).padStart(3, '0')}`, x + 8, y + 40);
+      const hb = ((t + i * 0.7) % 3) < 0.3;
+      ctx.fillStyle = hb ? '#4cc38a' : '#2a2a2e'; ctx.beginPath(); ctx.arc(x + 68, y + 12, 3, 0, 7); ctx.fill();
+    });
+  },
+  map(ctx, t, it) {
+    ctx.fillStyle = '#121214'; ctx.fillRect(0, 0, 384, 216);
+    ctx.strokeStyle = '#1c1c20'; ctx.lineWidth = 1;
+    for (let x = 0; x < 384; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 216); ctx.stroke(); }
+    for (let y = 0; y < 216; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(384, y); ctx.stroke(); }
+    ctx.strokeStyle = '#26262b'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(0, 150); ctx.bezierCurveTo(120, 140, 160, 60, 384, 70); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(110, 0); ctx.lineTo(150, 216); ctx.stroke();
+    const pts = [[40, 170], [96, 150], [140, 118], [196, 92], [250, 104], [300, 76], [344, 52]];
+    const p = (t * 0.18) % 1.2;
+    const seg = Math.min(pts.length - 1, p * (pts.length - 1));
+    ctx.strokeStyle = it.accent; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(...pts[0]);
+    for (let i = 1; i <= Math.ceil(seg); i++) {
+      const k = Math.min(1, seg - (i - 1));
+      ctx.lineTo(lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k));
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    pts.forEach(([x, y], i) => { if (i <= seg) { ctx.fillStyle = INK; ctx.fillRect(x - 3, y - 3, 6, 6); } });
+    const pulse = (t % 2) / 2;
+    ctx.strokeStyle = it.accent; ctx.globalAlpha = 1 - pulse; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(300, 76, 14 + pulse * 26, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(18,18,20,.85)'; rrect(ctx, 16, 14, 150, 40, 4); ctx.fill();
+    ctx.fillStyle = INK; ctx.font = `500 11px ${SANS}`; ctx.fillText(it.title, 26, 31);
+    ctx.fillStyle = MUTE; ctx.font = `9px ${SANS}`; ctx.fillText(`trust score ${88 + Math.floor((t * 3) % 10)}%`, 26, 45);
+  },
+  packets(ctx, t, it) {
+    ctx.fillStyle = '#0f0f11'; ctx.fillRect(0, 0, 384, 216);
+    const N = { SIMRS: [192, 108], EMR: [70, 60], BPJS: [314, 60], SatuSehat: [314, 164], Mobile: [70, 164] };
+    const links = [['SIMRS', 'EMR'], ['SIMRS', 'BPJS'], ['SIMRS', 'SatuSehat'], ['Mobile', 'SIMRS'], ['EMR', 'SatuSehat']];
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = '#2e2e33'; ctx.lineWidth = 1;
+    links.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(...N[a]); ctx.lineTo(...N[b]); ctx.stroke(); });
+    ctx.setLineDash([]);
+    links.forEach(([a, b], i) => {
+      const k = ((t * 0.5 + i * 0.37) % 1);
+      const back = Math.floor(t * 0.5 + i * 0.37) % 2 === 1;
+      const [x0, y0] = back ? N[b] : N[a]; const [x1, y1] = back ? N[a] : N[b];
+      ctx.fillStyle = back ? INK : it.accent; ctx.beginPath(); ctx.arc(lerp(x0, x1, k), lerp(y0, y1, k), 3, 0, 7); ctx.fill();
+    });
+    Object.entries(N).forEach(([name, [x, y]]) => {
+      ctx.font = `500 10px ${SANS}`; const w = ctx.measureText(name).width + 16;
+      rrect(ctx, x - w / 2, y - 11, w, 22, 4); ctx.fillStyle = name === 'SIMRS' ? it.accent : '#1b1b1e'; ctx.fill();
+      ctx.strokeStyle = '#34343a'; ctx.stroke();
+      ctx.fillStyle = name === 'SIMRS' ? '#0c0c0d' : INK; ctx.textAlign = 'center'; ctx.fillText(name, x, y + 4); ctx.textAlign = 'left';
+    });
+  },
+  json(ctx, t, it) {
+    ctx.fillStyle = '#0f0f11'; ctx.fillRect(0, 0, 384, 216);
+    const L = ['{', '  "resourceType": "Encounter",', '  "status": "finished",', '  "class": { "code": "AMB" },', '  "subject": {', '    "reference": "Patient/P0248"', '  },', '  "period": {', '    "start": "2026-03-04T08:12"', '  },', '  "diagnosis": [', '    { "code": "I20.9" }', '  ]', '}'];
+    const off = (t * 14) % (L.length * 16);
+    ctx.font = `11px ${MONO}`;
+    for (let k = 0; k < 2; k++) {
+      L.forEach((line, i) => {
+        const y = 30 + i * 16 + k * L.length * 16 - off;
+        if (y < 10 || y > 210) return;
+        const m = line.match(/^(\s*)("[^"]+")(:?)(.*)$/);
+        let x = 22;
+        if (m) {
+          ctx.fillStyle = MUTE; ctx.fillText(m[1], x, y); x += ctx.measureText(m[1]).width;
+          ctx.fillStyle = it.accent; ctx.fillText(m[2], x, y); x += ctx.measureText(m[2]).width;
+          ctx.fillStyle = INK; ctx.fillText(m[3] + m[4], x, y);
+        } else { ctx.fillStyle = INK; ctx.fillText(line, x, y); }
+      });
+    }
+    ctx.fillStyle = 'rgba(76,195,138,.14)'; rrect(ctx, 268, 16, 98, 22, 4); ctx.fill();
+    ctx.fillStyle = '#4cc38a'; ctx.font = `500 10px ${SANS}`; ctx.fillText('201 Created', 282, 31);
+  },
+  chart(ctx, t, it) {
+    ctx.fillStyle = '#121214'; ctx.fillRect(0, 0, 384, 216);
+    ctx.strokeStyle = '#1f1f23'; ctx.lineWidth = 1;
+    for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(40, 40 + i * 36); ctx.lineTo(364, 40 + i * 36); ctx.stroke(); }
+    ctx.fillStyle = MUTE; ctx.font = `9px ${MONO}`;
+    ['14', '12', '10', '8', '6'].forEach((v, i) => ctx.fillText(v, 18, 43 + i * 36));
+    ctx.font = `500 11px ${SANS}`; ctx.fillStyle = INK; ctx.fillText('Hemoglobin, g/dL', 40, 24);
+    const vals = [9.1, 9.6, 10.2, 10.0, 10.9, 11.6, 11.4, 12.3, 12.8, 13.1];
+    const p = clamp(((t * 0.3) % 1.3), 0, 1);
+    const n = p * (vals.length - 1);
+    const X = (i) => 40 + i * 36; const Y = (v) => 40 + (14 - v) * 18;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(vals[0]));
+    for (let i = 1; i <= Math.ceil(n); i++) { const k = Math.min(1, n - (i - 1)); ctx.lineTo(lerp(X(i - 1), X(i), k), lerp(Y(vals[i - 1]), Y(vals[i]), k)); }
+    ctx.strokeStyle = it.accent; ctx.lineWidth = 2; ctx.stroke();
+    const i0 = Math.floor(n); const k0 = n - i0; const i1 = Math.min(vals.length - 1, i0 + 1);
+    const cx = lerp(X(i0), X(i1), k0); const cy = lerp(Y(vals[i0]), Y(vals[i1]), k0);
+    ctx.fillStyle = it.accent; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, 7); ctx.fill();
+    ctx.fillStyle = INK; ctx.font = `500 10px ${MONO}`; ctx.fillText(lerp(vals[i0], vals[i1], k0).toFixed(1), cx + 8, cy - 8);
+  },
+  photo(ctx, t, it) {
+    const g = ctx.createLinearGradient(0, 0, 0, 216); g.addColorStop(0, '#d9cfc2'); g.addColorStop(1, '#b9ab98');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 384, 216);
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; ctx.beginPath(); ctx.ellipse(192, 196, 80, 8, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#2d3a4f';
+    ctx.beginPath(); ctx.moveTo(150, 40); ctx.lineTo(176, 30); ctx.quadraticCurveTo(192, 44, 208, 30); ctx.lineTo(234, 40);
+    ctx.lineTo(262, 78); ctx.lineTo(240, 90); ctx.lineTo(232, 80); ctx.lineTo(232, 190); ctx.lineTo(152, 190); ctx.lineTo(152, 80);
+    ctx.lineTo(144, 90); ctx.lineTo(122, 78); ctx.closePath(); ctx.fill();
+    const wipe = 60 + ((Math.sin(t * 0.8) + 1) / 2) * 264;
+    ctx.save(); ctx.beginPath(); ctx.rect(wipe, 0, 384 - wipe, 216); ctx.clip();
+    ctx.fillStyle = 'rgba(70,64,56,.55)'; ctx.fillRect(0, 0, 384, 216);
+    for (let i = 0; i < 160; i++) { ctx.fillStyle = `rgba(255,255,255,${((i * 37) % 10) / 60})`; ctx.fillRect((i * 53) % 384, (i * 97) % 216, 2, 2); }
+    ctx.restore();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(wipe - 1, 0, 2, 216);
+    ctx.beginPath(); ctx.arc(wipe, 108, 9, 0, 7); ctx.fill();
+    ctx.fillStyle = '#1f1b16'; ctx.font = `500 9px ${SANS}`; ctx.fillText('AFTER', 14, 20); ctx.textAlign = 'right'; ctx.fillText('BEFORE', 370, 20); ctx.textAlign = 'left';
+  },
+  type(ctx, t, it) {
+    ctx.fillStyle = '#0f0f11'; ctx.fillRect(0, 0, 384, 216);
+    ctx.strokeStyle = '#1c1c20';
+    [70, 150, 172].forEach((y) => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(384, y); ctx.stroke(); });
+    const w = Math.round(250 + ((Math.sin(t * 1.2) + 1) / 2) * 600);
+    ctx.fillStyle = INK; ctx.font = `${w} 110px ${SANS}`; ctx.fillText('Aa', 28, 150);
+    ctx.fillStyle = it.accent; ctx.font = `500 10px ${MONO}`; ctx.fillText(`wght ${w}`, 260, 196);
+    ctx.fillStyle = MUTE; ctx.fillText('Geist Variable', 28, 196);
+  },
+};
 
-          <article class="card card--span-5" data-reveal>
-            <div class="card-body">
-              <p class="card-kicker">02 · Reporting and bridging</p>
-              <h3 class="card-title">soedo-report</h3>
-              <p class="card-meta">Reads SIMRS data without touching it, and turns it into reports, printouts and BPJS and SATUSEHAT bridging</p>
-              <ul class="check-list">
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>PDF and preview printouts for the hospital's ERM forms</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>Read-only connection to the existing SIMRS database</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>Tested with Pest, typed with Larastan level 7</span>
-                </li>
-              </ul>
-              <ul class="tags" aria-label="Tech stack">
-                <li>Laravel 13</li>
-                <li>Livewire 4</li>
-                <li>PostgreSQL</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <span class="private-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repository · in progress</span>
-            </div>
-          </article>
+function drawPreview(ctx, w, h, item, t) {
+  ctx.save();
+  ctx.setTransform(w / 384, 0, 0, h / 216, 0, 0);
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.globalAlpha = 1;
+  ctx.lineWidth = 1;
+  ctx.setLineDash([]);
+  PREVIEW[item.kind](ctx, t, item);
+  ctx.restore();
+}
 
-          <article class="card card--span-5" data-reveal>
-            <div class="card-body">
-              <p class="card-kicker">03 · Hospital infrastructure</p>
-              <h3 class="card-title">Queue display kiosk manager</h3>
-              <p class="card-meta">One dashboard for every queue screen in the hospital: polyclinics, pharmacy and counters</p>
-              <ul class="check-list">
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>Each screen sends a heartbeat every 15 seconds and picks up its assigned page</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>Remote reload, reboot and update from the dashboard</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>One-command installer turns an Ubuntu PC into a Chromium kiosk with an offline standby screen</span>
-                </li>
-              </ul>
-              <ul class="tags" aria-label="Tech stack">
-                <li>Node.js</li>
-                <li>Express</li>
-                <li>SQLite</li>
-                <li>Bash</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <span class="private-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repository</span>
-            </div>
-          </article>
+/* Media: a procedural preview canvas, or a real video when `video` is set.
+   Same interface either way: tex, aspect, ready, play(), pause(), tick(now). */
+function makeMedia(item, w = 384, h = 216) {
+  if (item.video) {
+    const v = document.createElement('video');
+    v.crossOrigin = 'anonymous'; v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.preload = 'metadata';
+    const tex = new THREE.VideoTexture(v);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const m = {
+      el: v, tex, aspect: 16 / 9, ready: false, playing: false, onReady: null,
+      load() { if (!v.src) v.src = item.video; },
+      play() { m.playing = true; v.play().catch(() => {}); },
+      pause() { m.playing = false; v.pause(); },
+      tick() {}, still: null,
+    };
+    v.addEventListener('loadeddata', () => { m.ready = true; m.onReady && m.onReady(); });
+    return m;
+  }
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  tex.generateMipmaps = false;
+  let last = 0;
+  const m = {
+    el: c, tex, aspect: 16 / 9, ready: false, playing: false, onReady: null,
+    load(delay = 0) {
+      setTimeout(() => { m.frame(item.seed); m.ready = true; m.onReady && m.onReady(); }, delay);
+    },
+    frame(time) { drawPreview(ctx, w, h, item, time); tex.needsUpdate = true; },
+    play() { m.playing = true; },
+    pause() { m.playing = false; },
+    tick(now) {
+      if (!m.playing || !m.ready || now - last < 33) return;
+      last = now;
+      m.frame(item.seed + now / 1000);
+    },
+  };
+  return m;
+}
 
-          <article class="card card--span-7" data-reveal>
-            <div class="card-body">
-              <p class="card-kicker">04 · Freelance</p>
-              <h3 class="card-title">SBI Workforce</h3>
-              <p class="card-meta">HR and operations platform for outsourced security, cleaning and logistics staff across several companies</p>
-              <ul class="check-list">
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>GPS and selfie attendance with geofencing and a location trust score</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>QR patrol checkpoints and route maps for field officers</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <span>Payroll with BPJS and PPh 21 deductions, printable e-slips, and a mobile app</span>
-                </li>
-              </ul>
-              <ul class="tags" aria-label="Tech stack">
-                <li>Next.js 15</li>
-                <li>TypeScript</li>
-                <li>PostgreSQL</li>
-                <li>Drizzle</li>
-                <li>Capacitor</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <span class="private-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repository</span>
-            </div>
-          </article>
+/* Text canvases: software-backed 2D, drawn at the renderer pixel ratio. */
+const TOPLEFT = new THREE.PlaneGeometry(1, 1).translate(0.5, -0.5, 0);
+function canvasPlane(wPx, hPx, draw, unit = 1) {
+  const dpr = DPR();
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.ceil(wPx * dpr));
+  c.height = Math.max(1, Math.ceil(hPx * dpr));
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = false;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false });
+  const mesh = new THREE.Mesh(TOPLEFT, mat);
+  mesh.scale.set(wPx * unit, hPx * unit, 1);
+  const p = {
+    mesh, mat, tex, ctx, canvas: c, w: wPx, h: hPx,
+    redraw(fn = draw) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fn(ctx);
+      tex.needsUpdate = true;
+    },
+    dispose() { tex.dispose(); mat.dispose(); },
+  };
+  p.redraw();
+  return p;
+}
 
-          <article class="card card--span-12 card--split" data-reveal>
-            <div class="card-body">
-              <p class="card-kicker">05 · Interface craft</p>
-              <h3 class="card-title">This portfolio, from wireframe to final</h3>
-              <p class="card-meta">Drag the handle to compare the first wireframe with the shipped page</p>
-              <ul class="tags" aria-label="Tech stack">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>Vanilla JS</li>
-                <li>SVG</li>
-              </ul>
-              <div class="card-actions">
-                <a class="btn btn--secondary" href="https://github.com/bgsaditiya/portfolio" target="_blank" rel="noopener noreferrer">
-                  Source on GitHub
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                </a>
-              </div>
-            </div>
+function setFont(ctx, font, tracking = 0) {
+  ctx.font = font;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${tracking}px`;
+}
+function measure(ctx, font, text, tracking = 0) {
+  setFont(ctx, font, tracking);
+  const w = ctx.measureText(text).width;
+  return ('letterSpacing' in ctx) ? w : w + tracking * text.length;
+}
+const MEASURE = document.createElement('canvas').getContext('2d');
 
-            <div class="compare" id="craft-compare" style="--compare: 52%;">
-              <div class="compare-layer compare-before" aria-hidden="true">
-                <span class="compare-tag compare-tag--end">Wireframe</span>
-                <div class="wire">
-                  <span class="wire-line wire-line--sm"></span>
-                  <span class="wire-line wire-line--lg"></span>
-                  <span class="wire-line wire-line--lg wire-line--short"></span>
-                  <span class="wire-btn"></span>
-                </div>
-                <span class="wire-box"></span>
-              </div>
+function wrapText(ctx, font, text, maxW) {
+  setFont(ctx, font);
+  const words = text.split(' ');
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = word; } else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
 
-              <div class="compare-layer compare-after" aria-hidden="true">
-                <span class="compare-tag">Final</span>
-                <div class="mini">
-                  <span class="mini-eyebrow">Bagas Aditia · Full-stack engineer</span>
-                  <span class="mini-title">I build hospital systems and their bridges</span>
-                  <span class="mini-btn">See selected work</span>
-                </div>
-                <span class="mini-term">
-                  <span><i>[00:03]</i> &lt;@bagas&gt; pong</span>
-                  <span><i>[00:04]</i> * now talking in #craft</span>
-                </span>
-              </div>
+function makeRenderer({ alpha = false, antialias = true } = {}) {
+  const r = new THREE.WebGLRenderer({ alpha, antialias, powerPreference: 'high-performance' });
+  r.setPixelRatio(DPR());
+  r.setClearColor(BG, 1);
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  return r;
+}
 
-              <div class="compare-divider" aria-hidden="true">
-                <span class="compare-handle">
-                  <svg class="icon" aria-hidden="true"><use href="#i-chevrons-left-right"/></svg>
-                </span>
-              </div>
+function onResize(fn) {
+  let id = 0;
+  window.addEventListener('resize', () => { cancelAnimationFrame(id); id = requestAnimationFrame(fn); });
+}
 
-              <input
-                id="craft-slider"
-                class="compare-range"
-                type="range"
-                min="0"
-                max="100"
-                value="52"
-                aria-label="Compare wireframe and final page"
-                aria-valuetext="52 percent final page"
-              >
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+/* =============================== Gallery =============================== */
+function buildGallery(root, ui) {
+  const stage = root.querySelector('.stage');
+  const renderer = makeRenderer({ alpha: true, antialias: !TOUCH });
+  stage.appendChild(renderer.domElement);
+  const canvas = renderer.domElement;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
+  camera.position.z = 12;
+  const VIS = 2 * 12 * Math.tan(30 * D2R);
+  let W = 1, H = 1;
+  const px = (v) => (v * VIS) / H;
 
-    <!-- 3. Origin story (night band) -->
-    <section class="section section--night" id="about">
-      <div class="container story-grid">
-        <div data-reveal>
-          <h2 class="section-title">Origin story</h2>
-          <p class="story-lead">
-            Started scripting bots in early mIRC days. Now I build hospital systems that hold up in production.
-          </p>
-          <p class="story-body">
-            Today I work on SIMRS and EMR at a regional public hospital in Trenggalek. Before that, at PT Jasamedika Saranatama, I built SIMRS and EMR modules for client hospitals, including their BPJS and SatuSehat integrations. A stint editing product photos at PT Pippeline Technologies Indonesia taught me to check every pixel.
-          </p>
-        </div>
+  const N = 20;
+  const group = new THREE.Group();
+  scene.add(group);
+  const geo = new THREE.PlaneGeometry(1, 1);
+  const L = {};
+  const tiltAxis = new THREE.Vector3(Math.sin(23 * D2R), Math.cos(23 * D2R), 0).normalize();
+  const qInv = new THREE.Quaternion();
 
-        <div class="story-side" data-reveal>
-          <dl class="facts">
-            <div class="fact">
-              <dt>Location</dt>
-              <dd>Trenggalek, ID</dd>
-            </div>
-            <div class="fact">
-              <dt>Local time</dt>
-              <dd><span class="live-dot" aria-hidden="true"></span><time id="local-clock" class="mono">--:--:-- WIB</time></dd>
-            </div>
-            <div class="fact">
-              <dt>GitHub</dt>
-              <dd><a href="https://github.com/bgsaditiya" target="_blank" rel="noopener noreferrer">bgsaditiya <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></dd>
-            </div>
-            <div class="fact">
-              <dt>LinkedIn</dt>
-              <dd><a href="https://www.linkedin.com/in/bgsaditiya" target="_blank" rel="noopener noreferrer">bgsaditiya <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></dd>
-            </div>
-          </dl>
+  const P = ITEMS.slice(0, N).map((item, i) => {
+    const mat = new THREE.MeshBasicMaterial({ color: 0x1b1b1d, transparent: true, side: THREE.DoubleSide, depthWrite: false, opacity: 0 });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.userData.i = i;
+    group.add(mesh);
+    const media = makeMedia(item);
+    const y = i * (2 / N) - 1 + 1 / N;
+    const r = Math.sqrt(1 - y * y);
+    const a = Math.PI * (3 - Math.sqrt(5)) * i;
+    const p = {
+      i, item, mesh, mat, media,
+      fib: new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r),
+      base: new THREE.Vector3(), pos: new THREE.Vector3(), from: new THREE.Vector3(),
+      size: 0.01, csize: 0.01, fromSize: 0, opacity: 0, fromOpacity: 0, col: 0,
+      far: false,
+    };
+    media.onReady = () => {
+      mat.map = media.tex; mat.color.set(0xffffff); mat.needsUpdate = true;
+      if (!p.far) media.play();
+    };
+    return p;
+  });
 
-          <aside class="tinkering" aria-label="Currently tinkering with">
-            <div class="tinkering-head">
-              <span>Currently tinkering with</span>
-              <span class="tinkering-hint">Type <kbd>/</kbd><kbd>mirc</kbd> anywhere</span>
-            </div>
-            <ul>
-              <li>CSS scroll-driven motion and variable font micro-interactions</li>
-              <li>BPJS and SatuSehat clinical API patterns</li>
-              <li>Zero-dependency interactive web toys</li>
-            </ul>
-          </aside>
-        </div>
-      </div>
+  function layout() {
+    W = innerWidth; H = innerHeight;
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+    const mid = W >= 1025 && W <= 1440;
+    const phone = W <= 640;
+    L.phone = phone;
+    L.plane = phone ? 72 : mid ? 104 * 0.8 : 104;
+    L.r = phone ? W / 2 - 24 - L.plane / 2 : mid ? 250 * 0.8 : 250;
+    L.center = (L.plane * 120) / 82;
+    L.circle = 240 * (phone ? 0.75 : 1);
+    P.forEach((p) => p.base.copy(p.fib).multiplyScalar(px(L.r)));
+  }
+  layout();
+  onResize(() => { layout(); });
 
-      <div class="container">
-        <figure class="imap" data-imap data-reveal aria-labelledby="imap-title">
-          <figcaption class="imap-head">
-            <h3 class="imap-title" id="imap-title">How my systems talk</h3>
-            <p class="imap-meta"><span class="live-dot" aria-hidden="true"></span>Simulated traffic · hover or tap a node</p>
-          </figcaption>
+  /* ---------- state ---------- */
+  let mode = 'idle'; // intro | explode | sphere
+  let spinDeg = 0;
+  const spin = { m: 1 };
+  const ex = { t: 0 };
+  const vel = { x: 0, y: 0 };
+  const acc = { x: 0, y: 0 };
+  const sm = { x: 0, y: 0 };
+  let interacted = false;
+  let zoomIdx = null;
+  const zoom = { e: 0, band: 0 };
+  let overviewOpen = false;
+  let hoverIdx = null;
 
-          <div class="imap-body">
-            <div class="imap-stage">
-              <div class="imap-labels"></div>
-              <div class="imap-tip" id="imap-tip" role="tooltip" hidden></div>
-              <p class="imap-loading mono" aria-hidden="true">loading map…</p>
-            </div>
+  /* ---------- DOM ---------- */
+  const markEl = root.querySelector('.g-mark');
+  const sideSpans = [...root.querySelectorAll('.g-side span')];
+  const counterSpan = root.querySelector('.g-counter span');
+  const hint = root.querySelector('.g-hint');
+  const capIn = root.querySelector('.g-caption-in');
+  const ov = root.querySelector('.overview');
+  const curLabel = root.querySelector('.cur-label');
+  const curX = gsap.quickTo(curLabel, 'x', { duration: 0.5, ease: 'power3.out' });
+  const curY = gsap.quickTo(curLabel, 'y', { duration: 0.5, ease: 'power3.out' });
+  gsap.set([...sideSpans, counterSpan], { yPercent: 100 });
 
-            <div class="imap-side">
-              <p class="imap-side-head mono" aria-hidden="true">request log</p>
-              <ol class="imap-log mono" aria-hidden="true"></ol>
+  {
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d');
+    const font = `600 64px ${SANS}`;
+    const w = Math.ceil(measure(ctx, font, 'BA.DEV', -1.28)) + 8;
+    c.width = w; c.height = 84;
+    setFont(ctx, font, -1.28);
+    ctx.fillStyle = INK; ctx.textBaseline = 'middle'; ctx.fillText('BA.DEV', 4, 44);
+    markEl.src = c.toDataURL();
+  }
 
-              <ol class="imap-list" aria-label="System connections">
-                <li><strong>SIMRS → EMR</strong> <span class="mono">GET /patient/{rm}, POST /soap-note</span></li>
-                <li><strong>Mobile → SIMRS</strong> <span class="mono">GET /antrean/today, POST /checkin</span></li>
-                <li><strong>SIMRS → BPJS</strong> <span class="mono">GET /Peserta/nokartu, POST /SEP/2.0/insert, POST /antrean/add</span></li>
-                <li><strong>EMR → SatuSehat</strong> <span class="mono">POST /Encounter, POST /Observation, POST /Condition</span></li>
-                <li><strong>SIMRS → SatuSehat</strong> <span class="mono">GET /Patient?identifier=nik</span></li>
-              </ol>
-            </div>
-          </div>
-        </figure>
-      </div>
-    </section>
+  function setCaption(p) {
+    const html = p ? `<span class="g-caption-title"></span><span class="g-caption-cat"></span>` : '';
+    gsap.to(capIn, {
+      yPercent: -110, duration: 0.25, ease: 'power2.in', overwrite: true,
+      onComplete: () => {
+        capIn.innerHTML = html;
+        if (p) {
+          capIn.querySelector('.g-caption-title').textContent = p.item.title;
+          capIn.querySelector('.g-caption-cat').textContent = p.item.category;
+        }
+        gsap.fromTo(capIn, { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'expo.out' });
+      },
+    });
+  }
 
-    <!-- 4. Career log -->
-    <section class="section" id="experience">
-      <div class="container">
-        <header class="section-header" data-reveal>
-          <h2 class="section-title">Career log</h2>
-          <p class="section-lead">Healthcare systems first, with a detour through product photo editing</p>
-        </header>
+  /* ---------- intro ---------- */
+  let introStarted = false;
+  async function intro() {
+    introStarted = true;
+    if (RM) { finishInstant(); return; }
+    mode = 'intro';
+    gsap.to(markEl, { opacity: 1, duration: 0.6, delay: 0.2 });
+    gsap.fromTo(sideSpans, { yPercent: 100 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, delay: 0.5 });
+    gsap.fromTo(counterSpan, { yPercent: 100 }, { yPercent: 0, duration: 0.75, ease: 'power4.out', delay: 0.5 });
+    const cnt = { v: 1 };
+    const showCnt = () => { counterSpan.textContent = String(Math.round(cnt.v)).padStart(3, '0'); };
+    let readyCount = 0;
+    let resolveTen;
+    const firstTen = new Promise((r) => { resolveTen = r; });
+    P.forEach((p, i) => {
+      const prev = p.media.onReady;
+      p.media.onReady = () => {
+        prev();
+        if (i < 10) {
+          readyCount++;
+          gsap.to(cnt, { v: Math.min(99, Math.round((readyCount / 10) * 100)), duration: 0.5, ease: 'power1.out', onUpdate: showCnt });
+          if (readyCount === 10) resolveTen();
+        }
+      };
+    });
+    await wait(200);
+    P.forEach((p, i) => p.media.load(i * 70 + Math.random() * 220));
+    await Promise.race([Promise.all([wait(1800), firstTen]), wait(30000)]);
+    await gsap.to(cnt, { v: 100, duration: 0.4, ease: 'power1.out', onUpdate: showCnt });
+    gsap.to(counterSpan, { yPercent: -100, duration: 0.6, ease: 'power2.in' });
 
-        <div class="log-card" data-reveal>
-          <div class="accordion">
-            <details class="acc-item" open>
-              <summary>
-                <span class="acc-main">
-                  <span class="acc-meta"><span class="current-dot" aria-hidden="true"></span>Sep 2026 – now · Trenggalek, ID</span>
-                  <span class="acc-title">IT Programmer</span>
-                  <span class="acc-org">Regional Public Hospital</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </summary>
-              <div class="acc-body">
-                <p>I lead web and mobile development with React Native and TypeScript: reusable component libraries, state management and clinical workflows, built together with the hospital's cross-functional teams.</p>
-              </div>
-            </details>
+    P.slice(0, 10).forEach((p, i) => {
+      gsap.to(p, { opacity: 1, duration: 1, ease: 'power3.out', delay: i * 0.1 });
+      gsap.fromTo(p, { csize: 0.01 }, { csize: 70, duration: 1, ease: 'back.out(1.7)', delay: i * 0.1 });
+    });
+    await wait(1300);
+    gsap.to(spin, { m: 7.3, duration: 1, ease: 'power2.in' });
+    await wait(800);
+    gsap.to(markEl, { opacity: 0, duration: 0.75, ease: 'power2.inOut' });
+    gsap.to(sideSpans, { yPercent: -100, duration: 0.6, ease: 'power2.in' });
+    await gsap.to(P.slice(0, 10), { col: 1, duration: 1.25, ease: 'power2.inOut', stagger: 0.05 });
+    await wait(200);
+    explode();
+  }
 
-            <details class="acc-item">
-              <summary>
-                <span class="acc-main">
-                  <span class="acc-meta">Jan 2025 – Sep 2026 · Bandung, ID</span>
-                  <span class="acc-title">Software Engineer</span>
-                  <span class="acc-org">PT Jasamedika Saranatama</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </summary>
-              <div class="acc-body">
-                <p>Built and optimized SIMRS and EMR modules for client hospitals, including their BPJS and SatuSehat integrations.</p>
-              </div>
-            </details>
+  function explode() {
+    group.quaternion.identity();
+    P.forEach((p, i) => {
+      if (i < 10) { p.from.copy(p.pos); p.fromSize = p.sizeNow; p.fromOpacity = 1; }
+      else { p.from.set(0, 0, 0); p.fromSize = L.center; p.fromOpacity = 0; }
+    });
+    mode = 'explode';
+    ex.t = 0;
+    gsap.to(ex, { t: 1, duration: 1, ease: 'none', onComplete: () => { mode = 'sphere'; } });
+    gsap.fromTo(sideSpans, { yPercent: 100 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07 });
+    ui.showDock();
+    gsap.to(hint, { opacity: 1, duration: 0.8, delay: 0.4 });
+  }
 
-            <details class="acc-item">
-              <summary>
-                <span class="acc-main">
-                  <span class="acc-meta">Jul 2024 – Nov 2024 · Sleman, ID</span>
-                  <span class="acc-title">Image Editor</span>
-                  <span class="acc-org">PT Pippeline Technologies Indonesia</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </summary>
-              <div class="acc-body">
-                <p>Edited fashion and e-commerce product photos every day for online retailers around the world, on tight turnaround deadlines.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section>
+  function finishInstant() {
+    P.forEach((p) => { p.media.load(0); p.opacity = 1; });
+    mode = 'sphere';
+    interacted = true;
+    gsap.set(sideSpans, { yPercent: 0 });
+    hint.style.opacity = 1;
+    ui.showDock();
+  }
 
-    <!-- 5. Contact + FAQ -->
-    <section class="section section--tight-top" id="contact">
-      <div class="container contact-grid">
-        <div data-reveal>
-          <h2 class="section-title">Send a note</h2>
-          <p class="contact-copy">
-            Questions about hospital systems, motion UI or a side project? Copy my email, find me on GitHub or LinkedIn, or leave a note below.
-          </p>
+  /* ---------- far-side pausing ---------- */
+  const tmp = new THREE.Vector3();
+  setInterval(() => {
+    if (!running) return;
+    P.forEach((p) => {
+      if (!p.media.ready) return;
+      if (zoomIdx !== null) {
+        if (p.i === zoomIdx) p.media.play(); else p.media.pause();
+        return;
+      }
+      tmp.copy(p.mesh.position).applyQuaternion(group.quaternion);
+      const f = tmp.z / (tmp.length() || 1);
+      if (f < -0.25) { p.far = true; p.media.pause(); }
+      else if (f > -0.1) { p.far = false; p.media.play(); }
+    });
+  }, 300);
 
-          <div class="direct-row">
-            <button
-              id="copy-email-btn"
-              class="btn btn--secondary btn--sm"
-              type="button"
-              data-email="bagasaditiya11@gmail.com"
-            >
-              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
-              bagasaditiya11@gmail.com
-            </button>
-            <a class="text-link" href="https://github.com/bgsaditiya" target="_blank" rel="noopener noreferrer">
-              GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
-            <a class="text-link" href="https://www.linkedin.com/in/bgsaditiya" target="_blank" rel="noopener noreferrer">
-              LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
-            <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
-          </div>
+  /* ---------- input ---------- */
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  const ptr = { x: 0, y: 0, dirty: false, inside: false };
+  let drag = null;
+  const touches = new Map();
+  let pinch = 0;
 
-          <form id="contact-form" class="contact-form" aria-label="Send a note" novalidate>
-            <div class="form-field">
-              <label for="contact-email">Your email</label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                autocorrect="off"
-                autocapitalize="none"
-                spellcheck="false"
-                enterkeyhint="next"
-                placeholder="you@domain.com"
-                aria-describedby="email-error"
-                required
-              >
-              <p id="email-error" class="field-error" hidden></p>
-            </div>
+  function hitTest() {
+    ndc.set((ptr.x / W) * 2 - 1, -(ptr.y / H) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const list = P.filter((p) => p.mat.opacity > 0.3).map((p) => p.mesh);
+    const hit = ray.intersectObjects(list, false)[0];
+    return hit ? hit.object.userData.i : null;
+  }
 
-            <div class="form-field">
-              <label for="contact-message">Note</label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows="4"
-                minlength="10"
-                placeholder="A link, a question about a build, or just hello"
-                aria-describedby="message-error"
-                required
-              ></textarea>
-              <p id="message-error" class="field-error" hidden></p>
-            </div>
+  canvas.addEventListener('pointerdown', (e) => {
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touches.size === 2) {
+      const [a, b] = [...touches.values()];
+      pinch = Math.hypot(a.x - b.x, a.y - b.y);
+      drag = null;
+      return;
+    }
+    drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, path: 0, moved: false };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.dirty = true; ptr.inside = true;
+    if (touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touches.size === 2) {
+      const [a, b] = [...touches.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (mode === 'sphere' && zoomIdx === null) { vel.x += (d - pinch) * 0.0002 * 4; interacted = true; }
+      pinch = d;
+      return;
+    }
+    if (!drag) return;
+    const dx = e.clientX - drag.x; const dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    drag.path += Math.hypot(dx, dy);
+    if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) >= 6) drag.moved = true;
+    if (mode === 'sphere' && zoomIdx === null) {
+      vel.x += dx * 0.001; vel.y += dy * 0.001;
+      interacted = true;
+      canvas.style.cursor = 'grabbing';
+    }
+  });
+  const endPointer = (e) => {
+    touches.delete(e.pointerId);
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (!d.moved && d.path < 10) click();
+  };
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', (e) => { touches.delete(e.pointerId); drag = null; });
+  canvas.addEventListener('pointerleave', () => { ptr.inside = false; ptr.dirty = true; });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (mode !== 'sphere' || zoomIdx !== null) return;
+    vel.x += e.deltaY * 0.0002;
+    interacted = true;
+  }, { passive: false });
 
-            <div class="form-actions">
-              <button id="submit-btn" class="btn btn--primary" type="submit">Send note</button>
-              <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
-            </div>
-          </form>
-        </div>
+  function click() {
+    if (mode !== 'sphere') return;
+    const hit = hitTest();
+    if (zoomIdx === null) { if (hit !== null) openZoom(hit); return; }
+    if (hit === zoomIdx) { overviewOpen ? closeOverview() : openOverview(); return; }
+    closeZoom();
+  }
 
-        <div data-reveal>
-          <h3 class="faq-title">Questions</h3>
-          <div class="accordion">
-            <details class="acc-item" open>
-              <summary>
-                <span class="acc-main">
-                  <span class="acc-meta">Tech stack</span>
-                  <span class="acc-title acc-title--sm">What tools do you ship with daily?</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </summary>
-              <div class="acc-body">
-                <p>TypeScript, React, Next.js, React Native, Node.js and GraphQL, paired with the BPJS and SatuSehat interoperability standards and accessible modern CSS.</p>
-              </div>
-            </details>
+  function useHi(p, on) {
+    if (on) {
+      if (!p.hi) {
+        p.hi = makeMedia(p.item, 1280, 720);
+        p.hi.onReady = () => { if (p.hiOn) { p.mat.map = p.hi.tex; p.mat.needsUpdate = true; } };
+        p.hi.load(0);
+      }
+      p.hiOn = true;
+      p.hi.play();
+      if (p.hi.ready) { p.mat.map = p.hi.tex; p.mat.needsUpdate = true; }
+    } else if (p.hi) {
+      p.hiOn = false;
+      p.hi.pause();
+      p.mat.map = p.media.tex; p.mat.needsUpdate = true;
+    }
+  }
+  function openZoom(i) {
+    useHi(P[i], true);
+    zoomIdx = i;
+    interacted = true;
+    vel.x = vel.y = 0;
+    P[i].mesh.renderOrder = 10;
+    P[i].media.play();
+    P.forEach((p) => { if (p.i !== i) p.media.pause(); });
+    gsap.to(zoom, { e: 1, duration: 0.8, ease: 'power4.out', overwrite: 'auto' });
+    curLabel.textContent = 'Overview';
+  }
+  function openOverview() {
+    const p = P[zoomIdx];
+    overviewOpen = true;
+    ov.querySelector('.ov-title').textContent = p.item.title;
+    ov.querySelector('.ov-meta').textContent = `${p.item.category}, ${p.item.year}`;
+    ov.querySelector('.ov-desc').textContent = p.item.desc;
+    gsap.to(zoom, { band: 1, duration: 0.8, ease: 'power4.out', overwrite: 'auto' });
+    gsap.set(ov, { visibility: 'visible' });
+    gsap.fromTo(ov, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'expo.out', delay: 0.12 });
+    curLabel.textContent = 'Close';
+  }
+  function closeOverview() {
+    overviewOpen = false;
+    gsap.to(zoom, { band: 0, duration: 0.8, ease: 'power4.out', overwrite: 'auto' });
+    gsap.to(ov, { opacity: 0, y: 8, duration: 0.3, ease: 'power2.in', onComplete: () => gsap.set(ov, { visibility: 'hidden' }) });
+    curLabel.textContent = 'Overview';
+  }
+  function closeZoom() {
+    if (zoomIdx === null) return;
+    if (overviewOpen) closeOverview();
+    const i = zoomIdx;
+    gsap.to(zoom, {
+      e: 0, band: 0, duration: 0.8, ease: 'power4.out', overwrite: 'auto',
+      onComplete: () => { P[i].mesh.renderOrder = 0; useHi(P[i], false); },
+    });
+    zoomIdx = null;
+    zoomOut = i;
+  }
+  let zoomOut = null;
+  ov.querySelector('.ov-close').addEventListener('click', closeZoom);
+  ui.onEsc.gallery = closeZoom;
 
-            <details class="acc-item">
-              <summary>
-                <span class="acc-main">
-                  <span class="acc-meta">Health-tech</span>
-                  <span class="acc-title acc-title--sm">Which healthcare systems and integrations have you built?</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </summary>
-              <div class="acc-body">
-                <p>Hospital Information Systems (SIMRS), Electronic Medical Records (EMR), and the bridges that connect clinical workflows to the BPJS and SatuSehat national APIs.</p>
-              </div>
-            </details>
+  /* ---------- frame ---------- */
+  const worldT = new THREE.Vector3();
+  let running = false;
+  let raf = 0;
+  let lastT = performance.now();
+  let lastHover = null;
+  let labelOn = false;
 
-            <details class="acc-item">
-              <summary>
-                <span class="acc-main">
-                  <span class="acc-meta">Tinkering</span>
-                  <span class="acc-title acc-title--sm">What are you experimenting with lately?</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </summary>
-              <div class="acc-body">
-                <p>CSS scroll-driven animations, lightweight vanilla web architecture, and cleaner developer tooling around clinical workflows.</p>
-              </div>
-            </details>
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    const f60 = dt * 60;
 
-            <details class="acc-item">
-              <summary>
-                <span class="acc-main">
-                  <span class="acc-meta">Contact</span>
-                  <span class="acc-title acc-title--sm">What's the best way to say hi or talk shop?</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </summary>
-              <div class="acc-body">
-                <p>Send a note with the form, copy my email, or reach out on GitHub or LinkedIn. I'm happy to talk about code and design craft.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section>
+    if (mode === 'intro') {
+      spinDeg += 0.5 * spin.m * f60;
+      const R = px(L.circle);
+      P.forEach((p, i) => {
+        if (i >= 10) { p.sizeNow = 0.01; return; }
+        const a = (-90 + 36 * i + spinDeg) * D2R;
+        p.pos.set(lerp(Math.cos(a) * R, 0, p.col), lerp(-Math.sin(a) * R, 0, p.col), p.col * i * px(1.5));
+        p.sizeNow = lerp(p.csize, L.center, p.col);
+      });
+    } else if (mode === 'explode') {
+      const t = ex.t;
+      const e = 1 - Math.pow(1 - t, 3);
+      const ovs = 1 + 0.1 * Math.sin(Math.PI * t);
+      P.forEach((p) => {
+        p.pos.copy(p.from).lerp(p.base, e).multiplyScalar(ovs);
+        p.sizeNow = lerp(p.fromSize, L.plane, e);
+        p.opacity = lerp(p.fromOpacity, 1, e);
+      });
+    } else if (mode === 'sphere') {
+      // spin
+      acc.x += vel.x * f60; acc.y += vel.y * f60;
+      const fr = Math.pow(0.94, f60);
+      vel.x *= fr; vel.y *= fr;
+      const k = 1 - Math.pow(1 - 0.11, f60);
+      const px0 = sm.x, py0 = sm.y;
+      sm.x += (acc.x - sm.x) * k; sm.y += (acc.y - sm.y) * k;
+      const dYaw = sm.x - px0, dPitch = sm.y - py0;
+      if (dYaw) group.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), dYaw));
+      if (dPitch) group.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), dPitch));
+      if (!interacted && !RM) group.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(tiltAxis, 0.001 * f60));
 
-    <!-- 6. Closing -->
-    <section class="closing" id="closing">
-      <div class="container">
-        <div class="closing-card" data-reveal>
-          <div class="closing-text">
-            <h2 class="section-title">Keep tinkering</h2>
-            <p class="closing-copy">Thanks for reading this far. If something here helps your own build, send a note.</p>
-            <a class="btn btn--primary" href="#contact">
-              Send a note
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            </a>
-          </div>
+      const zi = zoomIdx !== null ? zoomIdx : zoomOut;
+      qInv.copy(group.quaternion).invert();
+      P.forEach((p) => {
+        const isZ = p.i === zi;
+        if (isZ) {
+          const a = p.media.aspect;
+          let hPx = 0.7 * (H - 290 * zoom.band);
+          let wPx = hPx * a;
+          if (L.phone && wPx > W - 16) { wPx = W - 16; hPx = wPx / a; }
+          const longSide = a >= 1 ? wPx : hPx;
+          worldT.set(0, px((290 * zoom.band) / 2), 0).applyQuaternion(qInv);
+          p.pos.copy(p.base).lerp(worldT, zoom.e);
+          p.sizeNow = lerp(L.plane, longSide, zoom.e);
+          p.opacity = 1;
+        } else {
+          p.pos.copy(p.base).multiplyScalar(1 + 0.8 * zoom.e);
+          p.sizeNow = L.plane;
+          p.opacity = 1 - 0.9 * zoom.e;
+        }
+      });
+      if (zoom.e === 0) zoomOut = null;
+    }
 
-          <nav class="desk" data-desk aria-label="Desk tour">
-            <div class="desk-stage">
-              <div class="desk-labels"></div>
-            </div>
-            <p class="desk-hint mono">Desk tour · click an object</p>
-            <ul class="desk-list">
-              <li><a href="#craft" data-obj="craft"><span class="desk-label-obj">Monitor</span> Selected work</a></li>
-              <li><a href="#about" data-obj="about"><span class="desk-label-obj">Plant</span> Origin story</a></li>
-              <li><a href="#experience" data-obj="experience"><span class="desk-label-obj">Clock</span> Career log</a></li>
-              <li><a href="#contact" data-obj="contact"><span class="desk-label-obj">Mug</span> Send a note</a></li>
-            </ul>
-          </nav>
-        </div>
+    // apply
+    qInv.copy(group.quaternion).invert();
+    P.forEach((p) => {
+      p.mesh.position.copy(p.pos);
+      p.mesh.quaternion.copy(qInv);
+      const s = px(p.sizeNow || 0.01);
+      const a = p.media.aspect;
+      p.mesh.scale.set(a >= 1 ? s : s * a, a >= 1 ? s / a : s, 1);
+      p.mat.opacity = p.opacity;
+      p.mesh.visible = p.opacity > 0.001;
+      p.media.tick(now);
+      if (p.hiOn) p.hi.tick(now);
+    });
 
-        <footer class="site-footer">
-          <span>Copyleft 2026 Bagas Aditia, all rights reversed</span>
-          <div class="footer-links">
-            <a href="https://github.com/bgsaditiya" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/bgsaditiya" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="#hero">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
-          </div>
-        </footer>
-      </div>
-    </section>
-  </main>
+    // hover, once per frame
+    if (ptr.dirty && mode === 'sphere') {
+      ptr.dirty = false;
+      const hit = ptr.inside ? hitTest() : null;
+      if (hit !== lastHover) {
+        lastHover = hit;
+        if (zoomIdx === null) setCaption(hit !== null ? P[hit] : null);
+      }
+      const dc = Math.hypot(ptr.x - W / 2, ptr.y - H / 2);
+      if (!drag || !drag.moved) canvas.style.cursor = hit !== null ? 'pointer' : dc < 250 ? 'grab' : 'default';
+      const onZoomed = zoomIdx !== null && hit === zoomIdx && !TOUCH;
+      curX(ptr.x + 14); curY(ptr.y + 14);
+      if (onZoomed !== labelOn) {
+        labelOn = onZoomed;
+        gsap.to(curLabel, { scale: onZoomed ? 1 : 0.6, opacity: onZoomed ? 1 : 0, duration: 0.6, ease: 'power4.out' });
+      }
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  return {
+    start() {
+      running = true;
+      lastT = performance.now();
+      raf = requestAnimationFrame(frame);
+      if (!introStarted) intro();
+    },
+    stop() {
+      running = false;
+      cancelAnimationFrame(raf);
+      P.forEach((p) => p.media.pause());
+      gsap.to(curLabel, { opacity: 0, duration: 0.2 }); labelOn = false;
+    },
+  };
+}
+
+/* =============================== Projects =============================== */
+const TILE_VERT = /* glsl */`
+  varying vec2 vUv;
+  void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+`;
+const TILE_FRAG = /* glsl */`
+  uniform sampler2D uTex, uTex2;
+  uniform float uMix, uReveal, uTime, uOpacity;
+  varying vec2 vUv;
+  void main() {
+    vec3 media = mix(texture2D(uTex, vUv).rgb, texture2D(uTex2, vUv).rgb, uMix);
+    float sweep = fract(uTime * 0.6);
+    float band = smoothstep(0.18, 0.0, abs((vUv.x + vUv.y) * 0.5 - sweep)) * 0.035;
+    vec3 sk = vec3(0.085 + band);
+    gl_FragColor = vec4(mix(sk, media, uReveal), uOpacity);
+  }
+`;
+const CHIP_FRAG = /* glsl */`
+  uniform sampler2D uTex, uTex2, uLabel;
+  uniform float uMix, uReveal, uTime, uOpacity;
+  uniform vec4 uRect;      // tile-uv x, y(top), w, h of the chip
+  uniform vec2 uTilePx, uSize;
+  varying vec2 vUv;
+  vec3 blurAt(sampler2D tx, vec2 uv) {
+    vec3 acc = vec3(0.0);
+    for (int i = 0; i < 32; i++) {
+      float fi = float(i);
+      float r = sqrt((fi + 0.5) / 32.0) * 40.0;
+      float a = fi * 2.39996323;
+      vec2 o = vec2(cos(a), sin(a)) * r / uTilePx;
+      acc += texture2D(tx, clamp(uv + o, vec2(0.001), vec2(0.999))).rgb;
+    }
+    return acc / 32.0;
+  }
+  float sdRound(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+  void main() {
+    vec2 tuv = vec2(uRect.x + vUv.x * uRect.z, uRect.y - (1.0 - vUv.y) * uRect.w);
+    vec3 b = blurAt(uTex, tuv);
+    if (uMix > 0.001) b = mix(b, blurAt(uTex2, tuv), uMix);
+    float sweep = fract(uTime * 0.6);
+    float band = smoothstep(0.18, 0.0, abs((tuv.x + tuv.y) * 0.5 - sweep)) * 0.035;
+    b = mix(vec3(0.085 + band), b, uReveal);
+    vec3 col = mix(b, vec3(0.05), 0.45);
+    vec4 lab = texture2D(uLabel, vUv);
+    col = mix(col, lab.rgb, lab.a);
+    float d = sdRound((vUv - 0.5) * uSize, uSize * 0.5, 4.0);
+    float a = 1.0 - smoothstep(-0.5, 0.5, d);
+    gl_FragColor = vec4(col, a * uOpacity);
+  }
+`;
+const LENS_FRAG = /* glsl */`
+  uniform sampler2D tScene;
+  uniform float uBand, uStrength;
+  varying vec2 vUv;
+  vec3 S(vec2 uv) { return texture2D(tScene, clamp(uv, vec2(0.0), vec2(1.0))).rgb; }
+  void main() {
+    vec2 uv = vUv;
+    float t = 0.0, dir = 0.0;
+    if (uv.y > 1.0 - uBand) { t = (uv.y - (1.0 - uBand)) / uBand; dir = -1.0; }
+    else if (uv.y < uBand) { t = (uBand - uv.y) / uBand; dir = 1.0; }
+    vec3 col;
+    if (t > 0.0) {
+      float sag = 1.0 - sqrt(1.0 - t * t);
+      vec2 suv = uv + vec2(0.0, dir * sag * uBand * uStrength);
+      vec3 acc = vec3(0.0), wsum = vec3(0.0);
+      for (int i = 0; i < 16; i++) {
+        float f = float(i) / 15.0;
+        vec3 w = vec3(smoothstep(0.8, 0.2, f), smoothstep(0.0, 0.5, f) * smoothstep(1.0, 0.5, f), smoothstep(0.2, 0.8, f));
+        float off = (f - 0.5) * 0.01 * t * 30.0 * uBand * 0.35;
+        acc += S(suv + vec2(0.0, off)) * w;
+        wsum += w;
+      }
+      col = acc / wsum;
+    } else col = S(uv);
+    gl_FragColor = vec4(col, 1.0);
+    #include <colorspace_fragment>
+  }
+`;
+
+function buildProjects(root, ui) {
+  const stage = root.querySelector('.stage');
+  const renderer = makeRenderer({ antialias: true });
+  stage.appendChild(renderer.domElement);
+  const canvas = renderer.domElement;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 1, 10000);
+  const rt = new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType });
+  const post = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: { tScene: { value: rt.texture }, uBand: { value: 0.08 }, uStrength: { value: 1 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: LENS_FRAG, depthTest: false, depthWrite: false,
+  }));
+  const postScene = new THREE.Scene(); postScene.add(post);
+  const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+  const blank = new THREE.DataTexture(new Uint8Array([22, 22, 24, 255]), 1, 1);
+  blank.colorSpace = THREE.SRGBColorSpace; blank.needsUpdate = true;
+  const clock = { t: 0 };
+
+  const tiles = ITEMS.map((item, i) => {
+    const group = new THREE.Group();
+    scene.add(group);
+    const uniforms = {
+      uTex: { value: blank }, uTex2: { value: blank }, uMix: { value: 0 }, uReveal: { value: 0 },
+      uTime: clock, uOpacity: { value: 0 },
+    };
+    const tileMat = new THREE.ShaderMaterial({ uniforms, vertexShader: TILE_VERT, fragmentShader: TILE_FRAG, transparent: true, depthWrite: false });
+    const tile = new THREE.Mesh(TOPLEFT, tileMat);
+    tile.userData.i = i;
+    group.add(tile);
+    const chipText = `${String(i + 1).padStart(2, '0')}  ${item.category}`;
+    const chipW = Math.ceil(measure(MEASURE, `500 12px ${SANS}`, chipText)) + 16;
+    const label = canvasPlane(chipW, 22, (ctx) => {
+      setFont(ctx, `500 12px ${SANS}`); ctx.fillStyle = INK; ctx.fillText(chipText, 8, 15.5);
+    });
+    const chipU = {
+      uTex: uniforms.uTex, uTex2: uniforms.uTex2, uMix: uniforms.uMix, uReveal: uniforms.uReveal, uTime: clock,
+      uOpacity: uniforms.uOpacity, uLabel: { value: label.tex },
+      uRect: { value: new THREE.Vector4() }, uTilePx: { value: new THREE.Vector2() }, uSize: { value: new THREE.Vector2(chipW, 22) },
+    };
+    const chip = new THREE.Mesh(TOPLEFT, new THREE.ShaderMaterial({ uniforms: chipU, vertexShader: TILE_VERT, fragmentShader: CHIP_FRAG, transparent: true, depthWrite: false }));
+    chip.renderOrder = 1;
+    group.add(chip);
+    return { i, item, group, tile, uniforms, chip, chipU, chipW, meta: null, media: null, still: null, loaded: false, x: 0, y: 0, col: 0, row: 0, rise: { y: 60 } };
+  });
+
+  let W = 1, H = 1, cols = 3, tileW = 1, tileH = 1, pageH = 1;
+  let headline = null, footer = null;
+  const scroll = { target: 0, cur: 0, vel: 0 };
+
+  const HEAD = () => (W <= 640
+    ? [[['A Curated Selection of ', 'sans'], ['Hospital', 'serif']], [['Systems and Bridges', 'serif']]]
+    : [[['A Curated Selection of ', 'sans'], ['Hospital Systems and Bridges', 'serif']]]);
+  const FONT = { sans: [`500 16px ${SANS}`, -0.16], serif: [`400 17px ${SERIF}`, 0] };
+  const GLYPHS = '.:·,;_';
+  let scramble = { p: RM ? 1 : 0 };
+  const rnd = [];
+
+  function drawHeadline(ctx) {
+    const lines = HEAD();
+    let gi = 0;
+    const total = lines.flat().reduce((a, [s]) => a + s.length, 0);
+    lines.forEach((segs, li) => {
+      const widths = segs.map(([s, f]) => measure(ctx, FONT[f][0], s, FONT[f][1]));
+      let x = (W - widths.reduce((a, b) => a + b, 0)) / 2;
+      const y = 18 + li * 20;
+      segs.forEach(([s, f], si) => {
+        setFont(ctx, FONT[f][0], FONT[f][1]);
+        ctx.fillStyle = INK;
+        let out = '';
+        for (const ch of s) {
+          const pos = gi / total;
+          if (rnd[gi] === undefined) rnd[gi] = Math.random();
+          const done = scramble.p > 0.7 * pos + 0.3 * rnd[gi];
+          out += (done || ch === ' ') ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          gi++;
+        }
+        ctx.fillText(out, x, y);
+        x += widths[si];
+      });
+    });
+  }
+
+  function layout() {
+    W = innerWidth; H = innerHeight;
+    renderer.setSize(W, H, false);
+    const dpr = DPR();
+    rt.setSize(Math.floor(W * dpr), Math.floor(H * dpr));
+    camera.aspect = W / H;
+    camera.position.set(W / 2, -H / 2, (H / 2) / Math.tan(17.5 * D2R));
+    camera.near = 1; camera.far = camera.position.z * 4;
+    camera.updateProjectionMatrix();
+    cols = W > 1024 ? 3 : W > 640 ? 2 : 1;
+    tileW = (W - 16 - (cols - 1) * 8) / cols;
+    tileH = (tileW * 9) / 16;
+    const headLines = HEAD().length;
+    if (headline) { scene.remove(headline.mesh); headline.dispose(); }
+    headline = canvasPlane(W, 24 + (headLines - 1) * 20, drawHeadline);
+    headline.mesh.position.set(0, -200, 0);
+    scene.add(headline.mesh);
+    const gridTop = 200 + 24 + (headLines - 1) * 20 + 80;
+    const pitch = tileH + 46 + 40;
+    tiles.forEach((t) => {
+      t.col = t.i % cols; t.row = Math.floor(t.i / cols);
+      t.x = 8 + t.col * (tileW + 8);
+      t.y = gridTop + t.row * pitch;
+      t.tile.scale.set(tileW, tileH, 1);
+      t.chip.position.set(8, -8, 0.1);
+      t.chip.scale.set(t.chipW, 22, 1);
+      t.chipU.uRect.value.set(8 / tileW, 1 - 8 / tileH, t.chipW / tileW, 22 / tileH);
+      t.chipU.uTilePx.value.set(tileW, tileH);
+      if (t.meta) { t.group.remove(t.meta.mesh); t.meta.dispose(); }
+      t.meta = canvasPlane(tileW, 40, (ctx) => {
+        setFont(ctx, `500 12px ${SANS}`); ctx.fillStyle = INK; ctx.fillText(t.item.title, 0, 12);
+        setFont(ctx, `13px ${SERIF}`); ctx.fillStyle = MUTE; ctx.fillText(`${t.item.category}, ${t.item.year}`, 0, 31);
+      });
+      t.meta.mesh.position.set(0, -(tileH + 12), 0);
+      t.group.add(t.meta.mesh);
+    });
+    const lastY = tiles[tiles.length - 1].y + pitch - 40;
+    if (footer) { scene.remove(footer.mesh); footer.dispose(); }
+    footer = canvasPlane(W, 24, (ctx) => {
+      setFont(ctx, `13px ${SERIF}`); ctx.fillStyle = MUTE;
+      if (W <= 640) { ctx.fillText('Bagas Aditia', 8, 16); ctx.textAlign = 'right'; ctx.fillText('Index 2024–2026', W - 8, 16); }
+      else { ctx.textAlign = 'center'; ctx.fillText('Bagas Aditia — Index 2024–2026', W / 2, 16); }
+    });
+    footer.mesh.position.set(0, -(lastY + 240), 0);
+    scene.add(footer.mesh);
+    pageH = lastY + 240 + 24 + 90;
+    scroll.target = clamp(scroll.target, 0, Math.max(0, pageH - H));
+  }
+  layout();
+  onResize(layout);
+
+  function load(t) {
+    t.loaded = true;
+    const m = makeMedia(t.item, 480, 270);
+    t.media = m;
+    m.onReady = () => {
+      if (t.item.video) {
+        t.uniforms.uTex.value = m.tex; t.uniforms.uTex2.value = m.tex;
+        const v = m.el;
+        v.currentTime = Math.min(1.2, (v.duration || 4) * 0.3);
+      } else {
+        const sc = document.createElement('canvas'); sc.width = 480; sc.height = 270;
+        drawPreview(sc.getContext('2d'), 480, 270, t.item, 1.2);
+        const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; st.minFilter = THREE.LinearFilter; st.generateMipmaps = false;
+        t.uniforms.uTex.value = st;
+        t.uniforms.uTex2.value = m.tex;
+      }
+      gsap.to(t.uniforms.uReveal, { value: 1, duration: 0.8, ease: 'power2.out' });
+    };
+    if (t.item.video) m.el.preload = 'auto';
+    m.load(120 + Math.random() * 380);
+  }
+
+  /* ---------- entrance ---------- */
+  let entered = false;
+  function enter() {
+    entered = true;
+    gsap.fromTo(headline.mat, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    if (!RM) gsap.to(scramble, { p: 1, duration: 1.1, ease: 'power2.out', onUpdate: () => headline.redraw() });
+    tiles.forEach((t) => {
+      const d = RM ? 0 : 0.35 + 0.08 * t.col + 0.06 * Math.min(t.row, 4);
+      gsap.fromTo(t.uniforms.uOpacity, { value: 0 }, { value: 1, duration: RM ? 0.01 : 0.9, ease: 'power2.out', delay: d });
+      gsap.fromTo(t.meta.mat, { opacity: 0 }, { opacity: 1, duration: RM ? 0.01 : 0.9, ease: 'power2.out', delay: d });
+      if (!RM) gsap.fromTo(t.rise, { y: 60 }, { y: 0, duration: 1.2, ease: 'expo.out', delay: d });
+      else t.rise.y = 0;
+    });
+  }
+
+  /* ---------- input ---------- */
+  const bubble = root.querySelector('.p-bubble');
+  const bx = gsap.quickTo(bubble, 'x', { duration: 0.5, ease: 'power3.out' });
+  const by = gsap.quickTo(bubble, 'y', { duration: 0.5, ease: 'power3.out' });
+  const ptr = { x: -1, y: -1, inside: false };
+  let touchY = null, touchStart = null, lastTouchT = 0;
+  const hoverMode = () => !TOUCH && W > 1024;
+
+  root.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (ui.lightboxOpen()) return;
+    scroll.target = clamp(scroll.target + e.deltaY, 0, Math.max(0, pageH - H));
+  }, { passive: false });
+  canvas.addEventListener('pointermove', (e) => {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.inside = true;
+    bx(e.clientX); by(e.clientY);
+  });
+  canvas.addEventListener('pointerleave', () => { ptr.inside = false; });
+  canvas.addEventListener('touchstart', (e) => {
+    touchY = e.touches[0].clientY; touchStart = { x: e.touches[0].clientX, y: touchY }; scroll.vel = 0; lastTouchT = performance.now();
+  }, { passive: true });
+  canvas.addEventListener('touchmove', (e) => {
+    if (touchY === null) return;
+    const y = e.touches[0].clientY;
+    const d = touchY - y; touchY = y;
+    const now = performance.now();
+    scroll.vel = d / Math.max(1, (now - lastTouchT) / 16.67);
+    lastTouchT = now;
+    scroll.target = clamp(scroll.target + d, 0, Math.max(0, pageH - H));
+  }, { passive: true });
+  canvas.addEventListener('touchend', () => { touchY = null; });
+
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  function tileAt(x, y) {
+    ndc.set((x / W) * 2 - 1, -(y / H) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(tiles.map((t) => t.tile), false)[0];
+    return hit ? tiles[hit.object.userData.i] : null;
+  }
+  let down = null;
+  canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+  canvas.addEventListener('pointerup', (e) => {
+    if (!down) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+    down = null;
+    if (moved > 8) return;
+    const t = tileAt(e.clientX, e.clientY);
+    if (t) ui.openLightbox(t.item);
+  });
+
+  let hovered = null;
+  let bubbleOn = false;
+  function setPlaying(t, on) {
+    if (!t || !t.media) return;
+    if (on) t.media.play(); else t.media.pause();
+    gsap.to(t.uniforms.uMix, { value: on ? 1 : 0, duration: 0.45, ease: 'power2.out', overwrite: true });
+  }
+
+  /* ---------- frame ---------- */
+  let raf = 0, last = performance.now();
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const f60 = dt * 60;
+    clock.value = now / 1000;
+    if (touchY === null && Math.abs(scroll.vel) > 0.05) {
+      scroll.target = clamp(scroll.target + scroll.vel * f60, 0, Math.max(0, pageH - H));
+      scroll.vel *= Math.pow(0.95, f60);
+    }
+    scroll.cur += (scroll.target - scroll.cur) * (1 - Math.pow(1 - 0.12, f60));
+    camera.position.y = -H / 2 - scroll.cur;
+
+    tiles.forEach((t) => {
+      t.group.position.set(t.x, -t.y - t.rise.y, 0);
+      const top = t.y - scroll.cur;
+      if (!t.loaded && top < H + 1.6 * H && top + tileH > -0.6 * H) load(t);
+      if (t.media) t.media.tick(now);
+    });
+
+    if (hoverMode()) {
+      const t = ptr.inside && !ui.lightboxOpen() ? tileAt(ptr.x, ptr.y) : null;
+      if (t !== hovered) { setPlaying(hovered, false); hovered = t; setPlaying(t, true); }
+      const on = !!t;
+      if (on !== bubbleOn) {
+        bubbleOn = on;
+        gsap.to(bubble, { scale: on ? 1 : 0.6, opacity: on ? 1 : 0, duration: on ? 0.75 : 0.6, ease: 'power4.out' });
+      }
+      canvas.style.cursor = on ? 'none' : 'default';
+    } else {
+      let best = null, bd = Infinity;
+      tiles.forEach((t) => {
+        const c = t.y + tileH / 2 - scroll.cur - H / 2;
+        if (Math.abs(c) < bd) { bd = Math.abs(c); best = t; }
+      });
+      if (best !== hovered) { setPlaying(hovered, false); hovered = best; setPlaying(best, true); }
+    }
+
+    renderer.setRenderTarget(rt);
+    renderer.render(scene, camera);
+    renderer.setRenderTarget(null);
+    renderer.render(postScene, postCam);
+  }
+
+  return {
+    start() {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+      if (!entered) enter();
+    },
+    stop() {
+      cancelAnimationFrame(raf);
+      if (hovered) setPlaying(hovered, false);
+      hovered = null;
+      gsap.to(bubble, { opacity: 0, scale: 0.6, duration: 0.2 }); bubbleOn = false;
+    },
+  };
+}
+
+/* ================================ About ================================ */
+const BOT_FRAG_HEAD = /* glsl */`
+  uniform float uReveal, uBottom, uTop, uBand, uTime, uHover;
+  uniform vec3 uHit, uLiquid, uBlue;
+  varying vec3 vBotPos;
+  float bHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float bNoise(vec2 p) {
+    vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(bHash(i), bHash(i + vec2(1.0, 0.0)), u.x), mix(bHash(i + vec2(0.0, 1.0)), bHash(i + vec2(1.0, 1.0)), u.x), u.y);
+  }
+  float bFront() {
+    float base = mix(uBottom - uBand, uTop + 0.25 * uBand, uReveal);
+    float n = bNoise(vBotPos.xz * 1.6 + vec2(uTime * 0.5, uTime * 0.3)) - 0.5;
+    return base + n * 0.95 * (1.0 - uReveal);
+  }
+`;
+const BOT_FRAG_MAIN = /* glsl */`
+  {
+    float d = _front - vBotPos.y;
+    float fade = 1.0 - smoothstep(0.85, 1.0, uReveal);
+    float liq = (1.0 - smoothstep(0.0, uBand, d)) * fade;
+    vec3 liquidCol = gl_FragColor.rgb * 0.55 + uLiquid * 0.55;
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, liquidCol, liq * 0.85);
+    float men = pow(1.0 - clamp(d / (uBand * 0.18), 0.0, 1.0), 3.0) * 1.4 * (0.75 + 0.25 * sin(uTime * 6.0 + vBotPos.x * 8.0));
+    gl_FragColor.rgb += uBlue * men * (1.0 - smoothstep(0.9, 1.0, uReveal));
+    float hd = length(vBotPos - uHit);
+    float g = pow(clamp(1.0 - max(hd - 0.262, 0.0) / 1.09, 0.0, 1.0), 3.0) * 0.4 * uHover;
+    gl_FragColor.rgb += uBlue * g;
+  }
+`;
+const DISC_FRAG = /* glsl */`
+  uniform sampler2D tBg;
+  uniform vec2 uRes;
+  uniform float uD, uOn;
+  uniform vec3 uBlue;
+  varying vec2 vUv;
+  void main() {
+    vec2 q = vUv - 0.5;
+    float nd = length(q) * 2.0;
+    if (nd > 1.0 || uOn < 0.5) discard;
+    vec2 uv = gl_FragCoord.xy / uRes;
+    vec2 cUv = vec2(0.5);
+    float distAmt = 1.0 - smoothstep(0.0, 0.8, uD);
+    float lightAmt = 1.0 - smoothstep(0.0, 0.6, uD);
+    float alpha = 1.0 - smoothstep(0.8, 1.0, uD);
+    vec2 dir = cUv - uv;
+    vec2 suv = uv + dir * (0.5 * 0.30 * nd * nd) * distAmt;
+    suv += dir * 0.2344 * smoothstep(0.85, 1.0, nd) * distAmt;
+    vec3 col;
+    float disp = 1.64 * 0.004 * smoothstep(0.6, 1.0, nd) * distAmt;
+    if (disp > 0.0) {
+      vec2 nd2 = normalize(dir + 1e-5);
+      vec3 acc = vec3(0.0), ws = vec3(0.0);
+      for (int i = 0; i < 8; i++) {
+        float f = float(i) / 7.0 - 0.5;
+        vec3 w = vec3(exp(-pow((f + 0.35) / 0.22, 2.0)), exp(-pow(f / 0.22, 2.0)), exp(-pow((f - 0.35) / 0.22, 2.0)));
+        acc += texture2D(tBg, suv + nd2 * f * disp * 8.0).rgb * w;
+        ws += w;
+      }
+      col = acc / ws;
+    } else col = texture2D(tBg, suv).rgb;
+    float nova = exp(-(nd * nd) / (4.0 * 11.0 * 0.003)) * 0.285 * (11.0 / 17.0) * 1.15;
+    float ring = exp(-pow((nd - 0.49) / 0.08, 2.0)) * 0.9 * (11.0 / 17.0) * 1.8;
+    float aura = exp(-pow((nd - 0.49) / 0.3, 2.0)) * 0.22;
+    float rim = exp(-pow((nd - 0.483) / 0.006, 2.0)) * 0.6;
+    float edge = exp(-pow((nd - 0.478) / 0.06, 2.0)) * 1.053;
+    vec3 light = vec3(nova) + uBlue * (ring + aura + edge) + vec3(rim);
+    col += light * lightAmt;
+    float soft = 1.0 - smoothstep(0.97, 1.0, nd);
+    gl_FragColor = vec4(col, alpha * soft);
+    #include <colorspace_fragment>
+  }
+`;
+
+function buildAbout(root, ui) {
+  const stage = root.querySelector('.stage');
+  const renderer = makeRenderer({ antialias: true });
+  renderer.toneMapping = THREE.NoToneMapping;
+  stage.appendChild(renderer.domElement);
+  const canvas = renderer.domElement;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(BG);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.z = 13;
+  const bgRT = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+
+  /* ---------- environment ---------- */
+  {
+    const room = new THREE.Scene();
+    room.background = new THREE.Color(0x0a0a0b);
+    const panel = (w, h, k, pos) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide }));
+      m.position.set(...pos); m.lookAt(0, 0, 0); room.add(m);
+    };
+    panel(14, 5, 1.1, [0, 6, 0]);
+    panel(3.2, 10, 1.0, [-6, 0, 0]);
+    panel(2.4, 10, 0.85, [6, 0, 0]);
+    panel(12, 2.2, 0.6, [0, -1.5, -6]);
+    panel(5, 4, 0.8, [3, 2.5, 6]);
+    panel(14, 6, 0.22, [0, -6, 0]);
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(room, 0.02).texture;
+    pm.dispose();
+  }
+
+  /* ---------- bot ---------- */
+  const U = {
+    uReveal: { value: 0 }, uBottom: { value: -1 }, uTop: { value: 1 }, uBand: { value: 0.97 }, uTime: { value: 0 },
+    uHover: { value: 0 }, uHit: { value: new THREE.Vector3(0, 0, 99) },
+    uLiquid: { value: new THREE.Color(0x8fa0ff) }, uBlue: { value: new THREE.Color(0x1621ff) },
+    uInvModel: { value: new THREE.Matrix4() },
+  };
+  const patch = (mat) => {
+    mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = 'uniform mat4 uInvModel;\nvarying vec3 vBotPos;\n' + sh.vertexShader.replace(
+        '#include <project_vertex>',
+        '#include <project_vertex>\n  vBotPos = (uInvModel * modelMatrix * vec4(transformed, 1.0)).xyz;'
+      );
+      sh.fragmentShader = BOT_FRAG_HEAD + sh.fragmentShader
+        .replace('void main() {', 'void main() {\n  float _front = bFront();\n  if (vBotPos.y > _front) discard;')
+        .replace('#include <tonemapping_fragment>', BOT_FRAG_MAIN + '\n#include <tonemapping_fragment>');
+    };
+    return mat;
+  };
+  const chrome = patch(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.07 }));
+  const visorM = patch(new THREE.MeshPhysicalMaterial({ color: 0x040405, metalness: 0.3, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04 }));
+  const eyeM = patch(new THREE.MeshBasicMaterial({ color: 0xf2f2ee }));
+
+  const model = new THREE.Group();
+  const inner = new THREE.Group();
+  model.add(inner);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), chrome);
+  head.scale.set(1.1, 1, 0.98);
+  inner.add(head);
+  const visor = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32, Math.PI / 2 - 1.02, 2.04, Math.PI / 2 - 0.5, 1.0), visorM);
+  visor.scale.set(1.1 * 1.015, 1.015, 0.98 * 1.015);
+  inner.add(visor);
+  const eyes = [-0.3, 0.3].map((x) => {
+    const e = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.2, 6, 16), eyeM);
+    const sx = x / (1.1 * 1.015), sy = 0.03 / 1.015;
+    const z = 0.98 * 1.015 * Math.sqrt(Math.max(0, 1 - sx * sx - sy * sy));
+    e.position.set(x, 0.03, z + 0.005);
+    e.scale.set(1, 1, 0.45);
+    e.userData.base = 1;
+    inner.add(e);
+    return e;
+  });
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.42, 16), chrome);
+  stem.position.y = 1.15; inner.add(stem);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.095, 24, 16), chrome);
+  ball.position.y = 1.38; inner.add(ball);
+  [-1.1, 1.1].forEach((x) => {
+    const ear = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.065, 16, 40), chrome);
+    ear.position.x = x; ear.rotation.y = Math.PI / 2; inner.add(ear);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.06, 32), visorM);
+    cap.position.x = x; cap.rotation.z = Math.PI / 2; inner.add(cap);
+  });
+  const haloRig = new THREE.Group();
+  haloRig.position.y = -1.28;
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.05, 16, 80), chrome);
+  halo.rotation.x = 0.92 * (Math.PI / 2);
+  haloRig.add(halo); inner.add(haloRig);
+
+  const box = new THREE.Box3().setFromObject(inner);
+  const center = box.getCenter(new THREE.Vector3());
+  inner.position.sub(center);
+  const botH = box.max.y - box.min.y;
+  U.uBottom.value = box.min.y - center.y;
+  U.uTop.value = box.max.y - center.y;
+
+  const rig = new THREE.Group();
+  rig.add(model);
+  rig.position.z = -1;
+  rig.renderOrder = 5;
+  scene.add(rig);
+  const botMeshes = [];
+  inner.traverse((o) => { if (o.isMesh) { botMeshes.push(o); o.renderOrder = 5; } });
+
+  /* ---------- lens disc ---------- */
+  const discU = {
+    tBg: { value: bgRT.texture }, uRes: { value: new THREE.Vector2(1, 1) }, uD: { value: 0 }, uOn: { value: 0 },
+    uBlue: { value: new THREE.Color(0x252ba7) },
+  };
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.ShaderMaterial({
+    uniforms: discU, transparent: true, depthWrite: false, depthTest: true,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: DISC_FRAG,
+  }));
+  disc.position.z = -8;
+  disc.renderOrder = 3;
+  disc.scale.setScalar(0.0001);
+  scene.add(disc);
+
+  /* ---------- text layer ---------- */
+  const textGroup = new THREE.Group();
+  textGroup.position.z = -8;
+  scene.add(textGroup);
+  let W = 1, H = 1, upp = 1, phone = false;
+  const HEADLINE = ['Shaping hospital systems into', 'quiet, precise and dependable', 'Bridges that hold up in production.'];
+  const SUP = { word: 'Bridges', text: '24/7' };
+  const CURRENT = ['Currently at ', 'Regional Public Hospital', ', Trenggalek'];
+
+  const BLOCKS = [
+    { type: 'para', head: 'Engineering', text: 'SIMRS and EMR modules for a regional public hospital, built to hold up in production.' },
+    { type: 'list', head: 'Integrations', items: ['BPJS VClaim', 'BPJS Antrean', 'SatuSehat FHIR R4', 'Read-only SIMRS bridges'] },
+    { type: 'chapter', head: 'Part One  ·  Origin', num: 'I', text: 'Started scripting bots in early mIRC days. Still tinkering with something every week.' },
+    { type: 'quote', text: '“Check every pixel, then check the data.”', by: '— Lesson from photo editing, 2024' },
+    { type: 'stats', head: 'By the numbers', items: ['1,748  Commits on SIMRS', '15s  Kiosk heartbeat', '07  Larastan level', '03  Roles so far'] },
+    { type: 'para', head: 'Freelance', text: 'SBI Workforce: attendance, patrol and payroll for outsourced staff across several companies.' },
+    { type: 'chapter', head: 'Part Two  ·  Craft', num: 'II', text: 'Calm at the front desk, exact at the bedside. That is the bar for every screen.' },
+    { type: 'list', head: 'Career', items: ['Regional Public Hospital', 'PT Jasamedika Saranatama', 'PT Pippeline Technologies'] },
+    { type: 'quote', text: '“Ship small, measure, then keep the best part.”', by: '— Working note, 2026' },
+    { type: 'links', head: 'Contact', items: [
+      { text: 'github.com/bgsaditiya →', href: 'https://github.com/bgsaditiya' },
+      { text: 'See the full index →', href: '#projects' },
+      { text: 'Based in Trenggalek, ID', mute: true },
+    ] },
+  ];
+
+  let headPlane = null, hoverVeil = null, hoverRect = null;
+  let blocks = [];
+  let trackL = 1;
+  const lineEls = [];
+
+  function headingLine(text) { return { text, font: `500 12px ${SANS}`, color: MUTE, size: 12, step: 16 }; }
+  function buildBlock(b, maxW) {
+    const lines = [];
+    const add = (l, mt = 0) => lines.push({ ...l, mt });
+    if (b.head) add(headingLine(b.head));
+    if (b.type === 'para') {
+      const f = `300 22px ${SERIF}`;
+      wrapText(MEASURE, f, b.text, Math.min(320, maxW)).forEach((t, i) => add({ text: t, font: f, color: INK, size: 22, step: 29 }, i === 0 ? 16 : 0));
+    } else if (b.type === 'list') {
+      b.items.forEach((t, i) => add({ text: t, font: `400 18px ${SERIF}`, color: INK, size: 18, step: 22 }, i === 0 ? 14 : 7));
+    } else if (b.type === 'stats') {
+      b.items.forEach((t, i) => add({ text: t, font: `400 18px ${SANS}`, color: INK, size: 18, step: 22 }, i === 0 ? 14 : 9));
+    } else if (b.type === 'chapter') {
+      add({ text: b.num, font: `300 72px ${SERIF}`, color: INK, size: 72, step: 80 }, 8);
+      const f = `300 19px ${SERIF}`;
+      wrapText(MEASURE, f, b.text, Math.min(300, maxW)).forEach((t, i) => add({ text: t, font: f, color: INK, size: 19, step: 26 }, i === 0 ? 8 : 0));
+    } else if (b.type === 'quote') {
+      const size = phone ? 30 : 40;
+      const f = `italic 300 ${size}px ${SERIF}`;
+      wrapText(MEASURE, f, b.text, Math.min(440, maxW)).forEach((t) => add({ text: t, font: f, color: INK, size, step: Math.round(size * 1.12) }));
+      add(headingLine(b.by), 14);
+    } else if (b.type === 'links') {
+      b.items.forEach((it, i) => add({ text: it.text, font: `300 22px ${SERIF}`, color: it.mute ? MUTE : INK, size: 22, step: 29, href: it.href }, i === 0 ? 14 : 4));
+    }
+    let y = 0;
+    let w = 0;
+    lines.forEach((l) => {
+      y += l.mt;
+      l.top = y;
+      l.width = Math.ceil(measure(MEASURE, l.font, l.text)) + 4;
+      w = Math.max(w, l.width);
+      y += l.step;
+    });
+    return { lines, h: y, w };
+  }
+
+  function drawHeadlineCanvas(ctx) {
+    const maxW = W - 48;
+    let size = phone ? 62 : 75;
+    let lines = HEADLINE.slice();
+    if (W <= 1024) {
+      const words = HEADLINE.join(' ').split(' ');
+      const widest = () => Math.max(...words.map((wd) => measure(ctx, `300 ${size}px ${SERIF}`, wd, -0.01 * size)));
+      while (size > 28 && widest() > maxW) size -= 2;
+      lines = [];
+      HEADLINE.forEach((ln) => lines.push(...wrapText(ctx, `300 ${size}px ${SERIF}`, ln, maxW)));
+    }
+    const step = size * 1.18;
+    const supSize = W <= 1024 ? 16 : 24;
+    const blockH = lines.length * step;
+    const top = H / 2 - blockH / 2 - 28;
+    ctx.fillStyle = INK;
+    ctx.textBaseline = 'alphabetic';
+    lines.forEach((ln, i) => {
+      const f = `300 ${size}px ${SERIF}`;
+      const hasSup = ln.startsWith(SUP.word);
+      const supW = hasSup ? measure(ctx, `400 ${supSize}px ${SANS}`, SUP.text) + 8 : 0;
+      const w = measure(ctx, f, ln, -0.01 * size) + supW;
+      let x = (W - w) / 2;
+      const y = top + i * step + size;
+      if (hasSup) {
+        setFont(ctx, f, -0.01 * size);
+        ctx.fillText(SUP.word, x, y);
+        const ww = measure(ctx, f, SUP.word, -0.01 * size);
+        setFont(ctx, `400 ${supSize}px ${SANS}`);
+        ctx.fillText(SUP.text, x + ww + 8, y - size * 0.2 - size * 0.35);
+        setFont(ctx, f, -0.01 * size);
+        ctx.fillText(ln.slice(SUP.word.length), x + ww + supW, y);
+      } else {
+        setFont(ctx, f, -0.01 * size);
+        ctx.fillText(ln, x, y);
+      }
+    });
+    const cf = `500 ${phone ? 12 : 14}px ${SANS}`;
+    const cw = CURRENT.map((s) => measure(ctx, cf, s));
+    let cx = (W - cw.reduce((a, b) => a + b, 0)) / 2;
+    const cy = top + blockH + 56;
+    setFont(ctx, cf);
+    CURRENT.forEach((s, i) => {
+      ctx.fillStyle = i === 1 ? INK : MUTE;
+      ctx.fillText(s, cx, cy);
+      if (i === 1) hoverRect = { x: cx - W / 2, y: H / 2 - cy + (phone ? 12 : 14), w: cw[1], h: (phone ? 12 : 14) + 6 };
+      cx += cw[i];
+    });
+  }
+
+  function layoutText() {
+    textGroup.clear();
+    lineEls.length = 0;
+    blocks.forEach((b) => b.lines.forEach((l) => l.plane && l.plane.dispose()));
+    if (headPlane) headPlane.dispose();
+    if (hoverVeil) { hoverVeil.geometry.dispose(); hoverVeil.material.dispose(); }
+
+    headPlane = canvasPlane(W, H, drawHeadlineCanvas, upp);
+    headPlane.mesh.renderOrder = 1;
+    headPlane.mat.depthTest = true;
+    textGroup.add(headPlane.mesh);
+    hoverVeil = new THREE.Mesh(TOPLEFT, new THREE.MeshBasicMaterial({ color: BG, transparent: true, opacity: 0, depthTest: true, depthWrite: false }));
+    hoverVeil.renderOrder = 2;
+    textGroup.add(hoverVeil);
+
+    const maxW = phone ? Math.min(W - 56, 300) : 440;
+    let x = W / 2 + (phone ? 70 : 200);
+    blocks = BLOCKS.map((b, k) => {
+      const blk = buildBlock(b, maxW);
+      blk.x = x;
+      blk.above = k % 2 === 0;
+      const gap = phone ? 64 : 78;
+      blk.top = blk.above ? gap + blk.h : -gap;
+      x += phone ? Math.max(0.62 * blk.w, 150) + 60 : Math.max(0.62 * blk.w, 200) + 90;
+      blk.lines.forEach((l) => {
+        l.plane = canvasPlane(l.width, l.step, (ctx) => {
+          setFont(ctx, l.font); ctx.fillStyle = l.color;
+          ctx.fillText(l.text, 0, l.step / 2 + l.size * 0.34);
+        }, upp);
+        l.plane.mesh.renderOrder = 1;
+        l.plane.mat.depthTest = true;
+        l.shift = 0;
+        textGroup.add(l.plane.mesh);
+        lineEls.push(l);
+      });
+      blk.order = blk.lines.slice().sort((a, b2) => (blk.above ? b2.top - a.top : a.top - b2.top));
+      return blk;
+    });
+    const last = blocks[blocks.length - 1];
+    trackL = last.x + last.w + (phone ? 140 : 260) + W / 2;
+  }
+
+  function layout() {
+    W = innerWidth; H = innerHeight;
+    phone = W <= 640;
+    renderer.setSize(W, H, false);
+    const dpr = DPR();
+    bgRT.setSize(Math.floor(W * dpr), Math.floor(H * dpr));
+    discU.uRes.value.set(W * dpr, H * dpr);
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+    upp = (2 * 21 * Math.tan(22.5 * D2R)) / H;
+    const upp1 = (2 * 14 * Math.tan(22.5 * D2R)) / H;
+    const f = W <= 1024 ? 0.85 : W <= 1440 ? 0.9 : 1;
+    model.scale.setScalar((200 * f * upp1) / botH);
+    layoutText();
+  }
+  layout();
+  onResize(layout);
+
+  /* ---------- track ---------- */
+  const track = { target: 0, cur: 0, vel: 0 };
+  const wrap = (x) => ((((x + trackL / 2) % trackL) + trackL) % trackL) - trackL / 2;
+  const hintEl = root.querySelector('.a-hint');
+  let hintShown = false, hintGone = false;
+  const firstScroll = () => {
+    if (hintGone) return;
+    hintGone = true;
+    gsap.to(hintEl, { opacity: 0, duration: 0.4 });
+  };
+  root.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    wake();
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    track.target += d;
+    firstScroll();
+  }, { passive: false });
+  let tp = null, lastTT = 0;
+  canvas.addEventListener('touchstart', (e) => { tp = { x: e.touches[0].clientX, y: e.touches[0].clientY }; track.vel = 0; lastTT = performance.now(); wake(); }, { passive: true });
+  canvas.addEventListener('touchmove', (e) => {
+    if (!tp) return;
+    const x = e.touches[0].clientX, y = e.touches[0].clientY;
+    const dx = tp.x - x, dy = tp.y - y;
+    tp = { x, y };
+    const d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+    const now = performance.now();
+    track.vel = d / Math.max(1, (now - lastTT) / 16.67); lastTT = now;
+    track.target += d;
+    firstScroll();
+  }, { passive: true });
+  canvas.addEventListener('touchend', () => { tp = null; });
+
+  /* ---------- bot behaviour ---------- */
+  const rot = { x: 0, y: 0, z: 0 };
+  const target = { x: TOUCH ? 0 : -0.62, y: TOUCH ? 0 : 0.59, z: TOUCH ? 0 : 0.2 };
+  const fx = { x: 0, y: 0, z: 0, shake: 0, spin: 0 };
+  const flt = { phase: 0, y: 0, speed: 1, amp: 1 };
+  const eyeS = { v: 1 };
+  let mouse = null;
+  let frozen = false;
+  let sleeping = false;
+  let lastInput = performance.now();
+  let reactionFlip = false;
+  const sleepTarget = { x: 0.42, y: 0, z: 0.12 };
+  const ptr = { x: 0, y: 0, inside: false };
+
+  function shake() {
+    gsap.timeline()
+      .to(fx, { shake: 0.22, duration: 0.09 })
+      .to(fx, { shake: -0.18, duration: 0.12 })
+      .to(fx, { shake: 0.10, duration: 0.11 })
+      .to(fx, { shake: 0, duration: 0.18 });
+  }
+  function blink() {
+    gsap.delayedCall(3 + Math.random() * 2, () => {
+      if (!sleeping && !RM) gsap.to(eyeS, { v: 0.1, duration: 0.09, yoyo: true, repeat: 1, ease: 'power1.inOut' });
+      blink();
+    });
+  }
+  blink();
+  function wake() {
+    lastInput = performance.now();
+    if (!sleeping) return;
+    sleeping = false;
+    gsap.to(flt, { speed: 1, amp: 1, duration: 0.8 });
+    gsap.killTweensOf(eyeS); eyeS.v = 1;
+    shake();
+  }
+  function sleep() {
+    sleeping = true;
+    gsap.to(eyeS, { v: 0.2, duration: 1.1, ease: 'power2.inOut' });
+    gsap.to(flt, { speed: 0.35, amp: 1.6, duration: 1.6 });
+  }
+  ['mousemove', 'pointerdown', 'touchstart', 'keydown'].forEach((ev) => root.addEventListener(ev, wake, { passive: true }));
+  window.addEventListener('keydown', () => { if (running) wake(); });
+
+  canvas.addEventListener('pointermove', (e) => {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.inside = true;
+    if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY };
+  });
+  canvas.addEventListener('pointerleave', () => { ptr.inside = false; });
+
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  const tmpM = new THREE.Matrix4();
+  function botHit(x, y) {
+    ndc.set((x / W) * 2 - 1, -(y / H) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    return ray.intersectObjects(botMeshes, false)[0] || null;
+  }
+  let effect = false;
+  let down = null;
+  canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+  canvas.addEventListener('pointerup', (e) => {
+    if (!down) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+    down = null;
+    if (moved > 8) return;
+    const link = linkAt(e.clientX, e.clientY);
+    if (link) { if (link.startsWith('#')) location.hash = link; else window.open(link, '_blank', 'noopener'); return; }
+    if (U.uReveal.value < 0.8 || effect) return;
+    if (botHit(e.clientX, e.clientY)) burst();
+  });
+
+  function burst() {
+    effect = true;
+    frozen = true;
+    discU.uOn.value = 1; discU.uD.value = 0;
+    const s = { v: 0.0001 };
+    let dissolving = false;
+    gsap.to(s, {
+      v: 10, duration: 4, ease: 'expo.out',
+      onUpdate: () => {
+        disc.scale.setScalar(s.v);
+        if (!dissolving && s.v > 6.14) {
+          dissolving = true;
+          gsap.to(discU.uD, {
+            value: 1, duration: 0.8975, ease: 'sine.inOut',
+            onComplete: () => { discU.uOn.value = 0; disc.scale.setScalar(0.0001); effect = false; },
+          });
+        }
+      },
+    });
+    reactionFlip = !reactionFlip;
+    const tl = gsap.timeline({ onComplete: () => { frozen = false; shake(); } });
+    if (reactionFlip) {
+      tl.to(fx, { x: -0.45, y: 0.18, duration: 0.16, ease: 'power3.out' })
+        .to(eyeS, { v: 0.35, duration: 0.16 }, 0)
+        .to(fx, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, .45)' })
+        .to(eyeS, { v: 1, duration: 0.3 }, '<');
+    } else {
+      tl.to(fx, { spin: fx.spin + Math.PI * 2, duration: 1.1, ease: 'power3.inOut' })
+        .fromTo(fx, { z: 0.25 }, { z: 0, duration: 1.1, ease: 'elastic.out(1, .5)' }, 0);
+    }
+  }
+
+  function linkAt(x, y) {
+    const px = x - W / 2, py = H / 2 - y;
+    for (const l of lineEls) {
+      if (!l.href || !l.screen) continue;
+      const s = l.screen;
+      if (px >= s.x && px <= s.x + l.width && py <= s.y && py >= s.y - l.step) return l.href;
+    }
+    return null;
+  }
+
+  /* ---------- reveal ---------- */
+  let visits = 0;
+  function reveal() {
+    gsap.killTweensOf(U.uReveal);
+    if (RM) { U.uReveal.value = 1; return; }
+    U.uReveal.value = 0;
+    gsap.to(U.uReveal, { value: 1, duration: 3.85, ease: 'power2.out', delay: visits === 1 ? 1 : 0.45 });
+  }
+
+  /* ---------- frame ---------- */
+  let raf = 0, last = performance.now(), running = false;
+  let linkHover = null, veilOn = false;
+  const RX = () => (3.4 * (phone ? 0.7875 : 1)) / upp;
+  const RY = () => (4.0543 * (phone ? 0.7875 : 1)) / upp;
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const f60 = dt * 60;
+    U.uTime.value = now / 1000;
+
+    // track
+    if (!tp && Math.abs(track.vel) > 0.05) { track.target += track.vel * f60; track.vel *= Math.pow(0.95, f60); }
+    track.cur += (track.target - track.cur) * (1 - Math.pow(1 - 0.12, f60));
+    const hx = wrap(-track.cur);
+    headPlane.mesh.position.set((hx - W / 2) * upp, (H / 2) * upp, 0);
+    if (hoverRect) {
+      hoverVeil.position.set((hx + hoverRect.x) * upp, hoverRect.y * upp, 0.01);
+      hoverVeil.scale.set(hoverRect.w * upp, hoverRect.h * upp, 1);
+    }
+
+    // magnetic make-space
+    const rx = RX(), ry = RY(), pad = 0.35 / upp;
+    blocks.forEach((blk) => {
+      const bx = wrap(blk.x - track.cur);
+      let inner = 0;
+      blk.order.forEach((l, k) => {
+        const left = bx, right = bx + l.width;
+        const d = left <= 0 && right >= 0 ? 0 : Math.min(Math.abs(left), Math.abs(right));
+        let need = 0;
+        if (d < rx) {
+          const h = ry * Math.sqrt(1 - (d / rx) ** 2) + pad;
+          const restTop = blk.top - l.top;
+          if (blk.above) need = Math.max(0, h - (restTop - l.step));
+          else need = Math.max(0, restTop + h);
+        }
+        need = Math.max(need, inner);
+        l.shift += (need - l.shift) * (1 - Math.pow(1 - Math.max(0.1, 0.14 - 0.012 * k), f60));
+        inner = l.shift;
+        const yTop = blk.top - l.top + (blk.above ? l.shift : -l.shift);
+        l.screen = { x: bx, y: yTop };
+        l.plane.mesh.position.set(bx * upp, yTop * upp, 0);
+      });
+    });
+
+    // hover states on text
+    if (ptr.inside && !TOUCH) {
+      const px = ptr.x - W / 2, py = H / 2 - ptr.y;
+      const onVeil = hoverRect && px >= hx + hoverRect.x && px <= hx + hoverRect.x + hoverRect.w && py <= hoverRect.y && py >= hoverRect.y - hoverRect.h;
+      if (onVeil !== veilOn) { veilOn = onVeil; gsap.to(hoverVeil.material, { opacity: onVeil ? 0.5 : 0, duration: 0.55, ease: 'expo.out' }); }
+      const href = linkAt(ptr.x, ptr.y);
+      const l = href ? lineEls.find((e) => e.href === href) : null;
+      if (l !== linkHover) {
+        if (linkHover) gsap.to(linkHover.plane.mat, { opacity: 1, duration: 0.55 });
+        if (l) gsap.to(l.plane.mat, { opacity: 0.5, duration: 0.55 });
+        linkHover = l;
+      }
+    }
+
+    // bot
+    const k8 = 1 - Math.pow(1 - 0.08, 60 * dt);
+    if (!TOUCH && !sleeping && mouse) {
+      const nx = (mouse.x - W / 2) / (W / 2), ny = (mouse.y - H / 2) / (H / 2);
+      target.x = clamp(ny, -0.62, 0.62); target.y = clamp(nx, -0.59, 0.59); target.z = 0.2 * nx;
+    }
+    if (!TOUCH && U.uReveal.value >= 1 && !sleeping && now - lastInput > 30000) sleep();
+    const tgt = sleeping ? sleepTarget : target;
+    if (!frozen) {
+      rot.x += (tgt.x - rot.x) * k8; rot.y += (tgt.y - rot.y) * k8; rot.z += (tgt.z - rot.z) * k8;
+    }
+    if (!RM) flt.phase += dt * 1.5 * flt.speed;
+    const fy = RM ? 0 : Math.sin(flt.phase) * 0.2 * flt.amp * U.uReveal.value;
+    flt.y += (fy - flt.y) * k8;
+    model.rotation.set(rot.x + fx.x, rot.y + fx.y + fx.shake + fx.spin, rot.z + fx.z);
+    model.position.y = flt.y * model.scale.x;
+    haloRig.rotation.y += 0.35 * dt;
+    eyes.forEach((e) => { e.scale.y = eyeS.v; });
+
+    rig.updateMatrixWorld(true);
+    U.uInvModel.value.copy(inner.matrixWorld).invert();
+
+    // hover glow
+    let hoverTarget = 0;
+    if (ptr.inside && !TOUCH && U.uReveal.value > 0.8) {
+      const hit = botHit(ptr.x, ptr.y);
+      if (hit) { U.uHit.value.copy(hit.point).applyMatrix4(U.uInvModel.value); hoverTarget = 1; }
+      canvas.style.cursor = hit && !effect ? 'pointer' : linkAt(ptr.x, ptr.y) ? 'pointer' : 'default';
+    }
+    U.uHover.value += (hoverTarget - U.uHover.value) * (1 - Math.pow(1 - (hoverTarget ? 0.1 : 0.05), f60));
+
+    // background pass (text only) for the lens
+    if (discU.uOn.value > 0.5) {
+      rig.visible = false; disc.visible = false;
+      renderer.setRenderTarget(bgRT);
+      renderer.render(scene, camera);
+      renderer.setRenderTarget(null);
+      rig.visible = true; disc.visible = true;
+    }
+    renderer.render(scene, camera);
+  }
+
+  return {
+    start() {
+      running = true;
+      visits++;
+      last = performance.now();
+      lastInput = performance.now();
+      raf = requestAnimationFrame(frame);
+      reveal();
+      if (!hintShown) {
+        hintShown = true;
+        gsap.fromTo(hintEl, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.9, ease: 'expo.out', delay: 1.6 });
+        if (!RM) gsap.to(hintEl.querySelector('i'), { x: 5, duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      }
+    },
+    stop() { running = false; cancelAnimationFrame(raf); },
+  };
+}
+
+/* ================================ Router ================================ */
+const dock = document.querySelector('.dock');
+const menu = document.querySelector('.menu');
+const menuBtn = document.querySelector('.menu-dot');
+const tabs = [...document.querySelectorAll('.tab')];
+const lightbox = document.querySelector('.lightbox');
+let dockShown = false;
+let lbOpen = false;
+let lbRaf = 0;
+
+const ui = {
+  onEsc: {},
+  showDock() {
+    if (dockShown) return;
+    dockShown = true;
+    dock.classList.add('is-on');
+    gsap.fromTo(dock, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: RM ? 0.01 : 0.9, ease: 'expo.out' });
+  },
+  lightboxOpen: () => lbOpen,
+  openLightbox(item) {
+    lbOpen = true;
+    const media = lightbox.querySelector('.lb-media');
+    media.innerHTML = '';
+    if (item.video) {
+      const v = document.createElement('video');
+      Object.assign(v, { src: item.video, muted: true, loop: true, playsInline: true, autoplay: true });
+      v.setAttribute('playsinline', '');
+      media.appendChild(v);
+    } else {
+      const c = document.createElement('canvas');
+      c.width = 1100; c.height = 619;
+      media.appendChild(c);
+      const ctx = c.getContext('2d');
+      const t0 = performance.now();
+      const loop = (now) => { drawPreview(ctx, 1100, 619, item, item.seed + (now - t0) / 1000); lbRaf = requestAnimationFrame(loop); };
+      lbRaf = requestAnimationFrame(loop);
+    }
+    lightbox.querySelector('.lb-title').textContent = item.title;
+    lightbox.querySelector('.lb-cat').textContent = `${item.category}, ${item.year}`;
+    lightbox.querySelector('.lb-desc').textContent = item.desc;
+    gsap.set(lightbox, { visibility: 'visible' });
+    gsap.to(lightbox, { opacity: 1, duration: 0.45 });
+    gsap.fromTo(lightbox.querySelector('.lb-inner'), { scale: 0.94, y: 20 }, { scale: 1, y: 0, duration: RM ? 0.01 : 0.9, ease: 'expo.out' });
+    lightbox.querySelector('.lb-close').focus({ preventScroll: true });
+  },
+  closeLightbox() {
+    if (!lbOpen) return;
+    lbOpen = false;
+    gsap.to(lightbox, {
+      opacity: 0, duration: 0.35,
+      onComplete: () => {
+        cancelAnimationFrame(lbRaf);
+        lightbox.querySelector('.lb-media').innerHTML = '';
+        gsap.set(lightbox, { visibility: 'hidden' });
+      },
+    });
+  },
+};
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox || e.target.closest('.lb-close')) ui.closeLightbox(); });
+
+function setMenu(open) {
+  menu.classList.toggle('is-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+}
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.menu, .menu-dot')) setMenu(false); });
+
+const VIEWS = {
+  gallery: { el: document.getElementById('view-gallery'), build: buildGallery },
+  projects: { el: document.getElementById('view-projects'), build: buildProjects },
+  about: { el: document.getElementById('view-about'), build: buildAbout },
+};
+let current = null;
+let token = 0;
+
+async function go(name) {
+  if (!VIEWS[name]) name = 'gallery';
+  if (name === current) return;
+  const my = ++token;
+  const prev = current;
+  current = name;
+  tabs.forEach((t) => {
+    const on = t.dataset.view === name;
+    t.classList.toggle('is-active', on);
+    if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+  });
+  setMenu(false);
+  ui.closeLightbox();
+  if (prev) {
+    const p = VIEWS[prev];
+    await gsap.to(p.el, { opacity: 0, duration: RM ? 0.01 : 0.35, ease: 'power2.in' });
+    p.inst && p.inst.stop();
+    p.el.style.visibility = 'hidden';
+    if (my !== token) return;
+  }
+  const v = VIEWS[name];
+  v.el.style.visibility = 'visible';
+  if (!v.inst) v.inst = v.build(v.el, ui);
+  v.inst.start();
+  gsap.to(v.el, { opacity: 1, duration: RM ? 0.01 : 0.5, ease: 'power2.out' });
+  if (name !== 'gallery' || prev) ui.showDock();
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (lbOpen) { ui.closeLightbox(); return; }
+  if (menu.classList.contains('is-open')) { setMenu(false); return; }
+  const fn = ui.onEsc[current];
+  if (fn) fn();
+});
+window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+const fontLoads = [
+  `600 64px ${SANS}`, `500 16px ${SANS}`, `400 18px ${SANS}`,
+  `300 22px ${SERIF}`, `400 17px ${SERIF}`, `italic 300 40px ${SERIF}`,
+].map((f) => document.fonts.load(f).catch(() => {}));
+await Promise.race([Promise.all(fontLoads).then(() => document.fonts.ready), wait(4000)]);
+go(location.hash.slice(1) || 'gallery');
+</script>
 </body>
 </html>
