@@ -43,7 +43,7 @@ Seluruh font di-host lokal di `assets/fonts/` tanpa request CDN pihak ketiga:
 - **Origin Story & Live Clock (`#about`)**: Jam lokal Trenggalek real-time (`WIB` / `Asia/Jakarta`) dan daftar *"Currently tinkering with"*.
 - **Peta Integrasi 3D (`#about`)**: Graf three.js low-poly (SIMRS, EMR, Mobile, BPJS, SatuSehat) dengan paket request/response tersimulasi dan request log bergaya terminal. Label node berupa tombol yang bisa difokus; lazy-load saat mendekati viewport, berhenti saat di luar layar, statis untuk `prefers-reduced-motion`, dan jatuh ke daftar koneksi biasa tanpa JS/WebGL.
 - **Career Log (`#experience`) & Quick FAQ (`#contact`)**: Accordion `<details>` dengan transisi halus dan metadata monospace.
-- **Diorama Meja (`#closing`)**: Meja isometrik low-poly; monitor, tanaman, jam (waktu WIB live), dan mug menjadi link ke Selected work, Origin story, Career log, dan Contact.
+- **Diorama Meja (`#closing`)**: Setup komputer minimalis modern dilihat dari depan (meja oak berkaki besi tipis, monitor flat, keyboard putih low-profile). Monitor, tanaman, jam meja digital (waktu WIB live), dan mug menjadi link ke Selected work, Origin story, Career log, dan Contact.
 - **Retro mIRC Easter Egg**: Klik badge atau ketik `/mirc` untuk membuka `<dialog>` interaktif dengan perintah (`/help`, `/stack`, `/slap`, `/pink`, `/clear`, `/quit`).
 - **Aksesibel & Patuh `prefers-reduced-motion`**: Skip link, inline Lucide SVG sprite, validasi form aksesibel, tombol salin email, dan social preview (`assets/og-preview.png` 1200×630).
 

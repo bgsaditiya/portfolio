@@ -2118,9 +2118,29 @@ kbd {
   height: 300px;
 }
 
+@media (max-width: 639px) {
+  .desk-stage {
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
 @media (min-width: 768px) {
   .desk-stage {
     height: 340px;
+  }
+}
+
+/* Tablet: stack the copy above the desk so the scene gets the full width */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .closing-card:has(.desk--live) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .closing-card:has(.desk--live) .desk {
+    max-width: 640px;
+    margin-inline: auto;
   }
 }
 

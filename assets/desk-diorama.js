@@ -1,12 +1,12 @@
-// Closing desk diorama — a low-poly desk seen from the front whose objects are a
+// Closing desk diorama — a minimal modern desk setup seen from the front whose objects are a
 // small site map: monitor → work, plant → about, clock → career log,
-// mug → contact. The clock shows live WIB time.
+// mug → contact. The digital desk clock shows live WIB time.
 //
 // The links already exist as a plain list in the markup; once the scene is
 // ready they are moved into the label layer and float above their objects,
 // so there is one set of links for keyboard and screen-reader users.
 
-import { hasWebGL, bootWhenNear, animateWhileVisible, renderOnDemand, reducedMotion, curve } from './three-boot.js';
+import { hasWebGL, bootWhenNear, animateWhileVisible, renderOnDemand, reducedMotion } from './three-boot.js';
 
 const root = document.querySelector('[data-desk]');
 if (root && hasWebGL()) {
@@ -15,63 +15,46 @@ if (root && hasWebGL()) {
 }
 
 const INK = 0x12110f;
-const PAPER = 0xefe5d3;
-const PAPER_DARK = 0xd8cbb4;
-const WOOD = 0xc9a27a;
-const WOOD_DARK = 0xa9825c;
+const OAK = 0xd9c09a;
+const METAL = 0x1f1e21;
+const ALU = 0xc9c6c0;
+const WHITE = 0xf2efe9;
+const WHITE_SHADE = 0xdcd8cf;
+const FELT = 0x3a383d;
 const PINK = 0xe11d74;
-const GREEN = 0x3f9a6e;
-const GREEN_LIGHT = 0x5cbf88;
-const CLAY = 0xc97b5a;
-const NIGHT = 0x161513;
-const MATTE = 0x242226;
-const MATTE_LIGHT = 0x34313a;
+const GREEN = 0x4f8a64;
+const GREEN_DARK = 0x3a6f50;
 
-// Tiny code-editor screen for the desk monitor, with and without the cursor
+// Calm editor screen for the desk monitor, with and without the cursor
 function screenTexture(THREE, cursor) {
   const c = document.createElement('canvas');
   c.width = 320;
   c.height = 180;
   const g = c.getContext('2d');
-  g.fillStyle = '#161513';
-  g.fillRect(0, 0, 320, 180);
   g.fillStyle = '#1c1a18';
-  g.fillRect(0, 0, 320, 22);
-  g.fillStyle = '#f0609e';
-  g.beginPath();
-  g.arc(14, 11, 4, 0, Math.PI * 2);
-  g.fill();
+  g.fillRect(0, 0, 320, 180);
+  g.fillStyle = '#262421';
+  g.fillRect(0, 0, 64, 180);
+  for (let i = 0; i < 5; i++) {
+    g.fillStyle = i === 1 ? '#f0609e' : '#5d574f';
+    g.fillRect(14, 22 + i * 20, 36, 6);
+  }
   const rows = [
-    [24, 120, '#f0609e'],
-    [40, 170, '#efe9de'],
-    [40, 90, '#c9a26b'],
-    [24, 140, '#efe9de'],
-    [40, 200, '#aaa398'],
-    [24, 60, '#7fbf8f'],
+    [80, 110, '#f0609e'],
+    [96, 150, '#aaa398'],
+    [96, 90, '#efe9de'],
+    [80, 60, '#aaa398'],
+    [80, 130, '#efe9de'],
+    [96, 170, '#5d574f'],
   ];
   rows.forEach(([x, w, color], i) => {
     g.fillStyle = color;
-    g.fillRect(x, 36 + i * 22, w, 9);
+    g.fillRect(x, 24 + i * 22, w, 7);
   });
   if (cursor) {
     g.fillStyle = '#f0609e';
-    g.fillRect(90, 36 + 5 * 22 - 2, 9, 13);
+    g.fillRect(144, 24 + 5 * 22 - 3, 7, 13);
   }
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-
-// Soft radial pink glow, used as RGB underglow
-function glowTexture(THREE) {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const g = c.getContext('2d');
-  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grad.addColorStop(0, 'rgba(240, 96, 158, 0.75)');
-  grad.addColorStop(1, 'rgba(240, 96, 158, 0)');
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 128, 128);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -87,7 +70,7 @@ const wibParts = new Intl.DateTimeFormat('en-GB', {
 
 function wibNow() {
   const p = Object.fromEntries(wibParts.formatToParts(new Date()).map((x) => [x.type, x.value]));
-  return { h: Number(p.hour) % 12, m: Number(p.minute), s: Number(p.second) };
+  return { h24: Number(p.hour) % 24, m: Number(p.minute), s: Number(p.second) };
 }
 
 function build(THREE) {
@@ -110,12 +93,12 @@ function build(THREE) {
   // Front view, slightly above the desk
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
   const CAM_DIR = new THREE.Vector3(0, 0.42, 1).normalize();
-  const LOOK_AT = new THREE.Vector3(0, 0.15, 0);
+  const LOOK_AT = new THREE.Vector3(0, 0.05, 0);
 
   const world = new THREE.Group();
   scene.add(world);
 
-  const edgeMat = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.75 });
+  const edgeMat = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.5 });
   const mats = new Map();
   const mat = (color) => {
     if (!mats.has(color)) {
@@ -132,16 +115,18 @@ function build(THREE) {
     return m;
   }
 
-  // Desk
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(4.2, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22 }));
+  // Desk: oak slab on thin black steel legs, felt desk mat
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(4.2, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2 }));
   shadow.rotation.x = -Math.PI / 2;
-  shadow.scale.set(0.9, 0.35, 1);
-  shadow.position.y = -1.6;
+  shadow.scale.set(0.85, 0.3, 1);
+  shadow.position.y = -1.62;
   world.add(shadow);
-  mesh(world, new THREE.BoxGeometry(6.2, 0.24, 3.4), WOOD, 0, 0, 0);
-  for (const [x, z] of [[-2.85, -1.45], [2.85, -1.45], [-2.85, 1.45], [2.85, 1.45]]) {
-    mesh(world, new THREE.BoxGeometry(0.22, 1.5, 0.22), WOOD_DARK, x, -0.87, z);
+  mesh(world, new THREE.BoxGeometry(6.2, 0.12, 3.0), OAK, 0, 0, 0);
+  for (const [x, z] of [[-2.9, -1.3], [2.9, -1.3], [-2.9, 1.3], [2.9, 1.3]]) {
+    mesh(world, new THREE.BoxGeometry(0.07, 1.6, 0.07), METAL, x, -0.86, z);
   }
+  for (const x of [-2.9, 2.9]) mesh(world, new THREE.BoxGeometry(0.07, 0.07, 2.6), METAL, x, -1.4, 0);
+  mesh(world, new THREE.BoxGeometry(3.8, 0.015, 1.2), FELT, 0.15, 0.068, 0.6, { edges: false });
 
   const hotspots = [];
   // labelY: label anchor height above the object; below: hang it under instead
@@ -151,159 +136,128 @@ function build(THREE) {
     return group;
   };
 
-  // Monitor → #craft
-  // Slim curved gaming monitor, same look as the hero one
+  // Monitor → #craft: flat, thin-bezel panel on an aluminium stand
   const monitor = new THREE.Group();
-  monitor.position.set(0, 0.12, -0.8);
-  const accent = new THREE.MeshBasicMaterial({ color: PINK });
-  const PW = 2.2;
+  monitor.position.set(0, 0.06, -0.85);
+  const PW = 2.3;
   const PH = (PW * 9) / 16;
-  const PY = 1.22;
-  mesh(monitor, curve(new THREE.BoxGeometry(PW + 0.08, PH + 0.14, 0.07, 24, 1, 1).translate(0, 0, -0.04), 3.5), MATTE, 0, PY - 0.03, 0);
+  const PY = 1.25;
+  mesh(monitor, new THREE.BoxGeometry(PW + 0.06, PH + 0.06, 0.05), METAL, 0, PY, -0.026);
   const screenTex = [screenTexture(THREE, false), screenTexture(THREE, true)];
-  const screen = new THREE.Mesh(curve(new THREE.PlaneGeometry(PW, PH, 24, 1), 3.5), new THREE.MeshBasicMaterial({ map: screenTex[1] }));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map: screenTex[1] }));
   screen.position.set(0, PY, 0.001);
   monitor.add(screen);
-  mesh(monitor, new THREE.BoxGeometry(0.5, 0.012, 0.01), PINK, 0, PY - PH / 2 - 0.05, 0.005, { edges: false, basic: true });
-  mesh(monitor, new THREE.BoxGeometry(1.0, 0.7, 0.18), MATTE_LIGHT, 0, PY - 0.05, -0.16);
-  const neck = mesh(monitor, new THREE.BoxGeometry(0.14, 0.95, 0.08), MATTE_LIGHT, 0, 0.52, -0.3);
-  neck.rotation.x = 0.1;
-  const strip = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.7, 0.01), accent);
-  strip.position.z = 0.045;
-  neck.add(strip);
-  for (const side of [-1, 1]) {
-    const foot = mesh(monitor, new THREE.BoxGeometry(0.85, 0.04, 0.14), MATTE, side * 0.33, 0.03, -0.15);
-    foot.rotation.y = side * -0.55;
-    const line = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.006, 0.015), accent);
-    line.position.set(0, 0.023, 0.03);
-    foot.add(line);
-  }
-  const deskGlow = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.4, 1.4),
-    new THREE.MeshBasicMaterial({ map: glowTexture(THREE), transparent: true, depthWrite: false })
-  );
-  deskGlow.rotation.x = -Math.PI / 2;
-  deskGlow.position.set(0, 0.005, -0.15);
-  monitor.add(deskGlow);
-  spot('craft', monitor, 2.15);
+  mesh(monitor, new THREE.BoxGeometry(0.16, 0.95, 0.04), ALU, 0, 0.5, -0.1);
+  mesh(monitor, new THREE.BoxGeometry(0.75, 0.025, 0.45), ALU, 0, 0.012, -0.05);
+  spot('craft', monitor, 2.2);
 
-  // Gaming keyboard (decor): matte deck, RGB keycaps, edge light
+  // Low-profile white keyboard, one pink accent key
   const kb = new THREE.Group();
-  kb.position.set(-0.2, 0.12, 0.55);
+  kb.position.set(-0.15, 0.075, 0.55);
   world.add(kb);
-  mesh(kb, new THREE.BoxGeometry(1.6, 0.07, 0.56), MATTE, 0, 0.035, 0);
-  const kbLight = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.012, 0.012), new THREE.MeshBasicMaterial({ color: PINK }));
-  kbLight.position.set(0, 0.012, 0.286);
-  kb.add(kbLight);
-  const keyGeo = new THREE.BoxGeometry(0.085, 0.04, 0.085);
-  const keys = [];
+  mesh(kb, new THREE.BoxGeometry(1.55, 0.04, 0.48), WHITE, 0, 0.02, 0);
+  const keyGeo = new THREE.BoxGeometry(0.085, 0.02, 0.085);
   for (let row = 0; row < 4; row++) {
     for (let col = 0; col < 14; col++) {
-      let w = 1;
-      if (row === 3 && col === 4) w = 5; // space bar
       if (row === 3 && col > 4 && col < 9) continue;
-      const key = new THREE.Mesh(keyGeo, new THREE.MeshBasicMaterial({ color: PINK }));
-      key.scale.x = w === 1 ? 1 : 5.6;
-      key.position.set(-0.71 + col * 0.105 + (w - 1) * 0.0525 * 0.97 + (row % 2) * 0.02, 0.09, -0.18 + row * 0.115);
+      const wide = row === 3 && col === 4;
+      const accentKey = row === 1 && col === 13;
+      const key = new THREE.Mesh(keyGeo, mat(accentKey ? PINK : WHITE_SHADE));
+      if (wide) key.scale.x = 5.6;
+      key.position.set(-0.69 + col * 0.105 + (wide ? 0.21 : 0), 0.05, -0.16 + row * 0.105);
       kb.add(key);
-      keys.push({ key, col: col + (w - 1) / 2 });
     }
   }
-  const keyColor = new THREE.Color();
-  function paintKeys(t) {
-    for (const { key, col } of keys) {
-      // Wave through pink, violet and a touch of cyan, left to right
-      const h = 0.92 - 0.2 * (0.5 + 0.5 * Math.sin(col * 0.45 - t * 2.2));
-      keyColor.setHSL(h % 1, 0.85, 0.6);
-      key.material.color.copy(keyColor);
-    }
-  }
-  paintKeys(0);
 
-  // Mouse on a pad
-  const pad = mesh(world, new THREE.BoxGeometry(0.75, 0.02, 0.6), MATTE, 1.25, 0.13, 0.6, { edges: false });
-  const padEdge = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.008, 0.61), new THREE.MeshBasicMaterial({ color: PINK }));
-  padEdge.position.y = -0.008;
-  pad.add(padEdge);
-  const mouse = mesh(world, new THREE.SphereGeometry(0.13, 8, 6), MATTE_LIGHT, 1.28, 0.17, 0.62);
-  mouse.scale.set(0.75, 0.45, 1.1);
-  const wheel = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.04, 0.06), new THREE.MeshBasicMaterial({ color: PINK }));
-  wheel.position.set(0, 0.11, -0.05);
-  mouse.add(wheel);
+  // Mouse
+  const mouse = mesh(world, new THREE.SphereGeometry(0.13, 12, 8), WHITE, 1.15, 0.1, 0.6, { edges: false });
+  mouse.scale.set(0.72, 0.35, 1.05);
 
-  // Plant → #about
+  // Notebook + pen (decor)
+  const book = mesh(world, new THREE.BoxGeometry(0.75, 0.04, 0.95), WHITE, -2.2, 0.08, 0.7);
+  book.rotation.y = 0.12;
+  const band = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.045, 0.96), mat(FELT));
+  band.position.x = 0.25;
+  book.add(band);
+  const pen = new THREE.CylinderGeometry(0.018, 0.018, 0.8, 8);
+  pen.rotateX(Math.PI / 2);
+  const penMesh = mesh(world, pen, PINK, -1.7, 0.08, 0.7, { edges: false });
+  penMesh.rotation.y = 0.12;
+
+  // Plant → #about: snake plant in a white cylinder pot
   const plant = new THREE.Group();
-  plant.position.set(-2.35, 0.12, -0.7);
-  mesh(plant, new THREE.CylinderGeometry(0.34, 0.26, 0.55, 7), CLAY, 0, 0.27, 0);
+  plant.position.set(-2.35, 0.06, -0.8);
+  mesh(plant, new THREE.CylinderGeometry(0.27, 0.23, 0.5, 20), WHITE, 0, 0.25, 0);
   const leaves = new THREE.Group();
-  leaves.position.y = 0.55;
+  leaves.position.y = 0.48;
   plant.add(leaves);
-  const leafGeo = new THREE.ConeGeometry(0.16, 0.95, 4);
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2;
-    const leaf = mesh(leaves, leafGeo, i % 2 ? GREEN : GREEN_LIGHT, Math.cos(a) * 0.12, 0.42, Math.sin(a) * 0.12);
-    leaf.rotation.set(Math.sin(a) * 0.45, 0, -Math.cos(a) * 0.45);
-  }
-  mesh(leaves, new THREE.ConeGeometry(0.14, 1.2, 4), GREEN, 0, 0.55, 0);
-  spot('about', plant, 1.9);
+  [[0, 1.15, 0], [-0.1, 0.9, -0.18], [0.11, 0.95, 0.2], [-0.07, 0.75, 0.35], [0.08, 0.8, -0.4]].forEach(([x, h, tilt], i) => {
+    const blade = new THREE.ConeGeometry(0.07, h, 4, 1);
+    blade.scale(1.4, 1, 0.35);
+    const b = mesh(leaves, blade, i % 2 ? GREEN_DARK : GREEN, x, h / 2, 0);
+    b.rotation.z = tilt;
+  });
+  spot('about', plant, 1.85);
 
-  // Clock → #experience (live WIB)
+  // Clock → #experience: minimal digital desk clock showing live WIB time
   const clock = new THREE.Group();
-  clock.position.set(2.2, 0.12, -1.15);
+  clock.position.set(1.8, 0.06, -0.85);
   clock.rotation.y = -0.15;
-  mesh(clock, new THREE.BoxGeometry(0.9, 0.12, 0.45), WOOD_DARK, 0, 0.06, 0);
-  const rim = new THREE.CylinderGeometry(0.62, 0.62, 0.22, 16);
-  rim.rotateX(Math.PI / 2);
-  mesh(clock, rim, PAPER_DARK, 0, 0.78, 0);
-  const face = mesh(clock, new THREE.CircleGeometry(0.52, 16), 0xfdfbf7, 0, 0.78, 0.112, { edges: false, basic: true });
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    const tick = mesh(face, new THREE.PlaneGeometry(0.035, i % 3 ? 0.06 : 0.11), 0x1f1b16, Math.sin(a) * 0.43, Math.cos(a) * 0.43, 0.002, { edges: false, basic: true });
-    tick.rotation.z = -a;
-  }
-  const hand = (len, w, color, z) => {
-    const pivot = new THREE.Group();
-    pivot.position.z = z;
-    face.add(pivot);
-    mesh(pivot, new THREE.PlaneGeometry(w, len), color, 0, len / 2 - 0.05, 0, { edges: false, basic: true });
-    return pivot;
-  };
-  const hourHand = hand(0.28, 0.06, 0x1f1b16, 0.004);
-  const minHand = hand(0.42, 0.04, 0x1f1b16, 0.006);
-  const secHand = hand(0.44, 0.015, PINK, 0.008);
-  mesh(face, new THREE.CircleGeometry(0.04, 8), PINK, 0, 0, 0.01, { edges: false, basic: true });
-  spot('experience', clock, 1.75);
+  const body = mesh(clock, new THREE.BoxGeometry(1.3, 0.56, 0.34), WHITE, 0, 0.28, 0);
+  body.rotation.x = -0.08;
+  const clockCanvas = document.createElement('canvas');
+  clockCanvas.width = 256;
+  clockCanvas.height = 104;
+  const clockCtx = clockCanvas.getContext('2d');
+  const clockTex = new THREE.CanvasTexture(clockCanvas);
+  clockTex.colorSpace = THREE.SRGBColorSpace;
+  const display = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 0.45), new THREE.MeshBasicMaterial({ map: clockTex }));
+  display.position.z = 0.171;
+  body.add(display);
 
-  function setClock() {
-    const { h, m, s } = wibNow();
-    secHand.rotation.z = -(s / 60) * Math.PI * 2;
-    minHand.rotation.z = -((m + s / 60) / 60) * Math.PI * 2;
-    hourHand.rotation.z = -((h + m / 60) / 12) * Math.PI * 2;
+  function setClock(colon = true) {
+    const { h24, m } = wibNow();
+    const g = clockCtx;
+    g.fillStyle = '#141312';
+    g.fillRect(0, 0, 256, 104);
+    g.font = '500 62px "JetBrains Mono", ui-monospace, monospace';
+    g.textBaseline = 'middle';
+    g.textAlign = 'center';
+    g.fillStyle = '#f0609e';
+    const hh = String(h24).padStart(2, '0');
+    const mm = String(m).padStart(2, '0');
+    g.fillText(hh, 70, 50);
+    g.fillText(mm, 176, 50);
+    if (colon) g.fillText(':', 123, 46);
+    g.font = '500 14px "JetBrains Mono", ui-monospace, monospace';
+    g.fillStyle = '#8a847a';
+    g.textAlign = 'right';
+    g.fillText('WIB', 244, 92);
+    clockTex.needsUpdate = true;
   }
+  document.fonts?.ready.then(() => {
+    setClock();
+    redraw();
+  });
+  spot('experience', clock, 1.05);
 
-  // Mug → #contact
+  // Mug → #contact: matte pink ceramic
   const mug = new THREE.Group();
-  mug.position.set(2.45, 0.12, 0.85);
-  mesh(mug, new THREE.CylinderGeometry(0.3, 0.27, 0.6, 10), PINK, 0, 0.3, 0);
-  mesh(mug, new THREE.CircleGeometry(0.26, 10), 0x4a2c1a, 0, 0.56, 0, { edges: false, basic: true }).rotation.x = -Math.PI / 2;
-  const handle = mesh(mug, new THREE.TorusGeometry(0.16, 0.05, 5, 10, Math.PI), PINK, 0.3, 0.3, 0);
+  mug.position.set(2.4, 0.06, 0.55);
+  mesh(mug, new THREE.CylinderGeometry(0.24, 0.24, 0.5, 24), PINK, 0, 0.25, 0, { edges: false });
+  mesh(mug, new THREE.CircleGeometry(0.21, 24), 0x4a2c1a, 0, 0.47, 0, { edges: false, basic: true }).rotation.x = -Math.PI / 2;
+  const handle = mesh(mug, new THREE.TorusGeometry(0.13, 0.03, 8, 16, Math.PI), PINK, 0.24, 0.26, 0, { edges: false });
   handle.rotation.z = -Math.PI / 2;
   const steam = [];
   for (let i = 0; i < 3; i++) {
     const puff = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.07, 0),
+      new THREE.IcosahedronGeometry(0.035, 1),
       new THREE.MeshBasicMaterial({ color: 0xefe9de, transparent: true, opacity: 0 })
     );
     mug.add(puff);
     steam.push({ puff, offset: i / 3 });
   }
-  spot('contact', mug, -0.05, true);
-
-  // Book stack (decor)
-  [[0x4a6fa5, 0.0], [0xefe5d3, 0.12], [0xe4b363, 0.24]].forEach(([c, y], i) => {
-    const b = mesh(world, new THREE.BoxGeometry(1.0, 0.12, 0.7), c, -2.15, 0.18 + y, 0.75);
-    b.rotation.y = 0.2 - i * 0.15;
-  });
+  spot('contact', mug, -0.02, true);
 
   // Links: move the fallback anchors into the label layer
   const links = new Map();
@@ -374,7 +328,7 @@ function build(THREE) {
     camera.aspect = width / height;
     // Fit the desk width (≈6.2 + margin) and its height, whichever is tighter
     const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const dist = Math.max(2.75 / tanHalf, 3.7 / (tanHalf * camera.aspect));
+    const dist = Math.max(2.6 / tanHalf, 3.45 / (tanHalf * camera.aspect));
     camera.position.copy(CAM_DIR).multiplyScalar(dist).add(LOOK_AT);
     camera.lookAt(LOOK_AT);
     camera.updateProjectionMatrix();
@@ -386,7 +340,9 @@ function build(THREE) {
       const a = links.get(h.id);
       if (!a) continue;
       tmp.set(0, h.labelY, 0).applyMatrix4(h.group.matrixWorld).project(camera);
-      const x = (tmp.x * 0.5 + 0.5) * width;
+      // Keep labels inside the stage on narrow screens
+      const half = a.offsetWidth / 2 + 4;
+      const x = Math.min(Math.max((tmp.x * 0.5 + 0.5) * width, half), width - half);
       const y = (-tmp.y * 0.5 + 0.5) * height;
       const shift = h.below ? '8px' : 'calc(-100% - 4px)';
       a.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, ${shift})`;
@@ -414,19 +370,18 @@ function build(THREE) {
       const target = h.id === active ? 1 : 0;
       h.lift += (target - h.lift) * Math.min(dt * 10, 1);
     }
-    paintKeys(t);
     leaves.rotation.z = Math.sin(t * 1.1) * 0.04;
     leaves.rotation.x = Math.sin(t * 0.8 + 1) * 0.03;
     for (const s of steam) {
       const k = (t * 0.45 + s.offset) % 1;
-      s.puff.position.set(Math.sin(k * 6 + s.offset * 9) * 0.08, 0.65 + k * 0.9, 0);
-      s.puff.material.opacity = Math.sin(k * Math.PI) * 0.7;
+      s.puff.position.set(Math.sin(k * 6 + s.offset * 9) * 0.05, 0.52 + k * 0.5, 0);
+      s.puff.material.opacity = Math.sin(k * Math.PI) * 0.35;
       s.puff.scale.setScalar(0.7 + k * 0.8);
     }
     const sec = Math.floor(Date.now() / 1000);
     if (sec !== lastSecond) {
       lastSecond = sec;
-      setClock();
+      setClock(sec % 2 === 0);
       screen.material.map = screenTex[sec % 2];
     }
     draw();
