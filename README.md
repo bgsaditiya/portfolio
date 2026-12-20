@@ -12,7 +12,7 @@ Satu halaman gelap dengan tiga view WebGL yang dipindah lewat dock mengambang di
 
 1. **Gallery (`#gallery`)**: Intro counter, 10 preview berputar dalam lingkaran, menyatu ke tengah, lalu meledak menjadi bola Fibonacci berisi 20 preview. Drag untuk memutar (dengan inersia), klik untuk zoom, klik lagi untuk overview, `Esc` untuk menutup.
 2. **Projects (`#projects`)**: Grid WebGL 16:9 (3/2/1 kolom) dengan tepi atas-bawah layar yang membiaskan seperti lensa kaca, label frosted per tile, hover untuk memutar preview, dan lightbox saat diklik.
-3. **About (`#about`)**: Sigil krom bervolume berupa bintang berduri (bilah panjang, dua lengan bersilang, heksagram di tengah, tanduk dan tetesan), tanpa cincin, yang muncul dengan efek liquid-glass dan mengikuti kursor, di atas headline serif. Teks berjalan horizontal tanpa ujung dan setiap baris menyingkir dari sigil seperti magnet. Klik sigil untuk ledakan lensa; sigil melambat dan meredup setelah 30 detik tanpa input.
+3. **About (`#about`)**: Sigil krom berupa logo Bring Me The Horizon (fan tribute, tidak berafiliasi) yang di-trace dari gambar referensi lalu diekstrusi jadi pelat tebal ber-bevel, tanpa cincin, yang muncul dengan efek liquid-glass dan mengikuti kursor, di atas headline serif. Teks berjalan horizontal tanpa ujung dan setiap baris menyingkir dari sigil seperti magnet. Klik sigil untuk ledakan lensa; sigil melambat dan meredup setelah 30 detik tanpa input.
 
 Semua preview adalah animasi canvas prosedural (form EMR, antrean, peta GPS, FHIR JSON, grafik lab, terminal, dan lainnya). Untuk memakai rekaman asli, tambahkan `video: 'path/ke/klip.mp4'` pada item di array `ITEMS` dalam `index.html`.
 
