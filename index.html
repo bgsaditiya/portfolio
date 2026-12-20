@@ -1548,50 +1548,41 @@ function buildAbout(root, ui) {
   };
   const chrome = patch(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.07 }));
 
-  /* The sigil: an elongated six-point star in a ring, drawn as chrome
-     rods, following the reference the user supplied. */
+  /* The sigil: a Flower of Life drawn in chrome tubes on a shallow dome,
+     inside a double ring, following the reference the user supplied. */
   const model = new THREE.Group();
   const inner = new THREE.Group();
   model.add(inner);
-  const UP = new THREE.Vector3(0, 1, 0);
-  const rod = (a, b, r, mat = chrome) => {
-    const d = new THREE.Vector3().subVectors(b, a);
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 12), mat);
-    m.position.copy(a).add(b).multiplyScalar(0.5);
-    m.quaternion.setFromUnitVectors(UP, d.normalize());
-    return m;
-  };
-  const dot = (v, r, mat = chrome) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), mat); m.position.copy(v); return m; };
 
-  // Elongated six-point star in a ring, after the user's reference.
-  // Each spike is two chrome rods from its tip to points just past the
-  // centre, so the rods cross and weave in the middle.
+  // Flower of Life on a dome: 37 circles on a hex lattice, each bent onto
+  // a sphere cap so the pattern bulges toward the viewer, framed by a
+  // double ring at the dome's base.
   const S = 1.6;
-  const star = new THREE.Group();
-  const P = (x, y) => new THREE.Vector3(x * S, y * S, 0);
-  const spikes = [
-    { tip: P(0, 0.865), w: 0.165, e: 0.09 },
-    { tip: P(0, -0.86), w: 0.165, e: 0.09 },
-    { tip: P(-0.765, 0.40), w: 0.15, e: 0.2 },
-    { tip: P(0.765, 0.40), w: 0.15, e: 0.2 },
-    { tip: P(-0.765, -0.41), w: 0.15, e: 0.2 },
-    { tip: P(0.765, -0.41), w: 0.15, e: 0.2 },
-  ];
-  spikes.forEach(({ tip, w, e }, k) => {
-    const dir = tip.clone().normalize();
-    const perp = new THREE.Vector3(-dir.y, dir.x, 0);
-    const z = (k % 2 ? 1 : -1) * 0.025 * S;
-    [-1, 1].forEach((side) => {
-      const end = dir.clone().multiplyScalar(-e * S).add(perp.clone().multiplyScalar(side * w * S));
-      end.z = z + side * 0.07 * S;
-      const a = tip.clone(); a.z = z;
-      star.add(rod(a, end, 0.026));
-    });
-    star.add(dot(new THREE.Vector3(tip.x, tip.y, z), 0.03));
+  const D = 0.345;                      // lattice step = circle radius
+  const RS = 1.75;                      // sphere radius of the dome
+  const baseZ = Math.sqrt(RS * RS - S * S);
+  const domeZ = (x, y) => Math.sqrt(Math.max(0, RS * RS - x * x - y * y)) - baseZ;
+  const flower = new THREE.Group();
+  const centers = [];
+  for (let q = -3; q <= 3; q++) {
+    for (let r = Math.max(-3, -q - 3); r <= Math.min(3, -q + 3); r++) {
+      centers.push([D * (q + r / 2), D * (r * Math.sqrt(3) / 2)]);
+    }
+  }
+  centers.forEach(([cx, cy]) => {
+    const pts = [];
+    for (let k = 0; k < 72; k++) {
+      const a = (k / 72) * Math.PI * 2;
+      const x = cx + Math.cos(a) * D, y = cy + Math.sin(a) * D;
+      pts.push(new THREE.Vector3(x, y, domeZ(x, y)));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts, true);
+    flower.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 96, 0.016, 6, true), chrome));
   });
-  inner.add(star);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(S, 0.036, 16, 200), chrome);
-  inner.add(ring);
+  inner.add(flower);
+  const ringA = new THREE.Mesh(new THREE.TorusGeometry(S * 0.94, 0.028, 16, 200), chrome);
+  const ringB = new THREE.Mesh(new THREE.TorusGeometry(S, 0.028, 16, 200), chrome);
+  inner.add(ringA, ringB);
   const eyes = [];
 
   const box = new THREE.Box3().setFromObject(inner);
