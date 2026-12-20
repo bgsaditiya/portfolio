@@ -4,13 +4,12 @@
 // The DOM terminal (#mirc) stays the source of truth: its log keeps
 // aria-live, its input keeps working. This module draws the log onto a
 // canvas, uses it as the screen texture, and tilts the monitor toward the
-// cursor. Below 768px, or without WebGL, the plain terminal shows.
+// cursor. Without WebGL the plain terminal shows.
 
 import { hasWebGL, bootWhenNear, animateWhileVisible, renderOnDemand, reducedMotion, curve } from './three-boot.js';
 
 const term = document.getElementById('mirc');
 const stage = term && term.querySelector('.monitor-stage');
-const wide = window.matchMedia('(min-width: 768px)');
 
 if (stage && hasWebGL()) {
   bootWhenNear(term, (THREE) => build(THREE), '0px').catch(() => term.classList.remove('term--3d'));
@@ -20,11 +19,19 @@ if (stage && hasWebGL()) {
 
 const TEX_W = 1280;
 const TEX_H = 720;
-const FONT_PX = 26;
-const LINE_H = 38;
-const PAD_X = 64;
-const BAR_H = 70;
-const INPUT_H = 74;
+// Text metrics on the texture scale with the panel's on-screen width, so the
+// terminal reads at roughly the same size (~11px) on phones and desktops.
+const TARGET_CSS_PX = 11;
+function metricsFor(fontPx) {
+  return {
+    FONT_PX: fontPx,
+    LINE_H: Math.round(fontPx * 1.46),
+    PAD_X: Math.round(fontPx * 2.4),
+    BAR_H: Math.round(fontPx * 2.7),
+    INPUT_H: Math.round(fontPx * 2.85),
+  };
+}
+let M = metricsFor(26);
 
 const COLORS = {
   'mirc-ts': '#8a847a',
@@ -87,63 +94,64 @@ function makeScreenPainter(log, input) {
   canvas.width = TEX_W;
   canvas.height = TEX_H;
   const ctx = canvas.getContext('2d');
-  const font = `${FONT_PX}px "JetBrains Mono", ui-monospace, monospace`;
   const title = term.querySelector('.term-title')?.textContent || 'mIRC';
   const host = term.querySelector('.term-host')?.textContent || '';
 
   return function paint(cursorOn) {
     ctx.fillStyle = '#100f0d';
     ctx.fillRect(0, 0, TEX_W, TEX_H);
-    ctx.font = font;
+    ctx.font = `${M.FONT_PX}px "JetBrains Mono", ui-monospace, monospace`;
     ctx.textBaseline = 'middle';
     const cw = ctx.measureText('M').width;
-    const cols = Math.floor((TEX_W - PAD_X * 2) / cw);
+    const cols = Math.floor((TEX_W - M.PAD_X * 2) / cw);
 
     // Title bar
     ctx.fillStyle = '#1c1a18';
-    ctx.fillRect(0, 0, TEX_W, BAR_H);
+    ctx.fillRect(0, 0, TEX_W, M.BAR_H);
     ctx.fillStyle = COLORS.default;
-    ctx.fillText(title, PAD_X, BAR_H / 2 + 6);
-    ctx.fillStyle = COLORS['mirc-ts'];
-    ctx.textAlign = 'right';
-    ctx.fillText(host, TEX_W - PAD_X, BAR_H / 2 + 6);
-    ctx.textAlign = 'left';
+    ctx.fillText(title, M.PAD_X, M.BAR_H / 2 + 6);
+    if (title.length + host.length + 4 <= cols) {
+      ctx.fillStyle = COLORS['mirc-ts'];
+      ctx.textAlign = 'right';
+      ctx.fillText(host, TEX_W - M.PAD_X, M.BAR_H / 2 + 6);
+      ctx.textAlign = 'left';
+    }
 
     // Log: newest rows anchored to the bottom
     const rows = [];
     for (const p of log.children) rows.push(...wrap(segmentsOf(p), cols));
-    const maxRows = Math.floor((TEX_H - BAR_H - INPUT_H - 36) / LINE_H);
+    const maxRows = Math.floor((TEX_H - M.BAR_H - M.INPUT_H - 36) / M.LINE_H);
     const shown = rows.slice(-maxRows);
-    let y = BAR_H + 30 + LINE_H / 2;
+    let y = M.BAR_H + 30 + M.LINE_H / 2;
     for (const row of shown) {
-      let x = PAD_X;
+      let x = M.PAD_X;
       for (const seg of row) {
         const w = seg.text.length * cw;
         if (seg.code) {
           ctx.fillStyle = '#2c2925';
-          ctx.fillRect(x - 2, y - LINE_H / 2 + 4, w + 4, LINE_H - 8);
+          ctx.fillRect(x - 2, y - M.LINE_H / 2 + 4, w + 4, M.LINE_H - 8);
         }
         ctx.fillStyle = seg.color;
         ctx.fillText(seg.text, x, y);
         x += w;
       }
-      y += LINE_H;
+      y += M.LINE_H;
     }
 
     // Input line mirrors the real <input>
-    const iy = TEX_H - INPUT_H;
+    const iy = TEX_H - M.INPUT_H;
     ctx.fillStyle = '#0a0908';
-    ctx.fillRect(0, iy, TEX_W, INPUT_H);
+    ctx.fillRect(0, iy, TEX_W, M.INPUT_H);
     ctx.fillStyle = COLORS['mirc-ts'];
-    ctx.fillText('>', PAD_X, iy + INPUT_H / 2);
+    ctx.fillText('>', M.PAD_X, iy + M.INPUT_H / 2);
     const value = input.value;
     const room = cols - 3;
     const visible = value.length > room ? value.slice(-room) : value;
     ctx.fillStyle = value ? COLORS.default : '#5d574f';
-    ctx.fillText(value ? visible : input.placeholder, PAD_X + cw * 2, iy + INPUT_H / 2);
+    ctx.fillText(value ? visible : input.placeholder, M.PAD_X + cw * 2, iy + M.INPUT_H / 2);
     if (cursorOn) {
       ctx.fillStyle = COLORS['mirc-nick'];
-      ctx.fillRect(PAD_X + cw * (2 + (value ? visible.length : 0)), iy + INPUT_H / 2 - FONT_PX / 2, cw, FONT_PX);
+      ctx.fillRect(M.PAD_X + cw * (2 + (value ? visible.length : 0)), iy + M.INPUT_H / 2 - M.FONT_PX / 2, cw, M.FONT_PX);
     }
     return canvas;
   };
@@ -321,6 +329,14 @@ function build(THREE) {
     camera.position.set(0, centerY + 0.35, dist);
     camera.lookAt(0, centerY, 0);
     camera.updateProjectionMatrix();
+
+    // Re-scale the terminal text for the panel's on-screen width
+    const panelPx = (PANEL_W * w) / (2 * dist * tanHalf * camera.aspect);
+    const fontPx = Math.round(THREE.MathUtils.clamp((TARGET_CSS_PX * TEX_W) / panelPx, 22, 46));
+    if (fontPx !== M.FONT_PX) {
+      M = metricsFor(fontPx);
+      repaint();
+    }
     redraw();
   }
 
@@ -390,17 +406,9 @@ function build(THREE) {
     screenMat.uniforms.time.value = t;
     ring.material.color.setHSL(0.92 + Math.sin(t * 0.6) * 0.03, 0.78, 0.5);
     draw();
-  }, { enabled: !reducedMotion && wide.matches });
+  });
 
-  // Only show the 3D monitor on wide screens; narrow screens keep the DOM terminal
-  function applyMode() {
-    term.classList.toggle('term--3d', wide.matches);
-    loop.setEnabled(!reducedMotion && wide.matches);
-    if (wide.matches) resize();
-  }
-  wide.addEventListener('change', applyMode);
   new ResizeObserver(resize).observe(stage);
-
-  paint(false);
-  applyMode();
+  term.classList.add('term--3d');
+  resize();
 }

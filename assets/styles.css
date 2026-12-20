@@ -1728,7 +1728,7 @@ kbd {
 
 .imap-stage {
   position: relative;
-  height: 380px;
+  height: 300px;
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -1895,6 +1895,16 @@ kbd {
   color: var(--night-text);
 }
 
+@media (max-width: 959px) {
+  .imap-log {
+    min-height: calc(3 * 34px);
+  }
+
+  .imap-log li:nth-child(n + 4) {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .imap-log li:first-child {
     animation: imap-log-in var(--dur-enter) var(--ease);
@@ -2009,6 +2019,34 @@ kbd {
   box-shadow:
     inset 0 0 0 2px var(--accent-on-night),
     0 12px 24px -12px rgba(31, 27, 22, 0.35);
+}
+
+/* Mascot sits behind the monitor's top edge so its laptop and hands are
+   hidden, as if peeking over the screen */
+.hero-visual:has(.term--3d) {
+  padding-top: 72px;
+}
+
+.hero-visual:has(.term--3d) .mascot-btn {
+  top: 0;
+}
+
+@media (max-width: 1023px) {
+  .hero-visual:has(.term--3d) {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-visual:has(.term--3d) {
+    padding-top: 58px;
+  }
+
+  .term--3d .term-input {
+    width: 88%;
+  }
 }
 
 /* =========================================================

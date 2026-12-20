@@ -301,7 +301,8 @@ function build(THREE, el) {
     // Narrow screens: pull back so the whole graph stays in frame
     const dist = CAM_BASE * Math.min(Math.max(1.3 / camera.aspect, 1), 1.6);
     camera.position.copy(CAM_DIR).multiplyScalar(dist);
-    camera.lookAt(0, -0.3, 0.5);
+    // Narrow stages have spare room on top: aim lower so the graph sits centred
+    camera.lookAt(0, camera.aspect < 1.4 ? -0.75 : -0.3, 0.5);
     scene.fog.near = dist - 1;
     scene.fog.far = dist + 10;
     camera.updateProjectionMatrix();

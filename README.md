@@ -36,7 +36,7 @@ Seluruh font di-host lokal di `assets/fonts/` tanpa request CDN pihak ketiga:
 
 ## Fitur Utama
 
-- **Monitor Gaming 3D di Hero**: Di layar ≥768px dengan WebGL, jendela mIRC tampil di monitor gaming slim 16:9 (panel melengkung, bezel tipis, stand V, aksen dan underglow pink) yang miring mengikuti kursor. Log DOM tetap jadi sumber data (`aria-live`) dan input tetap field asli di bawah monitor.
+- **Monitor Gaming 3D di Hero**: Dengan WebGL (semua ukuran layar; ukuran teks layar menyesuaikan lebar panel), jendela mIRC tampil di monitor gaming slim 16:9 (panel melengkung, bezel tipis, stand V, aksen dan underglow pink) yang miring mengikuti kursor. Log DOM tetap jadi sumber data (`aria-live`) dan input tetap field asli di bawah monitor.
 - **Hero & Maskot Interaktif**: Jendela terminal mIRC live dengan maskot SVG yang mengikuti posisi kursor dan bereaksi saat diklik (perubahan ekspresi, gelembung teks, dan confetti burst).
 - **Selected Work & Before/After Slider (`#craft`)**: Showcase proyek dengan slider perbandingan interaktif (*Wireframe/Raw* ↔ *Final UI*).
 - **Logo Halftone (`#craft`)**: Huruf "b" 3D dengan shader halftone dua warna (titik tinta + pink) seperti cetakan riso.
