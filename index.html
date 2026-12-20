@@ -1549,12 +1549,11 @@ function buildAbout(root, ui) {
   const chrome = patch(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.07 }));
   const visorM = patch(new THREE.MeshPhysicalMaterial({ color: 0x040405, metalness: 0.3, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04 }));
   const facet = patch(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.12, flatShading: true }));
-  const eyeM = patch(new THREE.MeshBasicMaterial({ color: 0xf2f2ee }));
 
   /* The sigil: a star tetrahedron drawn in chrome struts (bridges) between
      eight nodes (systems), crossed by a horizon line and a spine, held in
-     two gyroscope rings and a 72-tick dial, with a dark core whose light
-     slit is the only "eye". Original geometry, not any band's logo. */
+     two gyroscope rings and a 72-tick dial, around a dark faceted core.
+     Original geometry, not any band's logo. */
   const model = new THREE.Group();
   const inner = new THREE.Group();
   model.add(inner);
@@ -1580,15 +1579,10 @@ function buildAbout(root, ui) {
   });
   inner.add(star);
 
-  // core with its light slit
+  // core
   const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 1), visorM);
   inner.add(core);
-  const slit = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.34, 6, 16), eyeM);
-  slit.rotation.z = Math.PI / 2;
-  slit.position.z = 0.33;
-  slit.scale.set(1, 1, 0.45);
-  inner.add(slit);
-  const eyes = [slit];
+  const eyes = [];
 
   // horizon line and spine
   inner.add(rod(new THREE.Vector3(-1.75, 0, 0), new THREE.Vector3(1.75, 0, 0), 0.022));
@@ -1618,11 +1612,6 @@ function buildAbout(root, ui) {
     dial.add(t);
   }
   inner.add(dial);
-
-  // a page-coloured disc behind the sigil so its line work reads over the headline
-  const backplate = new THREE.Mesh(new THREE.CircleGeometry(1.62, 96), patch(new THREE.MeshBasicMaterial({ color: BG })));
-  backplate.position.z = -0.6;
-  inner.add(backplate);
 
   const box = new THREE.Box3().setFromObject(inner);
   const center = box.getCenter(new THREE.Vector3());
