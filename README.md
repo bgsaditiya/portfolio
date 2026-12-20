@@ -12,7 +12,7 @@ Satu halaman gelap dengan tiga view WebGL yang dipindah lewat dock mengambang di
 
 1. **Gallery (`#gallery`)**: Intro counter, 10 preview berputar dalam lingkaran, menyatu ke tengah, lalu meledak menjadi bola Fibonacci berisi 20 preview. Drag untuk memutar (dengan inersia), klik untuk zoom, klik lagi untuk overview, `Esc` untuk menutup.
 2. **Projects (`#projects`)**: Grid WebGL 16:9 (3/2/1 kolom) dengan tepi atas-bawah layar yang membiaskan seperti lensa kaca, label frosted per tile, hover untuk memutar preview, dan lightbox saat diklik.
-3. **About (`#about`)**: Sigil krom bergaya sacred geometry (star tetrahedron dari batang *bridges* di antara 8 node *systems*, garis horizon, poros, dua cincin giroskop, dial 72 tick, dan inti bola gelap) yang muncul dengan efek liquid-glass dan mengikuti kursor, di atas headline serif. Teks berjalan horizontal tanpa ujung dan setiap baris menyingkir dari sigil seperti magnet. Klik sigil untuk ledakan lensa; sigil melambat dan meredup setelah 30 detik tanpa input.
+3. **About (`#about`)**: Sigil krom berupa bintang enam sudut memanjang di dalam cincin, yang muncul dengan efek liquid-glass dan mengikuti kursor, di atas headline serif. Teks berjalan horizontal tanpa ujung dan setiap baris menyingkir dari sigil seperti magnet. Klik sigil untuk ledakan lensa; sigil melambat dan meredup setelah 30 detik tanpa input.
 
 Semua preview adalah animasi canvas prosedural (form EMR, antrean, peta GPS, FHIR JSON, grafik lab, terminal, dan lainnya). Untuk memakai rekaman asli, tambahkan `video: 'path/ke/klip.mp4'` pada item di array `ITEMS` dalam `index.html`.
 

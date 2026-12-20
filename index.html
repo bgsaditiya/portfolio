@@ -1547,13 +1547,9 @@ function buildAbout(root, ui) {
     return mat;
   };
   const chrome = patch(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.07 }));
-  const visorM = patch(new THREE.MeshPhysicalMaterial({ color: 0x040405, metalness: 0.3, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04 }));
-  const facet = patch(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.12, flatShading: true }));
 
-  /* The sigil: a star tetrahedron drawn in chrome struts (bridges) between
-     eight nodes (systems), crossed by a horizon line and a spine, held in
-     two gyroscope rings and a 72-tick dial, around a dark faceted core.
-     Original geometry, not any band's logo. */
+  /* The sigil: an elongated six-point star in a ring, drawn as chrome
+     rods, following the reference the user supplied. */
   const model = new THREE.Group();
   const inner = new THREE.Group();
   model.add(inner);
@@ -1567,51 +1563,36 @@ function buildAbout(root, ui) {
   };
   const dot = (v, r, mat = chrome) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), mat); m.position.copy(v); return m; };
 
-  // star tetrahedron, one apex up
+  // Elongated six-point star in a ring, after the user's reference.
+  // Each spike is two chrome rods from its tip to points just past the
+  // centre, so the rods cross and weave in the middle.
+  const S = 1.6;
   const star = new THREE.Group();
-  const align = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 1, 1).normalize(), UP);
-  const R = 0.98;
-  const tA = [[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]].map((v) => new THREE.Vector3(...v).normalize().multiplyScalar(R).applyQuaternion(align));
-  const tB = tA.map((v) => v.clone().negate());
-  [tA, tB].forEach((T) => {
-    for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) star.add(rod(T[a], T[b], 0.034));
-    T.forEach((v) => star.add(dot(v, 0.085, facet)));
+  const P = (x, y) => new THREE.Vector3(x * S, y * S, 0);
+  const spikes = [
+    { tip: P(0, 0.865), w: 0.165, e: 0.09 },
+    { tip: P(0, -0.86), w: 0.165, e: 0.09 },
+    { tip: P(-0.765, 0.40), w: 0.15, e: 0.2 },
+    { tip: P(0.765, 0.40), w: 0.15, e: 0.2 },
+    { tip: P(-0.765, -0.41), w: 0.15, e: 0.2 },
+    { tip: P(0.765, -0.41), w: 0.15, e: 0.2 },
+  ];
+  spikes.forEach(({ tip, w, e }, k) => {
+    const dir = tip.clone().normalize();
+    const perp = new THREE.Vector3(-dir.y, dir.x, 0);
+    const z = (k % 2 ? 1 : -1) * 0.025 * S;
+    [-1, 1].forEach((side) => {
+      const end = dir.clone().multiplyScalar(-e * S).add(perp.clone().multiplyScalar(side * w * S));
+      end.z = z;
+      const a = tip.clone(); a.z = z;
+      star.add(rod(a, end, 0.026));
+    });
+    star.add(dot(new THREE.Vector3(tip.x, tip.y, z), 0.03));
   });
   inner.add(star);
-
-  // core
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 1), visorM);
-  inner.add(core);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(S, 0.036, 16, 200), chrome);
+  inner.add(ring);
   const eyes = [];
-
-  // horizon line and spine
-  inner.add(rod(new THREE.Vector3(-1.75, 0, 0), new THREE.Vector3(1.75, 0, 0), 0.022));
-  [-1.75, 1.75].forEach((x) => inner.add(dot(new THREE.Vector3(x, 0, 0), 0.045)));
-  inner.add(rod(new THREE.Vector3(0, -1.55, 0), new THREE.Vector3(0, 1.62, 0), 0.02));
-  inner.add(dot(new THREE.Vector3(0, 1.62, 0), 0.07, facet));
-  inner.add(dot(new THREE.Vector3(0, -1.55, 0), 0.04));
-
-  // gyroscope rings
-  const gyro = new THREE.Group();
-  const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.032, 12, 160), chrome);
-  const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.024, 12, 160), chrome);
-  ringB.rotation.x = Math.PI / 2;
-  gyro.add(ringA, ringB);
-  gyro.rotation.set(0.35, 0, 0.2);
-  inner.add(gyro);
-
-  // dial of 72 ticks, every sixth one long
-  const dial = new THREE.Group();
-  for (let k = 0; k < 72; k++) {
-    const long = k % 6 === 0;
-    const t = new THREE.Mesh(new THREE.BoxGeometry(0.022, long ? 0.16 : 0.07, 0.022), facet);
-    const a = (k / 72) * Math.PI * 2;
-    const r = 1.52 + (long ? 0.04 : 0);
-    t.position.set(Math.cos(a) * r, Math.sin(a) * r, 0);
-    t.rotation.z = a - Math.PI / 2;
-    dial.add(t);
-  }
-  inner.add(dial);
 
   const box = new THREE.Box3().setFromObject(inner);
   const center = box.getCenter(new THREE.Vector3());
@@ -2050,11 +2031,6 @@ function buildAbout(root, ui) {
     flt.y += (fy - flt.y) * k8;
     model.rotation.set(rot.x + fx.x, rot.y + fx.y + fx.shake + fx.spin, rot.z + fx.z);
     model.position.y = flt.y * model.scale.x;
-    const spinK = RM ? 0 : flt.speed * dt;
-    star.rotation.y += 0.25 * spinK;
-    ringA.rotation.y += 0.35 * spinK;
-    ringB.rotation.y -= 0.22 * spinK;
-    dial.rotation.z -= 0.04 * spinK;
     eyes.forEach((e) => { e.scale.y = eyeS.v; });
 
     rig.updateMatrixWorld(true);
