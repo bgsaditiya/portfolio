@@ -1574,9 +1574,21 @@ function buildAbout(root, ui) {
   plate.translate(-pc.x, -pc.y, -pc.z);
   plate.scale(3.2 / (pb.max.y - pb.min.y), 3.2 / (pb.max.y - pb.min.y), 3.2 / (pb.max.y - pb.min.y));
   plate.computeVertexNormals();
-  // brushed chrome: a little rough so the flat face shows a light gradient
-  // and the bevelled edges catch sharper highlights
-  const plateM = patch(new THREE.MeshPhysicalMaterial({ color: 0xcfd0d4, metalness: 1, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 }));
+  // A flat face mirrors one spot of the room, so it reads as grey paint.
+  // Bend the face normals outward like a shallow pillow: the face then
+  // sweeps across the room's light panels and reads as polished chrome.
+  {
+    const pos = plate.attributes.position, nor = plate.attributes.normal;
+    const n = new THREE.Vector3();
+    for (let i = 0; i < nor.count; i++) {
+      n.fromBufferAttribute(nor, i);
+      if (Math.abs(n.z) < 0.97) continue;
+      n.set(pos.getX(i) * 0.3, pos.getY(i) * 0.22 + 0.12, Math.sign(n.z)).normalize();
+      nor.setXYZ(i, n.x, n.y, n.z);
+    }
+    nor.needsUpdate = true;
+  }
+  const plateM = patch(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.14, envMapIntensity: 1.8 }));
   const sigil = new THREE.Mesh(plate, plateM);
   inner.add(sigil);
   const eyes = [];
